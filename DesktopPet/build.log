@@ -1,31 +1,31 @@
-VBCSCompilerPreWarmer: watching VBCSCompiler (PID 38712)
-VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 34512)
-VBCSCompiler prewarm took 19.13 ms
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 22560)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 9212)
+VBCSCompiler prewarm took 20.93 ms
 [Licensing::Module] Trying to connect to existing licensing client channel...
 Built from '6000.6/staging' branch; Version is '6000.6.10f1 (40e81493c67d) revision 4253716'; Using compiler version '194234433'; Build Type 'Release'
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-dear9" at "2026-12-05T19:48:15.5493133Z"
 OS: 'Windows 11  (10.0.26200) Professional' Language: 'zh' Physical Memory: 16287 MB
 BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
-Date: 2026-12-05T19:48:15Z
+Date: 2026-12-05T20:01:54Z
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-dear9" at "2026-12-05T20:01:54.1023065Z"
 [Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 28560, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
 [Licensing::Module] LicensingClient has failed validation; ignoring
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.19.0+4cc3dda
-  Session Id:              7119897c495f4acfade8c86d6c3eb87a
+  Session Id:              4068f71a1c944b7eafaeca98c393e283
   Correlation Id:          ce44903e0680472bffc1e14aba5ca81a
-  External correlation Id: 9129629955493856581
+  External correlation Id: 2618012459567429976
   Machine Id:              JafR0t9F163Dm8EK0p6VuQ7/WLk=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-dear9" (connect: 0.00s, validation: 0.00s, handshake: 0.07s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-dear9-notifications" at "2026-12-05T19:48:15.6235466Z"
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-dear9" (connect: 0.00s, validation: 0.00s, handshake: 0.06s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-dear9-notifications" at "2026-12-05T20:01:54.1663839Z"
 [Licensing::Module] Error: Access token is unavailable; failed to update
 [Licensing::Client] Successfully resolved entitlement details
 [Licensing::Module] License group:
   Id: F4-JCRT-8SHD-ZZZU-YM4H-XXXX
   Product: Unity Personal
   Type: ULF
-  Expiration: 2026-12-15T20:45:30Z
+  Expiration: 2026-12-15T20:48:16Z
 [Licensing::Module] License group:
   Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
   Product: Unity Personal Version
@@ -37,13 +37,13 @@ Date: 2026-12-05T19:48:15Z
   Id: F4-JCRT-8SHD-ZZZU-YM4H-XXXX
   Product: Unity Personal
   Type: ULF
-  Expiration: 2026-12-15T20:45:30Z
+  Expiration: 2026-12-15T20:48:16Z
 [Licensing::Module] License group:
   Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
   Product: Unity Personal Version
   Type: Assigned
   Expiration: Unlimited
-[Licensing::Module] Licensing Background thread has ended after 0.08s
+[Licensing::Module] Licensing Background thread has ended after 0.07s
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe
@@ -95,28 +95,15 @@ D:/CODE/Ayayo/DesktopPet
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
 Logging is directed to a specific file, skipping project log.
-Player connection [8416]  Target information:
+Player connection [38212]  Target information:
 
-Player connection [8416]  * "[IP] 192.168.1.252 [Port] 55504 [Flags] 2 [Guid] 3500543076 [EditorId] 3500543076 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-D59G7TF) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [38212]  * "[IP] 192.168.1.252 [Port] 55504 [Flags] 2 [Guid] 1667968360 [EditorId] 1667968360 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-D59G7TF) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [8416] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [8416] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [38212] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [38212] Host joined alternative multi-casting on [225.0.0.222:34997]...
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
 [Physics::Module] Id: 0xdecafbad
-[Package Manager] Connected to IPC stream "Upm-25868" after 0.3 seconds.
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] License group:
-  Id: F4-JCRT-8SHD-ZZZU-YM4H-XXXX
-  Product: Unity Personal
-  Type: ULF
-  Expiration: 2026-12-15T20:45:30Z
-[Licensing::Module] License group:
-  Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
-  Product: Unity Personal Version
-  Type: Assigned
-  Expiration: Unlimited
-Library Redirect Path: Library/
 Initialising UDS system complete:
   - System type: Client
   - Resource namespace: e448b73156ad17dcaea06a25e3eb5020
@@ -125,6 +112,19 @@ Initialising UDS system complete:
   - Command buffer size: 8192
   - Hashmap size: 4194304
   - Service connected: false
+[Package Manager] Connected to IPC stream "Upm-35660" after 0.4 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-JCRT-8SHD-ZZZU-YM4H-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2026-12-15T20:48:16Z
+[Licensing::Module] License group:
+  Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
+  Product: Unity Personal Version
+  Type: Assigned
+  Expiration: Unlimited
+Library Redirect Path: Library/
 Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Tools/Unity.DataStore.exe 
 Unity Data Store artifact dir = Library/DataStore, working dir = D:/CODE/Ayayo/DesktopPetUnity Data Store running and initialised
 [Physics::Module] Selected backend (deferred post-plugins).
@@ -149,7 +149,7 @@ Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Manage
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56868
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56660
 CodeReloadManager initialized
 ImportWorker Server TCP listen port: 0
 AcceleratorClientConnectionCallback - disconnected - :0
@@ -157,37 +157,37 @@ Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.002672 seconds.
+Registered in 0.005130 seconds.
 Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 Package Manager log level set to [2]
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  1.006 seconds
-Domain Reload Profiling: 1798ms
-	BeginReloadAssembly (202ms)
-		CreateAndSetChildDomain (21ms)
-	RebuildCommonClasses (10ms)
-	RebuildNativeTypeToScriptingClass (19ms)
-	initialDomainReloadingComplete (100ms)
-	LoadAllAssembliesAndSetupDomain (460ms)
-		LoadAssemblies (176ms)
-		TypeCache.Refresh (304ms)
-			TypeCache.ScanAssembly (281ms)
+- Finished resetting the current domain, in  1.552 seconds
+Domain Reload Profiling: 2398ms
+	BeginReloadAssembly (184ms)
+		CreateAndSetChildDomain (9ms)
+	RebuildCommonClasses (8ms)
+	RebuildNativeTypeToScriptingClass (25ms)
+	initialDomainReloadingComplete (105ms)
+	LoadAllAssembliesAndSetupDomain (522ms)
+		LoadAssemblies (170ms)
+		TypeCache.Refresh (326ms)
+			TypeCache.ScanAssembly (298ms)
 		AnalyzeDomain (1ms)
-	FinalizeReload (1007ms)
+	FinalizeReload (1554ms)
 		SetupLoadedEditorAssemblies (0ms)
-			LogAssemblyErrors (3ms)
-			InitializePlatformSupportModulesInManaged (4ms)
-			BeforeProcessingInitializeOnLoad (167ms)
-			ProcessInitializeOnLoadAttributes (165ms)
-			ProcessInitializeOnLoadMethodAttributes (423ms)
+			LogAssemblyErrors (5ms)
+			InitializePlatformSupportModulesInManaged (5ms)
+			BeforeProcessingInitializeOnLoad (144ms)
+			ProcessInitializeOnLoadAttributes (123ms)
+			ProcessInitializeOnLoadMethodAttributes (1022ms)
 [Licensing::Client] Successfully resolved entitlement details
 [Licensing::Module] License group:
   Id: F4-JCRT-8SHD-ZZZU-YM4H-XXXX
   Product: Unity Personal
   Type: ULF
-  Expiration: 2026-12-15T20:48:16Z
+  Expiration: 2026-12-15T21:01:55Z
 [Licensing::Module] License group:
   Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
   Product: Unity Personal Version
@@ -247,187 +247,184 @@ Application.AssetDatabase Initial Refresh Start
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
 WorkingDir: D:/CODE/Ayayo/DesktopPet
 DisplayProgressbar: Compiling Scripts
-ExitCode: 0 Duration: 2s389ms
-[206/221    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
-[213/221    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll (+2 others)
-Assets\Scripts\Boot.cs(22,13): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Scripts\Music.cs(79,65): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-
-Assets\Scripts\Music.cs(79,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-
-Assets\Scripts\RoomScene.cs(35,12): warning CS0414: The field 'RoomScene.exploreSite' is assigned but its value is never used
-[214/221    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
-[215/221    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
-Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll, with 148 defines and 288 references
-
-processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
-
-1 processor(s) skipped this assembly
-[216/221    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+ExitCode: 0 Duration: 0s732ms
+[207/221    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[217/221    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[218/221    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
 Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 146 defines and 301 references
 
 processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
 
 1 processor(s) skipped this assembly
-[217/221    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
-[218/221    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
-[219/221    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
-[220/221    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
-*** Tundra build success (2.35 seconds), 9 items updated, 221 evaluated
+[219/221    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[220/221    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (0.69 seconds), 5 items updated, 221 evaluated
 Total cache size 365140
-Total cache size after purge 365140, took 00:00:00.0172629
-Assets\Scripts\Boot.cs(22,13): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Scripts\Music.cs(79,65): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-Assets\Scripts\Music.cs(79,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-Assets\Scripts\RoomScene.cs(35,12): warning CS0414: The field 'RoomScene.exploreSite' is assigned but its value is never used
-AssetDatabase: script compilation time: 3.616999s
+Total cache size after purge 365140, took 00:00:00.0181738
+AssetDatabase: script compilation time: 1.261543s
 Begin MonoManager ReloadAssembly
 Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.647 seconds
-Domain Reload Profiling: 1374ms
-	BeginReloadAssembly (316ms)
-		DisableScriptedObjects (34ms)
-		CreateAndSetChildDomain (62ms)
-	RebuildCommonClasses (13ms)
-	RebuildNativeTypeToScriptingClass (19ms)
-	initialDomainReloadingComplete (72ms)
-	LoadAllAssembliesAndSetupDomain (305ms)
-		LoadAssemblies (285ms)
-		TypeCache.Refresh (19ms)
+- Finished resetting the current domain, in  0.721 seconds
+Domain Reload Profiling: 1625ms
+	BeginReloadAssembly (476ms)
+		DisableScriptedObjects (69ms)
+		CreateAndSetChildDomain (86ms)
+	RebuildCommonClasses (15ms)
+	RebuildNativeTypeToScriptingClass (31ms)
+	initialDomainReloadingComplete (84ms)
+	LoadAllAssembliesAndSetupDomain (296ms)
+		LoadAssemblies (339ms)
+		TypeCache.Refresh (17ms)
 			TypeCache.ScanAssembly (11ms)
 		AnalyzeDomain (10ms)
 			BuildScriptInfoCaches (8ms)
-	FinalizeReload (649ms)
+	FinalizeReload (723ms)
 		SetupLoadedEditorAssemblies (0ms)
 			InitializePlatformSupportModulesInManaged (3ms)
-			BeforeProcessingInitializeOnLoad (132ms)
-			ProcessInitializeOnLoadAttributes (121ms)
-			ProcessInitializeOnLoadMethodAttributes (72ms)
-			AfterProcessingInitializeOnLoad (17ms)
-		AwakeInstancesAfterBackupRestoration (39ms)
+			BeforeProcessingInitializeOnLoad (142ms)
+			ProcessInitializeOnLoadAttributes (224ms)
+			ProcessInitializeOnLoadMethodAttributes (66ms)
+			AfterProcessingInitializeOnLoad (14ms)
+		AwakeInstancesAfterBackupRestoration (38ms)
 Starting new worker id: 0 with log in D:/CODE/Ayayo/DesktopPet/Logs/AssetImportWorkerHW0.log
+Importing 'GUID: bb273a785feb5f74286bcf9fb5bfb4e5 - Path: Assets/Icons/ember_seed.ico' with importer (DefaultImporter)
+Imported 'GUID: bb273a785feb5f74286bcf9fb5bfb4e5' -> (Import Result ID: 'c4c14b7972f137850835c73dc02f4e91') in 0.093 seconds [static dependencies only]. Details - ImportResultOutputID=d7bd9147f80cc5c4f5a7080f798aef03 DependenciesID=05960bb3bcca30b383897c8cc6180c97 StaticDependenciesID=3198f5722396eb1019e25c7d488536b7 
+Importing 'GUID: 714eaa3d4cba8da48aad84a3f110b19e - Path: Assets/Icons/ember_seed_48.png' with importer (TextureImporter)
+Imported 'GUID: 714eaa3d4cba8da48aad84a3f110b19e' -> (Import Result ID: '16977c1f5c10e44739d693bc3ea0f4cd') in 0.040 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=08be7a5dc3902d7718b214dba318d46c DependenciesID=351251097f02db8d080073a41c16932f StaticDependenciesID=5a72433dfc2cfb5b75ecf1a1eccf0e6d 
+Importing 'GUID: 05163713aa8711c428d80778811d9356 - Path: Assets/Icons/ember_seed_32.png' with importer (TextureImporter)
+Imported 'GUID: 05163713aa8711c428d80778811d9356' -> (Import Result ID: '9b0ad5bf87102164d273b49b5c6cad88') in 0.015 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2e1d74c5a7fd3a2368587f6d47826a7f DependenciesID=d58bb44ef01cca8c26d4e030f9498b72 StaticDependenciesID=de08a7bf1c921af3434f95819caaa1d2 
+Importing 'GUID: 18e28fd2f57c5474fad792508f1def7a - Path: Assets/Icons/ember_seed_24.png' with importer (TextureImporter)
+Imported 'GUID: 18e28fd2f57c5474fad792508f1def7a' -> (Import Result ID: 'a6ee165a6e7d4a566d7720523e00bdae') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5194f9a6bb5df71281418f9971eabf91 DependenciesID=78e87172ffd661dc755ad83585fa8e93 StaticDependenciesID=1a8a4f36fe643f377b49aabfe36a87ad 
+Importing 'GUID: 6941289c0b431e84fa2fe4500cfd8d33 - Path: Assets/Icons/ember_seed_64.png' with importer (TextureImporter)
+Imported 'GUID: 6941289c0b431e84fa2fe4500cfd8d33' -> (Import Result ID: '639e8ab0c00ee97ec92784eba5500a72') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=03ba146f4ea7330ef34b01f137cbb397 DependenciesID=8dea1a3701f032d2c8c7e6692c1e4825 StaticDependenciesID=b4215ca2775c5230f73cdf7ad2165595 
+Importing 'GUID: fab00b3029a7f5843b94cc117c8646c4 - Path: Assets/Icons/ember_seed.png' with importer (TextureImporter)
+Imported 'GUID: fab00b3029a7f5843b94cc117c8646c4' -> (Import Result ID: '7def42e5942cd5c20f2365bb144d790b') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7a010d76c70926fc87189354315cc8dd DependenciesID=8ba3389f3ba79a9fe0ec5fa92eaa65c3 StaticDependenciesID=08148d1de302e991f86f52630a3f54c0 
+Importing 'GUID: 3cdf7bad718f5d446a0c8c9957b5c1cf - Path: Assets/Icons/ember_seed_256.png' with importer (TextureImporter)
+Imported 'GUID: 3cdf7bad718f5d446a0c8c9957b5c1cf' -> (Import Result ID: '7d717da52ec6d4d621805b7056ac81a7') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f33d2e9a18365a54f0d26aa4ad4bc760 DependenciesID=a5572c246d96135e645242a193161062 StaticDependenciesID=f8328d8729c0fedd4012b0604c96cec9 
+Importing 'GUID: dc8cb1760610ebc40b242fb5a8ebaf96 - Path: Assets/Icons/ember_seed_128.png' with importer (TextureImporter)
+Imported 'GUID: dc8cb1760610ebc40b242fb5a8ebaf96' -> (Import Result ID: '96c868e7ff1e9c99bfc7751660d5b783') in 0.012 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=27771d47b17c7f5e24883d6828c0fa50 DependenciesID=bf427eaca50a1cd41b78707fb6ae816d StaticDependenciesID=bdf35e2bcd12b95c2d28cac174ca5ce4 
+Importing 'GUID: 7edef9e8f9ea73c468f096edf304f2fa - Path: Assets/Icons/ember_seed_16.png' with importer (TextureImporter)
+Imported 'GUID: 7edef9e8f9ea73c468f096edf304f2fa' -> (Import Result ID: '8c63d4fc1c6eda164462dea4da3e267e') in 0.011 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=441cd961a9464e880c17b8abb22773e4 DependenciesID=8b06b0ab9b2f14a2433b01927f8c4970 StaticDependenciesID=47bdffaca7638314ae65fbc663357192 
+Importing 'GUID: cf81ffd2f8b85a942bbe040de2c9b53c - Path: Assets/Icons/flame.png' with importer (TextureImporter)
+Imported 'GUID: cf81ffd2f8b85a942bbe040de2c9b53c' -> (Import Result ID: '610fcc0297af579a26186b67dafa6b8f') in 0.005 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d4c1f4195c9cd33e4da9036e98e51cf3 DependenciesID=9c6a79e6effb1f37a2ccf17f641ef5e0 StaticDependenciesID=36698fe24c857b871d3b50e338801218 
 
-Asset Pipeline Refresh (id=1ce87cb16f7abc7479a4b2303c7d2d75): Total: 5.402 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=66d7a5cb3edece745af6413a6a0acd72): Total: 3.574 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	(Values over 0.05ms)
 	Summary:
-		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=857 ms
-		Asset DB Callback time: managed=104 ms, native=27 ms
-		Scripting: domain reloads=1, domain reload time=773 ms, compile time=3621 ms, other=18 ms
-		Project Asset Count: scripts=192, non-scripts=302
-		Asset File Changes: new=0, changed=2, moved=0, deleted=0
+		Imports: total=10 (actual=10, local cache=0, cache server=0)
+		Asset DB Process Time: managed=9 ms, native=1185 ms
+		Asset DB Callback time: managed=101 ms, native=26 ms
+		Scripting: domain reloads=1, domain reload time=969 ms, compile time=1266 ms, other=13 ms
+		Project Asset Count: scripts=192, non-scripts=311
+		Asset File Changes: new=9, changed=11, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 25.914ms
-	ApplyChangesToAssetFolders: 0.771ms
-	Scan: 40.776ms
-	Collect global state as custom dependencies: 11.467ms
-	OnSourceAssetsModified: 0.657ms
-	CategorizeScriptCompilationAssets: 6.342ms
-	ProcessAssetsWithTransientArtifactChanges: 9.768ms
-	CategorizeAssets: 4.371ms
-	CompileScripts: 3621.096ms
-	ImportOutOfDateAssets: 664.156ms (649.401ms without children)
-		UnloadImportedAssets: 1.316ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.181ms
-		ImportSchedulerStart: 13.252ms
-	PostProcessAllAssets: 106.790ms
-		VCAutoAddAssetPostprocess 1.970ms
-		PostProcessCallbackCreateDeferredMaterials 0.098ms
-		MonoPostProcessAllAssets: 104.011ms
-			AssetPostprocessor.OnPostprocessAllAssets 24.725ms
-			SyncVS.PostprocessSyncProject 23.328ms
-			BuilderAssetPostprocessor.OnPostprocessAllAssets 11.952ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 11.090ms
-			StyleCatalogPostProcessor.OnPostprocessAllAssets 7.609ms
-			AssetChangedListener.OnPostprocessAllAssets 2.292ms
-			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.521ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 1.387ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.320ms
-			TextAssetPostProcessor.OnPostprocessAllAssets 1.102ms
-			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.885ms
-			AssetEvents.OnPostprocessAllAssets 0.425ms
-			AudioMixerPostprocessor.OnPostprocessAllAssets 0.336ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.288ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.284ms
-			ThemePostprocessor.OnPostprocessAllAssets 0.247ms
-			SpeedTreePostProcessor.OnPostprocessAllAssets 0.226ms
-			ConfigAssetsTracker.OnPostprocessAllAssets 0.224ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.167ms
-			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.139ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.102ms
-			AudioContainerPostProcessor.OnPostprocessAllAssets 0.096ms
-	PostAssetChangesProfiler: 0.886ms
-	UnloadStreamsBegin: 1.470ms
-	Untracked: 879.007ms
+	InvokePackagesCallback: 22.618ms
+	ApplyChangesToAssetFolders: 1.077ms
+	Scan: 51.564ms
+	Collect global state as custom dependencies: 17.942ms
+	OnSourceAssetsModified: 1.398ms
+	CategorizeScriptCompilationAssets: 6.701ms
+	ProcessAssetsWithTransientArtifactChanges: 11.146ms
+	CategorizeAssets: 3.306ms
+	CompileScripts: 1265.758ms
+	ImportOutOfDateAssets: 977.406ms (725.426ms without children)
+		ImportManagerImport: 239.379ms (2.134ms without children)
+			UpdateCategorizedAssets: 0.118ms
+		UnloadImportedAssets: 1.756ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.085ms
+		InitializingProgressBar: 0.130ms
+		ImportSchedulerStart: 10.628ms
+	PostProcessAllAssets: 104.479ms
+		WindowTitlePostprocess 0.293ms
+		PostProcessCallbackCreateDeferredMaterials 0.232ms
+		VCAutoAddAssetPostprocess 0.220ms
+		Canvas.OnAllAssetImport 0.199ms
+		VersionControlSettings.HiddenFilePostprocess 0.190ms
+		MonoPostProcessAllAssets: 100.539ms
+			AssetPostprocessor.OnPostprocessAllAssets 31.401ms
+			SyncVS.PostprocessSyncProject 14.827ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 12.115ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 9.596ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 7.138ms
+			AssetChangedListener.OnPostprocessAllAssets 2.593ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 2.370ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 2.027ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.034ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 1.004ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.796ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.410ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.382ms
+			AssetEvents.OnPostprocessAllAssets 0.339ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.264ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.227ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.208ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.204ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.203ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.153ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.135ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.098ms
+	PostAssetChangesProfiler: 2.450ms
+	UnloadStreamsBegin: 1.575ms
+	PersistCurrentRevisions: 0.294ms
+	Untracked: 1076.466ms
 
 Application.AssetDatabase Initial Refresh End
 Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
-Scanning for USB devices : 10.753ms
+Scanning for USB devices : 12.478ms
 Initializing Unity extensions:
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
 [MODES] Loading mode Default (0) for mode-current-id-Ayayo
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 530 unused Assets / (0.7 MB). Loaded Objects now: 1262.
-Memory consumption went from 227.0 MB to 226.2 MB.
-Total: 9.920000 ms (FindLiveObjects: 0.347300 ms CreateObjectMapping: 0.110200 ms MarkObjects: 8.867500 ms  DeleteObjects: 0.442900 ms)
+Unloading 530 unused Assets / (482.9 KB). Loaded Objects now: 1264.
+Memory consumption went from 228.0 MB to 227.5 MB.
+Total: 9.839600 ms (FindLiveObjects: 0.242100 ms CreateObjectMapping: 0.047600 ms MarkObjects: 8.798700 ms  DeleteObjects: 0.358100 ms)
 
-Asset Pipeline Refresh (id=1f9f980ec81ab484da9f4f2131645156): Total: 0.027 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-Asset Pipeline Refresh (id=7bdc3868d5d9c174186db529395cc729): Total: 0.006 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-Asset Pipeline Refresh (id=9dd5bb541f87e6e448f01cf147804642): Total: 0.016 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=5cc016cb59f937b43805920997b54377): Total: 0.037 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=839bcf8e5d83ed34992b1ec4aa031bcf): Total: 0.005 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=c4df7a3e647a49746895f0906f9bd495): Total: 0.015 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
 Importing 'GUID: cf81ffd2f8b85a942bbe040de2c9b53c - Path: Assets/Icons/flame.png' with importer (TextureImporter)
-Imported 'GUID: cf81ffd2f8b85a942bbe040de2c9b53c' -> (Import Result ID: 'a676dffc0ed53e48b0556b564e88af5c') in 0.011 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6a8e537f39fa67b8d04b61d268d7aa8b DependenciesID=fe55628e4e8642513812cb7253dc5dc2 StaticDependenciesID=615038f62ed9aa2aab58c57b2a55b913 
-Asset Pipeline Refresh (id=f9a74a24cab316848a46f39a7ebd6e81): Total: 0.034 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
-Importing 'GUID: d427d04d5243833419f0e340dea1543c - Path: Assets/Icons/ayayo_icon.png' with importer (TextureImporter)
-Imported 'GUID: d427d04d5243833419f0e340dea1543c' -> (Import Result ID: '7e3e7dcaf3d0c3ba799ad0e4d60bd963') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8ef362a2e6c3981b05937e1a92588558 DependenciesID=9732ca3827ffe83319a06eca7983bb2a StaticDependenciesID=27e48257696cfe800df0e94652b1fb35 
-Asset Pipeline Refresh (id=37b797ac6401b3b4baacd8a919727e7a): Total: 0.014 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Imported 'GUID: cf81ffd2f8b85a942bbe040de2c9b53c' -> (Import Result ID: '610fcc0297af579a26186b67dafa6b8f') in 0.004 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d4c1f4195c9cd33e4da9036e98e51cf3 DependenciesID=9c6a79e6effb1f37a2ccf17f641ef5e0 StaticDependenciesID=36698fe24c857b871d3b50e338801218 
+Asset Pipeline Refresh (id=257380acaf952854b9cab347629e8709): Total: 0.023 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Ayayo] EXE icon = 火種點陣 Assets/Icons/flame.png x8
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+BuildScript:ApplyEmberIcon () (at Assets/Editor/BuildScript.cs:72)
+BuildScript:Setup () (at Assets/Editor/BuildScript.cs:48)
+BuildScript:Build () (at Assets/Editor/BuildScript.cs:78)
+
+(Filename: Assets/Editor/BuildScript.cs Line: 72)
+
+AcceleratorClientConnectionCallback - disconnected - :0
 Importing 'GUID: 00000000000000004000000000000000 - Path: ProjectSettings/ProjectSettings.asset' with importer (LibraryAssetImporter)
-Imported 'GUID: 00000000000000004000000000000000' -> (Import Result ID: '37ee60abdd81c51866f88e94640f2e87') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=054c890a8f4b6dddbea933bc5e4b7df4 DependenciesID=7675130747727be3397b97afc06a9a9a StaticDependenciesID=b77a217c29713d87cc9b918ec3dcec91 
-Asset Pipeline Refresh (id=a28c058dc25132648b7165ce3ae9cab5): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Imported 'GUID: 00000000000000004000000000000000' -> (Import Result ID: 'f48ba37ef87bd8e58c649d1bb62ebaa0') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=054c890a8f4b6dddbea933bc5e4b7df4 DependenciesID=09c582eab3a480d1381a16c4ff270263 StaticDependenciesID=239a1911e0c2397a4b283ef4ae24d4ae 
+Asset Pipeline Refresh (id=afa4a148e5dfc9046acc80ea9f65abeb): Total: 0.014 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aESkipCompile.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
 WorkingDir: D:/CODE/Ayayo/DesktopPet
-ExitCode: 0 Duration: 0s288ms
-[2/3        0s] BuildPlayerDataGenerator Library/BuildPlayerData/Editor/TypeDb-All.json
-*** Tundra build success (0.26 seconds), 1 items updated, 3 evaluated
+ExitCode: 0 Duration: 0s93ms
+*** Tundra build success (0.05 seconds), 0 items updated, 3 evaluated
 Total cache size 365140
-Total cache size after purge 365140, took 00:00:00.0166541
-Asset Pipeline Refresh (id=0b785536420adf444985c4470387ee02): Total: 0.002 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Total cache size after purge 365140, took 00:00:00.0110741
+Asset Pipeline Refresh (id=3163444402a23c14293e16a06f7a8517): Total: 0.007 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
 [ScriptCompilation] Requested script compilation because: Recompiling scripts for player build.
 BuildPlayer: start building target 19
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aP.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
 WorkingDir: D:/CODE/Ayayo/DesktopPet
-Worker ready: AssetImportWorkerHW0 0
 Total cache size 365140
-ExitCode: 0 Duration: 3s361ms
-[92/99      0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
-[93/99      1s] Csc Library/Bee/artifacts/1900b0aP.dag/Assembly-CSharp.dll (+2 others)
-Assets\Scripts\Boot.cs(22,13): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Scripts\Music.cs(79,65): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-
-Assets\Scripts\Music.cs(79,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-
-Assets\Scripts\RoomScene.cs(35,12): warning CS0414: The field 'RoomScene.exploreSite' is assigned but its value is never used
-[94/99      0s] ILPostProcess Library/Bee/artifacts/1900b0aP.dag/post-processed/Assembly-CSharp.dll (+pdb)
-Processing assembly Library/Bee/artifacts/1900b0aP.dag/Assembly-CSharp.dll, with 135 defines and 218 references
-
-processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
-
-1 processor(s) skipped this assembly
+ExitCode: 0 Duration: 0s950ms
+[93/99      0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
 [95/99      0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.pdb
 [96/99      0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.dll
-[98/99      0s] BuildPlayerDataGenerator Library/BuildPlayerData/Player/RuntimeInitializeOnLoads.json (+1 other)
-*** Tundra build success (3.33 seconds), 6 items updated, 99 evaluated
-Total cache size after purge 365140, took 00:00:00.0072804
-Assets\Scripts\Boot.cs(22,13): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Scripts\Music.cs(79,65): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-Assets\Scripts\Music.cs(79,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-Assets\Scripts\RoomScene.cs(35,12): warning CS0414: The field 'RoomScene.exploreSite' is assigned but its value is never used
-Not rebuilding Data files -- no changes
+*** Tundra build success (0.91 seconds), 3 items updated, 99 evaluated
+Total cache size after purge 365140, took 00:00:00.0028796
+Rebuilding Data files because ProjectSettings/ProjectSettings.asset is dirty (hash)
 
 
 Mono dependencies included in the build
@@ -726,43 +723,2232 @@ Dependency assembly - System.Threading.Timer.dll
 Dependency assembly - System.Net.WebSockets.Client.dll
 Dependency assembly - System.Configuration.Install.dll
 
+Opening scene 'Assets/Scenes/Main.unity'
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/Main.unity'
+	Deserialize:            3.306 ms
+	Integration:            16.366 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       69.488 ms
+	Total Operation Time:   89.163 ms
+Unloading 26 unused Assets / (0.8 MB). Loaded Objects now: 1281.
+Memory consumption went from 235.4 MB to 234.6 MB.
+Total: 10.969300 ms (FindLiveObjects: 0.279300 ms CreateObjectMapping: 0.035300 ms MarkObjects: 9.824300 ms  DeleteObjects: 0.658600 ms)
+
+Unloading 232 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 251 unused Assets / (3.7 MB). Loaded Objects now: 1286.
+Memory consumption went from 269.4 MB to 265.7 MB.
+Total: 10.516000 ms (FindLiveObjects: 0.200500 ms CreateObjectMapping: 0.038400 ms MarkObjects: 8.720900 ms  DeleteObjects: 1.451100 ms)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 1286.
+Memory consumption went from 232.2 MB to 232.2 MB.
+Total: 6.585400 ms (FindLiveObjects: 0.197400 ms CreateObjectMapping: 0.018900 ms MarkObjects: 6.219600 ms  DeleteObjects: 0.005000 ms)
+
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 179 unused Assets / (149.7 MB). Loaded Objects now: 1286.
+Memory consumption went from 383.0 MB to 233.3 MB.
+Total: 17.017000 ms (FindLiveObjects: 0.199600 ms CreateObjectMapping: 0.036700 ms MarkObjects: 5.894500 ms  DeleteObjects: 10.791000 ms)
+
+Compiling shader "Skybox/Procedural"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         3
+    After settings filtering:   3
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.01 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         3
+    After settings filtering:   3
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Skybox/Procedural in 0.00s
+    dx11 (total internal programs: 6, unique: 6)
+Compiling shader "Legacy Shaders/VertexLit"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         12
+    After settings filtering:   12
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         12
+    After settings filtering:   12
+    After built-in stripping:   3
+    After scriptable stripping: 3
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "ShadowCaster" (vp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "ShadowCaster" (fp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 3 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass ShadowCaster (vp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass ShadowCaster (fp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Legacy Shaders/VertexLit in 0.00s
+    dx11 (total internal programs: 12, unique: 12)
+Compiling shader "Legacy Shaders/Diffuse"
+  Pass "FORWARD" (vp)
+    Target graphics API: dx11
+    Full variant space:         664
+    After settings filtering:   664
+    After built-in stripping:   8
+    After scriptable stripping: 8
+    Processed in 0.00 seconds
+  Pass "FORWARD" (fp)
+    Target graphics API: dx11
+    Full variant space:         504
+    After settings filtering:   504
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "FORWARD" (vp)
+    Target graphics API: dx11
+    Full variant space:         20
+    After settings filtering:   20
+    After built-in stripping:   5
+    After scriptable stripping: 5
+    Processed in 0.00 seconds
+  Pass "FORWARD" (fp)
+    Target graphics API: dx11
+    Full variant space:         20
+    After settings filtering:   20
+    After built-in stripping:   5
+    After scriptable stripping: 5
+    Processed in 0.00 seconds
+  Pass "DEFERRED" (vp)
+    Target graphics API: dx11
+    Full variant space:         76
+    After settings filtering:   76
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "DEFERRED" (fp)
+    Target graphics API: dx11
+    Full variant space:         76
+    After settings filtering:   76
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass FORWARD (vp, dx11) finished in 0.00 seconds. Local cache hits 8 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass FORWARD (fp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass FORWARD (vp, dx11) finished in 0.00 seconds. Local cache hits 5 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass FORWARD (fp, dx11) finished in 0.00 seconds. Local cache hits 5 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass DEFERRED (vp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass DEFERRED (fp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Legacy Shaders/Diffuse in 0.00s
+    dx11 (total internal programs: 30, unique: 30)
+Compiling shader "Hidden/Internal-StencilWrite"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-StencilWrite in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/Internal-DepthNormalsTexture"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-DepthNormalsTexture in 0.00s
+    dx11 (total internal programs: 20, unique: 17)
+Compiling shader "Hidden/Internal-ScreenSpaceShadows"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-ScreenSpaceShadows in 0.00s
+    dx11 (total internal programs: 32, unique: 20)
+Compiling shader "Hidden/Internal-CombineDepthNormals"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-CombineDepthNormals in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/BlitCopy"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/BlitCopy in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/BlitCopyDepth"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/BlitCopyDepth in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/ConvertTexture"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/ConvertTexture in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/Internal-DeferredShading"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         94
+    After settings filtering:   94
+    After built-in stripping:   26
+    After scriptable stripping: 26
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         94
+    After settings filtering:   94
+    After built-in stripping:   26
+    After scriptable stripping: 26
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 26 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 26 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.01s
+  Pass  (vp, dx11) finished in 0.01 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.01 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-DeferredShading in 0.00s
+    dx11 (total internal programs: 54, unique: 54)
+Compiling shader "Hidden/Internal-DeferredReflections"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-DeferredReflections in 0.00s
+    dx11 (total internal programs: 6, unique: 6)
+Compiling shader "Hidden/Internal-MotionVectors"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-MotionVectors in 0.00s
+    dx11 (total internal programs: 6, unique: 5)
+Compiling shader "Hidden/Internal-Flare"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-Flare in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/Internal-Halo"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-Halo in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/BlitCopyWithDepth"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/BlitCopyWithDepth in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/BlitToDepth"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/BlitToDepth in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/BlitToDepth_MSAA"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/BlitToDepth_MSAA in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/BlitCopyHDRTonemap"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/BlitCopyHDRTonemap in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/Internal-DebugPattern"
+  Pass "Target Color and DepthStencil" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "Target Color and DepthStencil" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "Target only Color" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "Target only Color" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "Target only DepthStencil" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "Target only DepthStencil" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass Target Color and DepthStencil (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Target Color and DepthStencil (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Target only Color (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Target only Color (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Target only DepthStencil (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Target only DepthStencil (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-DebugPattern in 0.00s
+    dx11 (total internal programs: 6, unique: 4)
+Compiling shader "Hidden/Internal-GUITextureClip"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-GUITextureClip in 0.00s
+    dx11 (total internal programs: 4, unique: 2)
+Compiling shader "Hidden/Internal-GUITextureClipText"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-GUITextureClipText in 0.00s
+    dx11 (total internal programs: 4, unique: 2)
+Compiling shader "Hidden/Internal-GUITexture"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-GUITexture in 0.00s
+    dx11 (total internal programs: 4, unique: 2)
+Compiling shader "Hidden/Internal-GUITextureBlit"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-GUITextureBlit in 0.00s
+    dx11 (total internal programs: 4, unique: 2)
+Compiling shader "Hidden/Internal-GUIRoundedRect"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-GUIRoundedRect in 0.00s
+    dx11 (total internal programs: 4, unique: 2)
+Compiling shader "Hidden/Internal-GUIRoundedRectWithColorPerBorder"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-GUIRoundedRectWithColorPerBorder in 0.00s
+    dx11 (total internal programs: 4, unique: 2)
+Compiling shader "Hidden/Internal-UIRDefault"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         40
+    After settings filtering:   40
+    After built-in stripping:   40
+    After scriptable stripping: 40
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         40
+    After settings filtering:   40
+    After built-in stripping:   40
+    After scriptable stripping: 40
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 40 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 40 (0.01s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-UIRDefault in 0.00s
+    dx11 (total internal programs: 80, unique: 80)
+Compiling shader "Hidden/Internal-UIRAtlasBlitCopy"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-UIRAtlasBlitCopy in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Sprites/Default"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         8
+    After settings filtering:   8
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         8
+    After settings filtering:   8
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Sprites/Default in 0.00s
+    dx11 (total internal programs: 8, unique: 8)
+Compiling shader "Sprites/Mask"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Sprites/Mask in 0.00s
+    dx11 (total internal programs: 8, unique: 8)
+Compiling shader "UI/Default"
+  Pass "Default" (vp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "Default" (fp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "XRMotionVectors" (vp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "XRMotionVectors" (fp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass Default (vp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Default (fp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass XRMotionVectors (vp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass XRMotionVectors (fp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader UI/Default in 0.00s
+    dx11 (total internal programs: 16, unique: 16)
+Compiling shader "UI/DefaultETC1"
+  Pass "Default" (vp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "Default" (fp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "XRMotionVectors" (vp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass "XRMotionVectors" (fp)
+    Target graphics API: dx11
+    Full variant space:         4
+    After settings filtering:   4
+    After built-in stripping:   4
+    After scriptable stripping: 4
+    Processed in 0.00 seconds
+  Pass Default (vp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Default (fp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass XRMotionVectors (vp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass XRMotionVectors (fp, dx11) finished in 0.00 seconds. Local cache hits 4 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader UI/DefaultETC1 in 0.00s
+    dx11 (total internal programs: 16, unique: 16)
+Compiling shader "Hidden/CubeBlur"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/CubeBlur in 0.00s
+    dx11 (total internal programs: 4, unique: 3)
+Compiling shader "Hidden/CubeCopy"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/CubeCopy in 0.00s
+    dx11 (total internal programs: 4, unique: 2)
+Compiling shader "Hidden/CubeBlend"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/CubeBlend in 0.00s
+    dx11 (total internal programs: 4, unique: 2)
+Compiling shader "Hidden/VR/BlitTexArraySlice"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/VR/BlitTexArraySlice in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/Internal-ODSWorldTexture"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-ODSWorldTexture in 0.00s
+    dx11 (total internal programs: 20, unique: 15)
+Compiling shader "Hidden/Internal-CubemapToEquirect"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Internal-CubemapToEquirect in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/VR/BlitFromTex2DToTexArraySlice"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (gp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (gp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/VR/BlitFromTex2DToTexArraySlice in 0.00s
+    dx11 (total internal programs: 5, unique: 5)
+Compiling shader "Hidden/VideoComposite"
+  Pass "Default" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "Default" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass Default (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Default (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/VideoComposite in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/VideoDecode"
+  Pass "YCbCr_To_RGB1" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "YCbCr_To_RGB1" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "YCbCrA_To_RGBAFull" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "YCbCrA_To_RGBAFull" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "YCbCrA_To_RGBA" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "YCbCrA_To_RGBA" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "Flip_RGBA_To_RGBA" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "Flip_RGBA_To_RGBA" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "Flip_RGBASplit_To_RGBA" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "Flip_RGBASplit_To_RGBA" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "Flip_NV12_To_RGB1" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "Flip_NV12_To_RGB1" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "Flip_NV12_To_RGBA" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "Flip_NV12_To_RGBA" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   2
+    After scriptable stripping: 2
+    Processed in 0.00 seconds
+  Pass "Flip_P010_To_RGB1" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "Flip_P010_To_RGB1" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass YCbCr_To_RGB1 (vp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass YCbCr_To_RGB1 (fp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass YCbCrA_To_RGBAFull (vp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass YCbCrA_To_RGBAFull (fp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass YCbCrA_To_RGBA (vp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass YCbCrA_To_RGBA (fp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Flip_RGBA_To_RGBA (vp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Flip_RGBA_To_RGBA (fp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Flip_RGBASplit_To_RGBA (vp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Flip_RGBASplit_To_RGBA (fp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Flip_NV12_To_RGB1 (vp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Flip_NV12_To_RGB1 (fp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Flip_NV12_To_RGBA (vp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Flip_NV12_To_RGBA (fp, dx11) finished in 0.00 seconds. Local cache hits 2 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Flip_P010_To_RGB1 (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass Flip_P010_To_RGB1 (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/VideoDecode in 0.00s
+    dx11 (total internal programs: 30, unique: 19)
+Compiling shader "Hidden/TextCore/Distance Field SSD"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         1
+    After settings filtering:   1
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/TextCore/Distance Field SSD in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/Physics2D/SDF_CircleGeometry"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Physics2D/SDF_CircleGeometry in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/Physics2D/SDF_CapsuleGeometry"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Physics2D/SDF_CapsuleGeometry in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/Physics2D/SDF_PolygonGeometry"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Physics2D/SDF_PolygonGeometry in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/Physics2D/SDF_Line"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Physics2D/SDF_Line in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+Compiling shader "Hidden/Physics2D/SDF_Point"
+  Pass "" (vp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass "" (fp)
+    Target graphics API: dx11
+    Full variant space:         2
+    After settings filtering:   2
+    After built-in stripping:   1
+    After scriptable stripping: 1
+    Processed in 0.00 seconds
+  Pass  (vp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+  Pass  (fp, dx11) finished in 0.00 seconds. Local cache hits 1 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 0 variants (0.00s CPU time), skipped 0 variants.
+    Prepared data for serialisation in 0.00s
+Serialized binary data for shader Hidden/Physics2D/SDF_Point in 0.00s
+    dx11 (total internal programs: 2, unique: 2)
+SpriteAtlasDatabase::Cleanup
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --dagfile="Library/Bee/Playerbae129a9.dag" --profile="Library/Bee/backend1.traceevents" Player
 WorkingDir: D:/CODE/Ayayo/DesktopPet
 DisplayProgressbar: Incremental Player Build
-ExitCode: 4 Duration: 2s312ms
-Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\DotNetSdk\dotnet.exe "C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\PlaybackEngines\WindowsStandaloneSupport\WinPlayerBuildProgram.exe" "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/Bee;C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Tools/BuildPipeline" "Library/Bee/Playerbae129a9.dag.json" "Library/Bee/Playerbae129a9-inputdata.json" "Library\Bee\buildprogram0.traceevents"
-WorkingDir: D:/CODE/Ayayo/DesktopPet
-ExitCode: 0 Duration: 0s410ms
-Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --dagfile="Library/Bee/Playerbae129a9.dag" --dagfilejson="Library\Bee\Playerbae129a9.dag.json" --profile="Library/Bee/backend2.traceevents" Player
-WorkingDir: D:/CODE/Ayayo/DesktopPet
-ExitCode: 0 Duration: 0s130ms
+ExitCode: 0 Duration: 0s270ms
 Total cache size 365140
-Total cache size after purge 365140, took 00:00:00.0045955
+Total cache size after purge 365140, took 00:00:00.0033865
 
 -------------------------------------------------------------------------------
 Build Report
-Information on used Assets is not available, since player data was not rebuilt.
-Do a clean build to view the Asset build report information.
+Uncompressed usage by category (Percentages based on user generated assets only):
+Textures               36.3 mb	 93.1% 
+Meshes                 0.0 kb	 0.0% 
+Animations             0.0 kb	 0.0% 
+Sounds                 0.0 kb	 0.0% 
+Shaders                6.8 kb	 0.0% 
+Other Assets           2.7 mb	 6.8% 
+Levels                 1.1 kb	 0.0% 
+File headers           9.1 kb	 0.0% 
+Total User Assets      39.0 mb	 100.0% 
+Complete build size    127.5 mb
+Used Assets and files from the Resources folder, sorted by uncompressed size:
+ 3.9 mb	 3.1% Assets/Resources/Ayayo/room/bg_x3.png
+ 2.7 mb	 2.1% Built-in Texture2D: Splash Screen Unity Logo
+ 2.6 mb	 2.1% Assets/Resources/Fonts/Cubic_11.ttf
+ 2.0 mb	 1.6% Assets/Resources/Ayayo/map/hell_ref.png
+ 1.7 mb	 1.4% Assets/Resources/Ayayo/room/bg_x4.png
+ 1.7 mb	 1.4% Assets/Resources/Ayayo/room/bg_x2.png
+ 1.3 mb	 1.1% Assets/Resources/Ayayo/map/world_x4.png
+ 1.3 mb	 1.0% Assets/Resources/Ayayo/map/world_x2.png
+ 972.1 kb	 0.7% Assets/Resources/Ayayo/battle/_stage_hi.png
+ 775.3 kb	 0.6% Assets/Resources/Ayayo/map/world_x3.png
+ 729.1 kb	 0.6% Assets/Resources/Ayayo/spear/scythe_base_x3.png
+ 729.1 kb	 0.6% Assets/Resources/Ayayo/spear/_preview45.png
+ 519.6 kb	 0.4% Resources/unity_builtin_extra
+ 443.1 kb	 0.3% Assets/Resources/Ayayo/room/bg_hd_bak.png
+ 443.1 kb	 0.3% Assets/Resources/Ayayo/room/bg.png
+ 355.5 kb	 0.3% Assets/Resources/Ayayo/battle/foes/_preview_neon.png
+ 324.1 kb	 0.2% Assets/Resources/Ayayo/spear/_check_scythe.png
+ 324.1 kb	 0.2% Assets/Resources/Ayayo/battle/hero_x3.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/chain_baphomet_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/ui/battle_ico_pot.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/ui/battle_ico_grd.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/ui/battle_ico_bolt.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/ui/battle_ico_atk.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/ui/ayayo_icon_256.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/veil_shade_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/twin_serpent_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/scythe_wraith_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/mimic_chest_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/lava_slime_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/imp_trident_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/horn_slime_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/hell_empress_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/flame_wisp_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/eye_amulet_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/cursed_tome_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/cinder_wolf_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/chain_beast_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/candle_fiend_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/blood_shard_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/wing_eye_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/pale_wolf_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/ore_golem_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/bone_hare_x4.png
+ 256.1 kb	 0.2% Assets/Resources/Ayayo/battle/foes/ash_hare_x4.png
+ 253.2 kb	 0.2% Assets/Resources/Ayayo/room/bg_old360x240.png
+ 243.1 kb	 0.2% Assets/Resources/Ayayo/battle/stage_x4.png
+ 168.9 kb	 0.1% Assets/Resources/Ayayo/ui/battle_ui_ref.png
+ 136.8 kb	 0.1% Assets/Resources/Ayayo/battle/stage_x3.png
+ 108.1 kb	 0.1% Assets/Resources/Ayayo/battle/hero_x4.png
+ 86.2 kb	 0.1% Assets/Resources/Ayayo/map/world.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_-90.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_-75.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_-60.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_-45.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_-30.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_-15.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/scythe_base.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_90.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_75.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_60.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_45.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_30.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_15.png
+ 81.1 kb	 0.1% Assets/Resources/Ayayo/spear/spear_0.png
+ 64.1 kb	 0.0% Assets/Resources/Ayayo/ui/ayayo_icon_128.png
+ 64.1 kb	 0.0% Assets/Resources/Ayayo/ui/ayayo_icon.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/head_outline.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/body_walk3.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/body_walk2.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/body_walk1.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/body_walk0.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/body_idle.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/head_outline.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/body_walk3.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/body_walk2.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/body_walk1.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/body_walk0.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/body_idle.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/body_climb3.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/body_climb2.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/body_climb1.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/body_climb0.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/head_outline.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/body_walk3.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/body_walk2.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/body_walk1.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/body_walk0.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/body_idle.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/head_outline.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/body_walk3.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/body_walk2.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/body_walk1.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/body_walk0.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/body_idle.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/body_climb3.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/body_climb2.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/body_climb1.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/body_climb0.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/sleepface.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/head_outline.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/body_walk3.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/body_walk2.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/body_walk1.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/body_walk0.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/body_idle.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/back/head_outline.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/back/body_walk3.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/back/body_walk2.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/back/body_walk1.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/back/body_walk0.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/back/body_idle.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/iris_22.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/iris_21.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/iris_20.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/iris_12.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/iris_11.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/iris_10.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/iris_02.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/iris_01.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/iris_00.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/closed.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/iris_22.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/iris_21.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/iris_20.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/iris_12.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/iris_11.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/iris_10.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/iris_02.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/iris_01.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/iris_00.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/closed.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/iris_22.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/iris_21.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/iris_20.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/iris_12.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/iris_11.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/iris_10.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/iris_02.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/iris_01.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/iris_00.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/closed.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/iris_22.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/iris_21.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/iris_20.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/iris_12.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/iris_11.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/iris_10.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/iris_02.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/iris_01.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/iris_00.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/closed.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/iris_22.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/iris_21.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/iris_20.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/iris_12.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/iris_11.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/iris_10.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/iris_02.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/iris_01.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/iris_00.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/closed.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/lids.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/head.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right45/hair.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/lids.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/head.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/right/hair.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/lids.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/head.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left45/hair.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/lids.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/head.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/left/hair.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/lids.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/head.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/front/hair.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/back/head.png
+ 56.4 kb	 0.0% Assets/Resources/Ayayo/back/hair.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/sleep_her.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/bed_quilt4.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/bed_quilt3.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/bed_quilt2.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/bed_quilt1.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/bed_quilt0.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/bed_pillow.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/bed_fire3.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/bed_fire2.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/bed_fire1.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/bed_fire0.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/bed_blanket.png
+ 52.6 kb	 0.0% Assets/Resources/Ayayo/room/bed.png
+ 36.1 kb	 0.0% Assets/Resources/Ayayo/battle/hero.png
+ 31.8 kb	 0.0% Assets/Resources/Ayayo/battle/portrait.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/ui/ayayo_icon_64.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/scythe_wraith.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/chain_baphomet.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/veil_shade.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/twin_serpent.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/pale_wolf.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/ore_golem.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/mimic_chest.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/lava_slime.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/imp_trident.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/horn_slime.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/hell_empress.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/flame_wisp.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/eye_amulet.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/cursed_tome.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/cinder_wolf.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/chain_beast.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/candle_fiend.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/bone_hare.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/blood_shard.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foe_market.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foe_forge.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foe_capital.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foe_archive.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/wing_eye.png
+ 16.1 kb	 0.0% Assets/Resources/Ayayo/battle/foes/ash_hare.png
+ 15.3 kb	 0.0% Assets/Resources/Ayayo/battle/stage.png
+ 14.2 kb	 0.0% Assets/Resources/Ayayo/mini/right45.png
+ 14.2 kb	 0.0% Assets/Resources/Ayayo/mini/right.png
+ 14.2 kb	 0.0% Assets/Resources/Ayayo/mini/left45.png
+ 14.2 kb	 0.0% Assets/Resources/Ayayo/mini/front.png
+ 14.2 kb	 0.0% Assets/Resources/Ayayo/mini/left.png
+ 14.2 kb	 0.0% Assets/Resources/Ayayo/mini/back.png
+ 9.1 kb	 0.0% Assets/Resources/Ayayo/map/player_x3.png
+ 5.3 kb	 0.0% Assets/Resources/Fonts/Cubic_11_OFL.txt
+ 1.6 kb	 0.0% Assets/Resources/Ayayo/items/cookie.png
+ 1.1 kb	 0.0% Assets/Resources/Ayayo/map/player.png
+ 0.6 kb	 0.0% Assets/Scenes/Main.unity
+ 0.5 kb	 0.0% Assets/Resources/Ayayo/battle/foes/catalog.txt
+ 0.4 kb	 0.0% Built-in Sprite: 
+ 0.1 kb	 0.0% Assets/Scripts/WindowScanner.cs
+ 0.1 kb	 0.0% Assets/Scripts/DesktopWindow.cs
+ 0.1 kb	 0.0% Assets/Scripts/TurnBattle.cs
+ 0.1 kb	 0.0% Assets/Scripts/RoomScene.cs
+ 0.1 kb	 0.0% Assets/Scripts/QuestBoard.cs
+ 0.1 kb	 0.0% Assets/Scripts/PatDetector.cs
+ 0.1 kb	 0.0% Assets/Scripts/MapExplore.cs
+ 0.1 kb	 0.0% Assets/Scripts/DanmakuGame.cs
+ 0.1 kb	 0.0% Assets/Scripts/BattleView.cs
+ 0.1 kb	 0.0% Assets/Scripts/BattleArt.cs
+ 0.1 kb	 0.0% Assets/Scripts/AutoStart.cs
+ 0.1 kb	 0.0% Assets/Scripts/WorldMap.cs
+ 0.1 kb	 0.0% Assets/Scripts/Win32.cs
+ 0.1 kb	 0.0% Assets/Scripts/UiText.cs
+ 0.1 kb	 0.0% Assets/Scripts/Schedule.cs
+ 0.1 kb	 0.0% Assets/Scripts/PetRig.cs
+ 0.1 kb	 0.0% Assets/Scripts/Music.cs
+ 0.1 kb	 0.0% Assets/Scripts/MapScene.cs
+ 0.1 kb	 0.0% Assets/Scripts/MapDefs.cs
+ 0.1 kb	 0.0% Assets/Scripts/Lines.cs
+ 0.1 kb	 0.0% Assets/Scripts/FlameBed.cs
+ 0.1 kb	 0.0% Assets/Scripts/Ending.cs
+ 0.1 kb	 0.0% Assets/Scripts/DemonUI.cs
+ 0.1 kb	 0.0% Assets/Scripts/Pix.cs
+ 0.1 kb	 0.0% Assets/Scripts/Pet.cs
+ 0.1 kb	 0.0% Assets/Scripts/Care.cs
+ 0.1 kb	 0.0% Assets/Scripts/Boot.cs
 -------------------------------------------------------------------------------
-Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 27 unused Assets / (0.8 MB). Loaded Objects now: 1282.
-Memory consumption went from 237.6 MB to 236.8 MB.
-Total: 8.308600 ms (FindLiveObjects: 0.169900 ms CreateObjectMapping: 0.014000 ms MarkObjects: 7.427200 ms  DeleteObjects: 0.596300 ms)
+Unloading 233 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 11 unused Assets / (5.4 MB). Loaded Objects now: 1316.
+Memory consumption went from 241.5 MB to 236.1 MB.
+Total: 6.890700 ms (FindLiveObjects: 0.146000 ms CreateObjectMapping: 0.014100 ms MarkObjects: 6.537000 ms  DeleteObjects: 0.098300 ms)
 
 DisplayProgressNotification: Build Successful
 Build Finished, Result: Success.
 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
 Loaded scene 'Temp/__Backupscenes/0.backup'
-	Deserialize:            0.595 ms
-	Integration:            9.946 ms
-	Integration of assets:  0.004 ms
-	Thread Wait Time:       0.010 ms
-	Total Operation Time:   10.554 ms
-Unloading 0 unused Assets / (Unknown). Loaded Objects now: 1281.
-Memory consumption went from 234.1 MB to 234.1 MB.
-Total: 14.756400 ms (FindLiveObjects: 0.212200 ms CreateObjectMapping: 0.020000 ms MarkObjects: 14.230900 ms  DeleteObjects: 0.012000 ms)
+	Deserialize:            0.771 ms
+	Integration:            6.770 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       0.168 ms
+	Total Operation Time:   7.711 ms
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 1308.
+Memory consumption went from 236.1 MB to 236.1 MB.
+Total: 11.232100 ms (FindLiveObjects: 0.167700 ms CreateObjectMapping: 0.019500 ms MarkObjects: 10.909000 ms  DeleteObjects: 0.010300 ms)
 
-##utp:{"success":true,"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1796500112008,"processId":25868,"steps":[{"description":"Call PrepareForBuild callbacks","duration":1},{"description":"Call internal build started callbacks","duration":0},{"description":"Preprocess Player","duration":21},{"description":"Save scenes before build","duration":0},{"description":"Prepare For Build","duration":9},{"description":"ProducePlayerScriptAssemblies","duration":3912},{"description":"Verify Build setup","duration":60},{"description":"Prepare assets for target platform","duration":1},{"description":"Prepare splash screen","duration":0},{"description":"Run script only build","duration":16},{"description":"Build scripts DLLs","duration":46},{"description":"Postprocess built player","duration":3059},{"description":"Call Post-Process callbacks","duration":26}],"duration":7151}
+##utp:{"success":true,"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1796500925662,"processId":35660,"steps":[{"description":"Call PrepareForBuild callbacks","duration":1},{"description":"Call internal build started callbacks","duration":2},{"description":"Preprocess Player","duration":24},{"description":"Save scenes before build","duration":1},{"description":"Prepare For Build","duration":12},{"description":"ProducePlayerScriptAssemblies","duration":1455},{"description":"Verify Build setup","duration":141},{"description":"Prepare assets for target platform","duration":6},{"description":"Prepare splash screen","duration":5},{"description":"Build scripts DLLs","duration":105},{"description":"Building scenes","duration":353},{"description":"Build GlobalGameManagers file","duration":217},{"description":"Writing asset files","duration":134},{"description":"Building Resources/unity_builtin_extra","duration":90},{"description":"Write data build dirty tracking information","duration":14},{"description":"Postprocess built player","duration":467},{"description":"Call Post-Process callbacks","duration":34}],"duration":3061}
+Worker ready: AssetImportWorkerHW0 0
 AYAYO BUILD RESULT: Succeeded -> D:\CODE\Ayayo\DesktopPet\Build\AyayoPet.exe
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -770,9 +2956,21 @@ UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOpt
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-BuildScript:Build () (at Assets/Editor/BuildScript.cs:68)
+BuildScript:Build () (at Assets/Editor/BuildScript.cs:89)
 
-(Filename: Assets/Editor/BuildScript.cs Line: 68)
+(Filename: Assets/Editor/BuildScript.cs Line: 89)
+
+[Ayayo] rcedit icon exit=0 ico=D:\CODE\Ayayo\DesktopPet\Assets\Icons\ember_seed.ico
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+BuildScript:TryStampIco (string) (at Assets/Editor/BuildScript.cs:118)
+BuildScript:Build () (at Assets/Editor/BuildScript.cs:91)
+
+(Filename: Assets/Editor/BuildScript.cs Line: 118)
 
 Batchmode quit successfully invoked - shutting down!
 [Physics::Module] Cleanup current backend.

@@ -1,0 +1,6 @@
+;!@Install@!UTF-8!
+Title="Ayayo 桌寵"
+ExtractTitle="Ayayo"
+ExtractDialogText="正在解開檔案，請稍候…"
+RunProgram="AyayoPet.exe"
+;!@InstallEnd@!

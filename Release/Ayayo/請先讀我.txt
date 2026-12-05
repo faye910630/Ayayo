@@ -1,0 +1,18 @@
+﻿Ayayo 桌寵（Windows）
+
+【怎麼玩】
+1. 解壓縮整個資料夾（不要只解出 exe）
+2. 雙擊 AyayoPet.exe
+
+【注意】
+- 整個資料夾都要留著，特別是：
+  AyayoPet.exe
+  UnityPlayer.dll
+  AyayoPet_Data\（整包）
+  MonoBleedingEdge\（若有）
+- 不要只傳單一 exe，會出現「找不到 UnityPlayer.dll」
+
+【操作】
+- 拖曳：移動位置
+- 右鍵：選單
+- 雙擊：進房間
