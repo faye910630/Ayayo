@@ -2,7 +2,9 @@
 
 Windows 點陣桌寵。Ayayo 住在桌面上：透明、無邊框、置頂；滑鼠不在身上時點擊穿透。
 
-![桌寵](shot_pet_v10_crop.png)
+![Ayayo 六視圖點陣](shot_sixview_pixel.png)
+
+六視圖：正面 · 右45° · 右側 · 左45° · 左側 · 背面（由 `turnaround/` 點陣化）
 
 ## 直接玩（免開 Unity）
 
