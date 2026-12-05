@@ -1,8 +1,4 @@
+# 快取交給上層 .gitignore；其餘（含 Build、Tools、py_pet）全部進版控
 Library/
 Temp/
 Obj/
-Logs/
-UserSettings/
-Build/
-*.csproj
-*.sln

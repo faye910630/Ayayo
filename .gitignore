@@ -1,33 +1,9 @@
-# Unity
+# Unity 快取（開專案會自動重生，體積大且機器相關）
 DesktopPet/Library/
 DesktopPet/Temp/
 DesktopPet/Obj/
-DesktopPet/Logs/
-DesktopPet/UserSettings/
-DesktopPet/Build/
-DesktopPet/*.csproj
-DesktopPet/*.sln
-DesktopPet/*.slnx
-DesktopPet/build.log
-DesktopPet/game.log
-DesktopPet/room.log
 
-# Local / generated
-.vs/
-.vscode/
-__pycache__/
+# Python
+**/__pycache__/
 *.pyc
-*.user
-*.suo
-*.pidb
-*.booproj
-*.svd
-*.pdb
-*.mdb
-*.opendb
-*.VC.db
-
-# Large / local artifacts
-*.zip
-build_*.log
-DesktopPet_unity_*.zip
+*.pyo
