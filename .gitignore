@@ -2,8 +2,24 @@
 DesktopPet/Library/
 DesktopPet/Temp/
 DesktopPet/Obj/
+DesktopPet/Logs/
+DesktopPet/UserSettings/
+DesktopPet/*.csproj
+DesktopPet/*.slnx
+DesktopPet/*.sln
+DesktopPet/.vsconfig
+
+# Unity / 建置過程紀錄
+*.log
+
+# Unity 建置產物（本機可玩，不進版控）
+DesktopPet/Build/
+
+# 舊 Unity 專案快照
+*.zip
 
 # Python
 **/__pycache__/
 *.pyc
 *.pyo
+DesktopPet/py_pet/cache/

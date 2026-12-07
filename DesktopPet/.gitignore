@@ -1,4 +1,14 @@
-# 快取交給上層 .gitignore；其餘（含 Build、Tools、py_pet）全部進版控
+# 快取與本機產生物交給上層 .gitignore
+# Tools 腳本、py_pet 原始碼仍進版控；Build 播放器本體不進版控
 Library/
 Temp/
 Obj/
+Logs/
+UserSettings/
+*.csproj
+*.slnx
+*.sln
+.vsconfig
+*.log
+Build/
+py_pet/cache/
