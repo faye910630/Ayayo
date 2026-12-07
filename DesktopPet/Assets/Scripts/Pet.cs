@@ -850,14 +850,21 @@ public class Pet : MonoBehaviour
     {
         int ww = Mathf.Max(1, desk.W), wh = Mathf.Max(1, desk.H);
         int wx = desk.l, wy = desk.t;
-        stickyWx = wx; stickyWy = wy;
-        curWx = wx; curWy = wy;
         DesktopWindow.Place(wx, wy, ww, wh);
+        // 實際客戶區可能比虛擬桌面大。相機若仍用桌面高，畫面會被拉長，腳會陷進工作列。
+        int ox = wx, oy = wy, cw = ww, ch = wh;
+        if (Win32.TryClientOnScreen(DesktopWindow.Hwnd, out var client))
+        {
+            ox = client.l; oy = client.t;
+            cw = Mathf.Max(1, client.W); ch = Mathf.Max(1, client.H);
+        }
+        stickyWx = ox; stickyWy = oy;
+        curWx = ox; curWy = oy;
         if (cam != null)
         {
-            cam.orthographicSize = wh / 2f;
-            cam.aspect = ww / (float)Mathf.Max(1, wh);
-            cam.transform.position = new Vector3(wx + ww / 2f, -(wy + wh / 2f), -10);
+            cam.orthographicSize = ch / 2f;
+            cam.aspect = cw / (float)ch;
+            cam.transform.position = new Vector3(ox + cw / 2f, -(oy + ch / 2f), -10);
         }
         transform.position = new Vector3(Mathf.Round(P.x), -(Mathf.Round(P.y) + PetRig.FeetPad), 0);
     }

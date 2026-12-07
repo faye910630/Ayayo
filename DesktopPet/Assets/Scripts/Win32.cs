@@ -46,6 +46,8 @@ public static class Win32
     [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
     [DllImport("user32.dll")] public static extern bool IsZoomed(IntPtr h);
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+    [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out RECT r);
+    [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref POINT p);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowTextLengthW(IntPtr h);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassNameW(IntPtr h, StringBuilder s, int n);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern bool SetWindowTextW(IntPtr h, string s);
@@ -70,6 +72,17 @@ public static class Win32
     [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int attr, out int v, int size);
 
     public static bool Down(int vk) => (GetAsyncKeyState(vk) & 0x8000) != 0;
+
+    /// <summary>視窗客戶區在螢幕上的位置。相機要跟實際像素 1:1，不能只信虛擬桌面尺寸。</summary>
+    public static bool TryClientOnScreen(IntPtr h, out RECT r)
+    {
+        r = default;
+        if (h == IntPtr.Zero || !GetClientRect(h, out var c) || c.W <= 0 || c.H <= 0) return false;
+        var tl = new POINT { x = 0, y = 0 };
+        if (!ClientToScreen(h, ref tl)) return false;
+        r = new RECT { l = tl.x, t = tl.y, r = tl.x + c.W, b = tl.y + c.H };
+        return true;
+    }
 
     public static RECT WorkAreaAt(int x, int y)
     {
