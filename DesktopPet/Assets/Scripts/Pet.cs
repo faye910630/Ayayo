@@ -152,7 +152,6 @@ public class Pet : MonoBehaviour
         stack.Push(NextAction());
     }
 
-
     bool HomeOnly => Care.D.lockMonitor;
     int PetXi => Mathf.RoundToInt(P.x);
     int PetYi => Mathf.RoundToInt(P.y);
@@ -1100,6 +1099,13 @@ public class Pet : MonoBehaviour
         bool over = rig.Hidden && dbed != null
             ? dbed.Contains(cursor)
             : (rig.HitTest(lx, ly) || SoftHit(lx, ly));
+        if (menuOpen)
+        {
+            HandlePetMenu(l, r);
+            lWas = l; rWas = r; mWas = m;
+            lastCursor = cursor;
+            return;
+        }
         // 按住／拖曳期間絕不可穿透，否則抓不起來
         bool wantCt = !over && !dragging && !pressOnPet;
         if (wantCt != clickThroughTarget)
@@ -1168,10 +1174,18 @@ public class Pet : MonoBehaviour
         lastCursor = cursor;
     }
 
-    // ------------------------------------------------------------------ 系統右鍵選單（不改 Unity 視窗大小，避免跳中／閃框）
-    bool menuOpen; // 僅擋同幀重複開；TrackPopupMenu 為同步阻塞
+    // ------------------------------------------------------------------ 自繪右鍵選單：開／開始用綠色，關用灰色，退下用紅色
+    bool menuOpen;
     int curWx, curWy;
     readonly List<(int id, string label)> menuItems = new List<(int, string)>();
+    Rect menuRect;
+    int menuHover = -1, menuPress = -1;
+    const float MenuRowH = 22f, MenuPad = 8f;
+    static readonly Color MenuOn = new Color(0.42f, 0.95f, 0.48f);
+    static readonly Color MenuOff = new Color(0.62f, 0.58f, 0.56f);
+    static readonly Color MenuQuit = new Color(1f, 0.38f, 0.36f);
+    static readonly Color MenuText = new Color(0.93f, 0.87f, 0.81f);
+    GUIStyle menuLabel;
 
     void ShowMenu()
     {
@@ -1197,33 +1211,125 @@ public class Pet : MonoBehaviour
         menuItems.Add((40, bootOn ? "開機啟動：開" : "開機啟動：關"));
         menuItems.Add((99, "退下"));
 
+        int longest = 4;
+        foreach (var item in menuItems) longest = Mathf.Max(longest, item.label.Length);
+        float w = Mathf.Clamp(longest * 13f + 28f, 156f, 220f);
+        float h = MenuPad * 2f + menuItems.Count * MenuRowH;
+        float x = cursor.x - curWx;
+        float y = cursor.y - curWy;
+        // 副螢幕比主螢幕矮。用整個視窗高度限位時，選單下半會掉出副螢幕。
+        var area = Win32.WorkAreaAt(Mathf.RoundToInt(cursor.x), Mathf.RoundToInt(cursor.y));
+        float left = area.l - curWx + 4f;
+        float top = area.t - curWy + 4f;
+        float right = area.r - curWx - 4f;
+        float bottom = area.b - curWy - 4f;
+        if (x + w > right) x = right - w;
+        if (y + h > bottom) y = bottom - h;
+        if (x < left) x = left;
+        if (y < top) y = top;
+        menuRect = new Rect(x, y, w, h);
+        menuHover = -1;
+        menuPress = -1;
         menuOpen = true;
         clickThroughTarget = false;
         clickThroughDelay = 0f;
         DesktopWindow.SetClickThrough(false);
         if (DesktopWindow.Hwnd != System.IntPtr.Zero)
             Win32.SetForegroundWindow(DesktopWindow.Hwnd);
+    }
 
-        var hMenu = Win32.CreatePopupMenu();
-        for (int i = 0; i < menuItems.Count; i++)
-            Win32.AppendMenuW(hMenu, Win32.MF_STRING, new System.UIntPtr((uint)(i + 1)), UiText.Clean(menuItems[i].label));
+    Color MenuColor(int id)
+    {
+        bool bootOn = Care.D.autostart || AutoStart.IsEnabled;
+        switch (id)
+        {
+            case 99: return MenuQuit;
+            case 3: return MenuOn;
+            case 5: return stayStill ? MenuOn : MenuOff;
+            case 4: return lookOn ? MenuOn : MenuOff;
+            case 30: return Care.D.spear ? MenuOff : MenuOn;
+            case 41: return Care.D.menuRestore ? MenuOn : MenuOff;
+            case 42: return Care.D.wanderRestore ? MenuOn : MenuOff;
+            case 43: return Care.D.lockMonitor ? MenuOn : MenuOff;
+            case 40: return bootOn ? MenuOn : MenuOff;
+            default: return MenuText;
+        }
+    }
 
-        int mx = Mathf.RoundToInt(cursor.x), my = Mathf.RoundToInt(cursor.y);
-        int cmd = Win32.TrackPopupMenuEx(
-            hMenu, Win32.TPM_RETURNCMD | Win32.TPM_RIGHTBUTTON,
-            mx, my, DesktopWindow.Hwnd != System.IntPtr.Zero ? DesktopWindow.Hwnd : Win32.GetActiveWindow(),
-            System.IntPtr.Zero);
-        Win32.DestroyMenu(hMenu);
+    int MenuIndexAt(Vector2 screen)
+    {
+        float lx = screen.x - curWx, ly = screen.y - curWy;
+        if (!menuRect.Contains(new Vector2(lx, ly))) return -1;
+        int i = Mathf.FloorToInt((ly - menuRect.y - MenuPad) / MenuRowH);
+        if (i < 0 || i >= menuItems.Count) return -1;
+        return i;
+    }
+
+    void CloseMenu()
+    {
         menuOpen = false;
-        rWas = true; // 避免選完立刻又觸發右鍵
+        menuHover = -1;
+        menuPress = -1;
+        rWas = true;
+    }
 
-        if (cmd >= 1 && cmd <= menuItems.Count)
-            Exec(menuItems[cmd - 1].id);
+    void HandlePetMenu(bool l, bool r)
+    {
+        clickThroughTarget = false;
+        clickThroughDelay = 0f;
+        DesktopWindow.SetClickThrough(false);
+        menuHover = MenuIndexAt(cursor);
+        if (Win32.Down(0x1B)) { CloseMenu(); return; }
+        if (l && !lWas)
+        {
+            if (menuHover >= 0) menuPress = menuHover;
+            else CloseMenu();
+            return;
+        }
+        if (!l && lWas && menuPress >= 0)
+        {
+            int pick = menuPress;
+            menuPress = -1;
+            if (pick == menuHover && pick < menuItems.Count)
+            {
+                int id = menuItems[pick].id;
+                CloseMenu();
+                Exec(id);
+            }
+        }
+        if (r && !rWas) CloseMenu();
+    }
+
+    void DrawPetMenu()
+    {
+        if (!menuOpen) return;
+        if (menuLabel == null)
+        {
+            menuLabel = new GUIStyle(DemonUI.Meta)
+            {
+                alignment = TextAnchor.MiddleLeft,
+                clipping = TextClipping.Overflow,
+                wordWrap = false,
+                fontSize = 12
+            };
+            menuLabel.normal.textColor = Color.white;
+        }
+        GUI.Box(menuRect, GUIContent.none, DemonUI.MiniPanel);
+        for (int i = 0; i < menuItems.Count; i++)
+        {
+            var row = new Rect(menuRect.x + 6f, menuRect.y + MenuPad + i * MenuRowH, menuRect.width - 12f, MenuRowH);
+            if (i == menuHover) GUI.Box(row, GUIContent.none, DemonUI.MiniItem);
+            var old = GUI.color;
+            GUI.color = MenuColor(menuItems[i].id);
+            GUI.Label(new Rect(row.x + 8f, row.y, row.width - 10f, row.height), UiText.Clean(menuItems[i].label), menuLabel);
+            GUI.color = old;
+        }
     }
 
     void OnGUI()
     {
         DemonUI.Init();
+        DrawPetMenu();
         if (bubbleT <= 0 || string.IsNullOrEmpty(bubbleText)) return;
         var bs = DemonUI.BubbleSize(bubbleText, DemonUI.MiniText, Mathf.Min(320f, Screen.width - 8f), 18f, 16f, 40f, 22f);
         float bw = bs.x, bh = bs.y;
