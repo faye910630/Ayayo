@@ -21,6 +21,11 @@ public class CareData
     public bool autostart;       // Windows 開機自動啟動桌寵
     public bool allowWander;     // 允許自行遊蕩（預設 false＝站著；舊存檔缺欄位也是 false）
 
+    // 放大窗丟鐮還原：縮窗比例與座標（care.json 可改）
+    public float restoreShrink = 0.70f;  // 縮小後寬高占該螢幕工作區的比例
+    public int restoreX = -1, restoreY = -1;  // restoreX=-1＝水平置中；縮小後底邊固定觸底，restoreY 保留不用
+    public int restoreBtnDx, restoreBtnDy;    // 還原鈕相對窗框右上角；0＝自動推算
+
     // 魔王曆養成（行程推進）
     public int year = 1, month = 1, day = 1;   // 統治第 year 年
     public int gold = 100;                     // 魔幣
@@ -78,8 +83,20 @@ public static class Care
         if (D.month < 1) D.month = 1;
         if (D.day < 1) D.day = 1;
         if (D.last == 0) D.last = Now;
+        NormalizeRestore();
         Decay(Mathf.Min(Now - D.last, 12 * 3600));
         D.last = Now;
+    }
+
+    /// <summary>舊存檔缺欄位時 JsonUtility 會給 0；補上縮窗預設值。</summary>
+    static void NormalizeRestore()
+    {
+        if (D.restoreShrink <= 0.01f)
+        {
+            D.restoreShrink = 0.70f;
+            if (D.restoreX == 0 && D.restoreY == 0) { D.restoreX = -1; D.restoreY = -1; }
+        }
+        D.restoreShrink = Mathf.Clamp(D.restoreShrink, 0.35f, 0.95f);
     }
 
     public static void Save()

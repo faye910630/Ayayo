@@ -42,6 +42,9 @@ public class Pet : MonoBehaviour
     float spearFloor, spearG = 1100f;     // 飛行中的落地高度／重力
     int spearDir = 1;
     bool bigActive; Win32.RECT bigRect;   // 丟槍時暫時放大的視窗
+    bool spearRestoreShot;               // 朝還原鈕丟出的旋轉鐮
+    float spearSpin;
+    Vector2 spearAim;
     Camera cam;
     const float SpearHalf = 80f;   // 槍長約 160 格
 
@@ -176,6 +179,8 @@ public class Pet : MonoBehaviour
         if (platform == IntPtr.Zero) choices.Add(("ignite", 0.6f, () => ActIgnite()));
         if (platform != IntPtr.Zero) choices.Add(("jump", 1.2f, () => ActJumpDown()));
         else if (HasClimbableWindow()) choices.Add(("climb", 1.4f, () => ActClimb()));
+        else if (WindowScanner.AllVisibleMaximized() && Care.D.spear && spearSprites.Count > 0)
+            choices.Add(("climb", 1.4f, () => ActRestoreClimb()));
         float sum = 0; foreach (var c in choices) sum += c.Item2;
         float r = Random.Range(0, sum);
         foreach (var c in choices)
@@ -238,7 +243,7 @@ public class Pet : MonoBehaviour
     }
 
     /// <summary>左右走。dir = 0 隨機方向，dist = 0 隨機距離。</summary>
-    IEnumerator ActWalk(int dir, float dist)
+    IEnumerator ActWalk(int dir, float dist, IntPtr watchZoom = default)
     {
         kind = "walk";
         float lo = (platform != IntPtr.Zero ? platRect.l : desk.l) + HW;
@@ -248,6 +253,7 @@ public class Pet : MonoBehaviour
         float gone = 0, phase = 0;
         while (gone < dist)
         {
+            if (watchZoom != IntPtr.Zero && Win32.IsZoomed(watchZoom)) yield break;
             float x0 = P.x;
             if (!WalkStep(dir, ref phase))
             {
@@ -283,31 +289,42 @@ public class Pet : MonoBehaviour
     }
 
     /// <summary>走到旁邊某個視窗的邊緣，背對我們爬上去，翻到視窗頂端。</summary>
-    IEnumerator ActClimb()
+    IEnumerator ActClimb(IntPtr prefer = default)
     {
         if (platform != IntPtr.Zero) yield break;
         var cands = new List<(float d, IntPtr h, int side)>();
-        foreach (var w in WindowScanner.List())
+        void Consider(IntPtr h, Win32.RECT r)
         {
-            var r = w.rect;
-            if (r.W < 3 * HW || r.t < desk.t + U * 1.05f || r.t > desk.b - 0.8f * U) continue;
+            if (r.W < 3 * HW || r.t < desk.t + U * 1.05f || r.t > desk.b - 0.8f * U) return;
             foreach (var (side, edge) in new[] { (-1, r.l), (1, r.r) })
             {
                 float ax = edge + side * 0.15f * HW;
-                if (ax > desk.l + HW && ax < desk.r - HW) cands.Add((Mathf.Abs(ax - P.x), w.hwnd, side));
+                if (ax > desk.l + HW && ax < desk.r - HW) cands.Add((Mathf.Abs(ax - P.x), h, side));
             }
+        }
+        if (prefer != IntPtr.Zero)
+        {
+            var pref = WindowScanner.GetRect(prefer);
+            if (pref != null) Consider(prefer, pref.Value);
+        }
+        else
+        {
+            foreach (var w in WindowScanner.List()) Consider(w.hwnd, w.rect);
         }
         if (cands.Count == 0) { yield return ActIdle(1f); yield break; }
         cands.Sort((a, b) => a.d.CompareTo(b.d));
         var pick = cands[Random.Range(0, Mathf.Min(3, cands.Count))];
         IntPtr hwnd = pick.h;
         int sd = pick.side;
+        Say(Lines.FoundClimb(WindowScanner.ExeName(hwnd)), 2.4f);
 
         float EdgeX(Win32.RECT r) => sd < 0 ? r.l : r.r;
         var rc = WindowScanner.GetRect(hwnd);
         if (rc == null) yield break;
+        if (Win32.IsZoomed(hwnd)) { yield return AbortMaximizedClimb(); yield break; }
         float target = EdgeX(rc.Value) + sd * 0.15f * HW;
-        if (Mathf.Abs(target - P.x) > 2) yield return ActWalk(target > P.x ? 1 : -1, Mathf.Abs(target - P.x));
+        if (Mathf.Abs(target - P.x) > 2) yield return ActWalk(target > P.x ? 1 : -1, Mathf.Abs(target - P.x), hwnd);
+        if (Win32.IsZoomed(hwnd)) { yield return AbortMaximizedClimb(); yield break; }
 
         // 轉身背對
         kind = "climb";
@@ -315,12 +332,14 @@ public class Pet : MonoBehaviour
         yield return Wait(0.25f);
         rc = WindowScanner.GetRect(hwnd);
         if (rc == null) yield break;
+        if (Win32.IsZoomed(hwnd)) { yield return AbortMaximizedClimb(); yield break; }
         float below = P.y - rc.Value.t;   // 腳離視窗頂端多遠
         float phase = 0;
         while (true)
         {
             rc = WindowScanner.GetRect(hwnd);
             if (rc == null) { yield return ActFall(0, 0); yield break; }
+            if (Win32.IsZoomed(hwnd)) { yield return AbortMaximizedClimb(); yield break; }
             var r = rc.Value;
             phase += Time.deltaTime * 6f;
             below -= ClimbSpeed * Z * Time.deltaTime * (0.6f + 0.4f * Mathf.Abs(Mathf.Sin(phase * 0.5f)));
@@ -336,6 +355,7 @@ public class Pet : MonoBehaviour
         {
             rc = WindowScanner.GetRect(hwnd);
             if (rc == null) break;
+            if (Win32.IsZoomed(hwnd)) { yield return AbortMaximizedClimb(); yield break; }
             float p = e / 0.35f;
             float tx = EdgeX(rc.Value) - sd * 1.6f * HW;
             P.x = Mathf.Lerp(x0, tx, p * p * (3 - 2 * p));
@@ -344,11 +364,21 @@ public class Pet : MonoBehaviour
         }
         rc = WindowScanner.GetRect(hwnd);
         if (rc == null) { yield return ActFall(0, 0); yield break; }
+        if (Win32.IsZoomed(hwnd)) { yield return AbortMaximizedClimb(); yield break; }
         platform = hwnd;
         platRect = rc.Value;
         P.y = platRect.t;
         Pose("front");
         yield return ActIdle(0.8f);
+    }
+
+    /// <summary>爬窗中途被放大：在半空就掉下去，並警告再按還原。</summary>
+    IEnumerator AbortMaximizedClimb()
+    {
+        Say(Lines.MaximizedAgain(), 2.8f);
+        platform = IntPtr.Zero;
+        if (P.y < Floor - 2) yield return ActFall(0, 0);
+        else yield return ActIdle(0.8f);
     }
 
     /// <summary>從視窗頂端走到邊邊跳下去。</summary>
@@ -599,9 +629,98 @@ public class Pet : MonoBehaviour
         yield return ActSpin(1);
     }
 
+    /// <summary>可見窗都放大時：旋轉業火鐮打還原鈕，縮成可設定大小後再爬上去。</summary>
+    IEnumerator ActRestoreClimb()
+    {
+        if (platform != IntPtr.Zero) yield break;
+        if (!Care.D.spear || spearSprites.Count == 0)
+        {
+            Say(Lines.NeedSpearRestore(), 2.8f);
+            yield break;
+        }
+        if (!WindowScanner.TryTopMaximized(Mathf.RoundToInt(P.x), Mathf.RoundToInt(P.y), out var top)) { yield return ActIdle(1f); yield break; }
+        IntPtr hwnd = top.hwnd;
+        Say(Lines.FoundMaximized(WindowScanner.ExeName(hwnd)), 2.4f);
+        yield return Wait(0.7f);
+        var rc = WindowScanner.GetRect(hwnd);
+        if (rc == null) yield break;
+        spearAim = WindowScanner.RestoreButton(rc.Value);
+
+        kind = "restore";
+        CoverRestoreThrow(spearAim);
+
+        Pose(spearAim.x >= P.x ? "right" : "left");
+        spear = SpearState.Raised;
+        spearRestoreShot = true;
+        spearSpin = 0;
+        spearAng = 45; spearFlip = spearAim.x < P.x;
+        for (float e = 0; e < 0.38f; e += Time.deltaTime)
+        {
+            spearPos = new Vector2(P.x, P.y - 88 - rig.Lift);
+            yield return null;
+        }
+
+        var start = new Vector2(P.x, P.y - 90);
+        float dist = Vector2.Distance(start, spearAim);
+        float T = Mathf.Clamp(dist / 420f, 0.75f, 1.45f);
+        float arc = Mathf.Clamp(dist * 0.16f, 36f, 150f);
+        spearPos = start;
+        spearDir = spearAim.x >= P.x ? 1 : -1;
+        spear = SpearState.Flying;
+        Say(Lines.RestoreThrow(), 2.4f);
+        float fly = 0;
+        while (fly < T)
+        {
+            fly += Time.deltaTime;
+            float u = Mathf.Clamp01(fly / T);
+            spearPos = Vector2.Lerp(start, spearAim, u);
+            spearPos.y -= Mathf.Sin(u * Mathf.PI) * arc;
+            yield return null;
+        }
+        spearPos = spearAim;
+        spear = SpearState.Stuck;
+        yield return Wait(0.12f);
+
+        var shrunk = WindowScanner.ShrinkMaximized(hwnd);
+        Win32.SetForegroundWindow(hwnd);
+        yield return Wait(0.18f);
+        spear = SpearState.Back;
+        spearRestoreShot = false;
+        bigActive = false;
+        if (shrunk == null)
+        {
+            Say("……這個窗不肯縮小。", 2.6f);
+            yield break;
+        }
+        for (int i = 0; i < 12; i++)
+        {
+            var now = WindowScanner.GetRect(hwnd);
+            if (now != null && !Win32.IsZoomed(hwnd) && now.Value.t >= desk.t + U * 1.05f) break;
+            yield return null;
+        }
+        Say(Lines.RestoreHit(), 2.6f);
+        yield return Wait(0.2f);
+        yield return ActClimb(hwnd);
+    }
+
+    void CoverRestoreThrow(Vector2 aim)
+    {
+        int pad = 110;
+        int l = Mathf.FloorToInt(Mathf.Min(P.x, aim.x) - pad);
+        int r = Mathf.CeilToInt(Mathf.Max(P.x, aim.x) + pad);
+        int t = Mathf.FloorToInt(Mathf.Min(P.y - 140, aim.y) - pad - 160);
+        int b = Mathf.CeilToInt(Mathf.Max(P.y + PetRig.FeetPad + 8, aim.y) + pad);
+        l = Mathf.Max(l, desk.l); t = Mathf.Max(t, desk.t);
+        r = Mathf.Min(r, desk.r); b = Mathf.Min(b, desk.b);
+        if (r - l < DesktopWindow.DefaultW) { int mid = (l + r) / 2; l = mid - DesktopWindow.DefaultW / 2; r = l + DesktopWindow.DefaultW; }
+        if (b - t < DesktopWindow.DefaultH) { int mid = (t + b) / 2; t = mid - DesktopWindow.DefaultH / 2; b = t + DesktopWindow.DefaultH; }
+        bigRect = new Win32.RECT { l = l, t = t, r = r, b = b };
+        bigActive = true;
+    }
+
     void ExpandThrowBounds()
     {
-        if (!bigActive) return;
+        if (!bigActive || spearRestoreShot) return;
         bigRect.l = Mathf.Min(bigRect.l, Mathf.FloorToInt(Mathf.Min(P.x, spearPos.x) - 90));
         bigRect.r = Mathf.Max(bigRect.r, Mathf.CeilToInt(Mathf.Max(P.x, spearPos.x) + 90));
         bigRect.t = Mathf.Min(bigRect.t, Mathf.FloorToInt(Mathf.Min(P.y - 120, spearPos.y - 90)));
@@ -611,6 +730,7 @@ public class Pet : MonoBehaviour
     void AbortThrow()
     {
         if (spear != SpearState.Back) spear = SpearState.Back;
+        spearRestoreShot = false;
         bigActive = false;
     }
 
@@ -621,18 +741,28 @@ public class Pet : MonoBehaviour
         if (spear == SpearState.Flying)
         {
             dt = Mathf.Min(dt, 0.05f);
-            spearVel.y += spearG * dt;
-            spearPos += spearVel * dt;
-            float ang = Mathf.Atan2(-spearVel.y, Mathf.Abs(spearVel.x)) * Mathf.Rad2Deg;
-            spearAng = Mathf.Clamp(Mathf.RoundToInt(ang / 15f) * 15, -90, 90);
-            spearFlip = spearDir < 0;
-            float tipY = spearPos.y - Mathf.Sin(spearAng * Mathf.Deg2Rad) * SpearHalf;
-            if (spearVel.y > 0 && tipY >= spearFloor + 3)
+            if (spearRestoreShot)
             {
-                spearPos.y -= tipY - (spearFloor + 3);
-                spear = SpearState.Stuck;
+                spearSpin += 540f * dt;
+                int step = ((int)(spearSpin / 15f) % 13 + 13) % 13;
+                spearAng = -90 + step * 15;
+                spearFlip = ((int)(spearSpin / 180f) & 1) == 1;
             }
-            else if (spearPos.y > spearFloor + 240) spear = SpearState.Stuck;
+            else
+            {
+                spearVel.y += spearG * dt;
+                spearPos += spearVel * dt;
+                float ang = Mathf.Atan2(-spearVel.y, Mathf.Abs(spearVel.x)) * Mathf.Rad2Deg;
+                spearAng = Mathf.Clamp(Mathf.RoundToInt(ang / 15f) * 15, -90, 90);
+                spearFlip = spearDir < 0;
+                float tipY = spearPos.y - Mathf.Sin(spearAng * Mathf.Deg2Rad) * SpearHalf;
+                if (spearVel.y > 0 && tipY >= spearFloor + 3)
+                {
+                    spearPos.y -= tipY - (spearFloor + 3);
+                    spear = SpearState.Stuck;
+                }
+                else if (spearPos.y > spearFloor + 240) spear = SpearState.Stuck;
+            }
             ExpandThrowBounds();
         }
 
@@ -666,38 +796,11 @@ public class Pet : MonoBehaviour
     Vector2 bubbleCachedSize;
     int stickyWx = int.MinValue, stickyWy = int.MinValue; // 黏窗：只搬窗不改大小，避免 SetResolution 甩到螢幕中央
 
-    /// <summary>固定 DefaultW×H，只搬窗跟隨人物。禁止中途改解析度（會跳中／閃框）。</summary>
+    /// <summary>視窗從一開始就罩住整個虛擬桌面。換螢幕時不搬窗、不改解析度，避免白底閃一下。</summary>
     void PlaceWindow()
     {
-        const int W0 = DesktopWindow.DefaultW, H0 = DesktopWindow.DefaultH;
-        const int PadX = 80;
-        const int PadY = 140;   // 身高約 120，往上爬時頭與對話泡泡都要留在窗內
-        int ww = W0, wh = H0;
-        int idealWx = Mathf.RoundToInt(P.x - ww / 2f);
-        int idealWy = Mathf.RoundToInt(P.y - (120 - PetRig.FeetPad) - (wh - 140));
-        int wx, wy;
-        bool follow = dragging || kind == "climb" || kind == "fall" || stickyWx == int.MinValue;
-        if (follow)
-        {
-            wx = idealWx; wy = idealWy;
-        }
-        else
-        {
-            wx = stickyWx; wy = stickyWy;
-            if (P.x - wx < PadX) wx = Mathf.RoundToInt(P.x - PadX);
-            else if (wx + ww - P.x < PadX) wx = Mathf.RoundToInt(P.x - (ww - PadX));
-            if (P.y - wy < PadY) wy = Mathf.RoundToInt(P.y - PadY);
-            else if (wy + wh - P.y < PadY + 24) wy = Mathf.RoundToInt(P.y - (wh - PadY - 24));
-        }
-        // 槍在飛時只輕推視窗罩住槍尖，仍不改大小
-        if (spear == SpearState.Flying || spear == SpearState.Stuck)
-        {
-            int sx = Mathf.RoundToInt(spearPos.x), sy = Mathf.RoundToInt(spearPos.y);
-            if (sx - wx < 40) wx = sx - 40;
-            else if (wx + ww - sx < 40) wx = sx - (ww - 40);
-            if (sy - wy < 40) wy = sy - 40;
-            else if (wy + wh - sy < 40) wy = sy - (wh - 40);
-        }
+        int ww = Mathf.Max(1, desk.W), wh = Mathf.Max(1, desk.H);
+        int wx = desk.l, wy = desk.t;
         stickyWx = wx; stickyWy = wy;
         curWx = wx; curWy = wy;
         DesktopWindow.Place(wx, wy, ww, wh);
@@ -878,6 +981,13 @@ public class Pet : MonoBehaviour
     {
         if (platform == IntPtr.Zero || dragging) return;
         var rc = WindowScanner.GetRect(platform);
+        if (Win32.IsZoomed(platform))
+        {
+            platform = IntPtr.Zero;
+            Say(Lines.MaximizedOnTop(), 2.8f);
+            Run(ActFall(0, 0));
+            return;
+        }
         if (rc == null || rc.Value.W < 2 * HW || rc.Value.t < work.t + 0.5f * U || rc.Value.t > work.b - 10)
         {
             platform = IntPtr.Zero;
@@ -1076,8 +1186,18 @@ public class Pet : MonoBehaviour
             case 1: if (!Care.D.sleeping) { Run(ActSpin(2)); Say(Lines.Spin()); } break;
             case 2:
                 if (platform != IntPtr.Zero) Run(ActJumpDown());
-                else if (!HasClimbableWindow()) Say("……沒有可爬的窗。本王不爬空氣。", 2.8f);
-                else Run(ActClimb());
+                else if (HasClimbableWindow()) Run(ActClimb());
+                else if (WindowScanner.AllVisibleMaximized())
+                {
+                    if (!Care.D.spear || spearSprites.Count == 0)
+                    {
+                        if (WindowScanner.TryTopMaximized(Mathf.RoundToInt(P.x), Mathf.RoundToInt(P.y), out var topMax))
+                            Say(Lines.FoundMaximized(WindowScanner.ExeName(topMax.hwnd)) + Lines.NeedSpearRestore(), 3.2f);
+                        else Say(Lines.NeedSpearRestore(), 2.8f);
+                    }
+                    else Run(ActRestoreClimb());
+                }
+                else Say(Lines.FoundNone() + "……沒有可爬的窗。本王不爬空氣。", 2.8f);
                 break;
             case 3:
                 stayStill = false;

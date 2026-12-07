@@ -202,6 +202,23 @@ public static class Lines
         "爬上去……這是征服之路。",
         "這裡視野不錯。可以看到你有多矮。",
         "窗沿是臨時王座。跪下也可以，站著也行。");
+    public static string RestoreThrow() => Pick(
+        "還原鈕？本王的鐮會替你按。",
+        "放大的窗太傲慢了。業火鐮，旋轉！",
+        "看清楚，這一擊打的是還原。",
+        "窗太大，本王不爬空氣。先把它削成跑道。");
+    public static string RestoreHit() => Pick(
+        "縮小了。現在可以當跑道。",
+        "窗聽懂了。……其實是被打懂的。",
+        "還原完成。接下來是征服。",
+        "百分比剛好。凡人的桌面也該讓路。");
+    public static string NeedSpearRestore() => "沒有業火鐮，打不開還原鈕。先背負。";
+    public static string FoundExe(string exe) => "受死把" + exe + " 吃我LB3";
+    public static string FoundClimb(string exe) => FoundExe(exe);
+    public static string FoundMaximized(string exe) => FoundExe(exe);
+    public static string FoundNone() => "沒有視窗。";
+    public static string MaximizedAgain() => "王道被你毀了。你也想被鐮刀砸嗎";
+    public static string MaximizedOnTop() => "你也想被鐮刀砸嗎";
     public static string JumpDown() => Pick(
         "下去了。", "嘿！落地無塵，魔王優雅。",
         "接住我……開玩笑的。摔死你負責。",

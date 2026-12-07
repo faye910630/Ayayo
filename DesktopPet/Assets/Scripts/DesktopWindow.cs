@@ -16,6 +16,7 @@ public class DesktopWindow : MonoBehaviour
     static int lastX = int.MinValue, lastY = int.MinValue;
     static bool clickThrough = true;
     static bool wantClickThrough = true;
+    public static bool ClickThrough => wantClickThrough;
     static int reapply;
     static float topmostT;
     float guardT;
@@ -28,9 +29,11 @@ public class DesktopWindow : MonoBehaviour
         {
             reapply--;
             clickThrough = wantClickThrough;
-            // 放大後只補穿透／樣式，不要每幀 FRAMECHANGED（會閃白框）
-            if (reapply == 0) { ApplyStylesOnly(); ApplyClickThrough(); }
-            else ApplyClickThrough();
+            // 改解析度後只把窗釘回預定座標，避免每幀改樣式造成閃爍
+            if (lastX != int.MinValue)
+                Win32.SetWindowPos(Hwnd, IntPtr.Zero, lastX, lastY, curW, curH,
+                    Win32.SWP_NOACTIVATE | Win32.SWP_NOZORDER | Win32.SWP_NOSENDCHANGING);
+            if (reapply == 0) ApplyClickThrough();
             return;
         }
         // 偶爾確認置頂（不動位置／大小、不 FRAMECHANGED）
@@ -53,8 +56,10 @@ public class DesktopWindow : MonoBehaviour
 
     void Awake()
     {
-        Screen.SetResolution(DefaultW, DefaultH, FullScreenMode.Windowed);
-        curW = DefaultW; curH = DefaultH;
+        var desk = DesktopBounds();
+        int w = Mathf.Max(DefaultW, desk.W), h = Mathf.Max(DefaultH, desk.H);
+        Screen.SetResolution(w, h, FullScreenMode.Windowed);
+        curW = w; curH = h;
     }
 
     System.Collections.IEnumerator Start()
@@ -146,7 +151,13 @@ public class DesktopWindow : MonoBehaviour
     {
         bool sizeChanged = w != curW || h != curH;
         bool moved = x != lastX || y != lastY;
-        if (!sizeChanged && !moved) return;
+        if (!sizeChanged && !moved && Hwnd != IntPtr.Zero)
+        {
+            Win32.GetWindowRect(Hwnd, out var now);
+            if (now.l == x && now.t == y) return;
+            moved = true;
+        }
+        else if (!sizeChanged && !moved) return;
 
         lastX = x; lastY = y;
 
@@ -157,9 +168,9 @@ public class DesktopWindow : MonoBehaviour
             reapply = 4;
             if (Hwnd != IntPtr.Zero)
             {
-                // 改大小才 SHOW＋FRAMECHANGED；走路純移動走下面分支
-                Win32.SetWindowPos(Hwnd, Win32.HWND_TOPMOST, x, y, w, h,
-                    Win32.SWP_NOACTIVATE | Win32.SWP_SHOWWINDOW | Win32.SWP_FRAMECHANGED);
+                // 改大小只搬位置與尺寸，不 SHOW、不 FRAMECHANGED，減少閃一下
+                Win32.SetWindowPos(Hwnd, IntPtr.Zero, x, y, w, h,
+                    Win32.SWP_NOACTIVATE | Win32.SWP_NOZORDER | Win32.SWP_NOSENDCHANGING);
             }
             return;
         }

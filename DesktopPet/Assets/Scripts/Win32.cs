@@ -23,6 +23,8 @@ public static class Win32
     public const uint WS_EX_LAYERED = 0x00080000, WS_EX_TRANSPARENT = 0x00000020, WS_EX_TOOLWINDOW = 0x00000080;
     public static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
     public const uint SWP_NOSIZE = 0x1, SWP_NOMOVE = 0x2, SWP_NOZORDER = 0x4, SWP_NOACTIVATE = 0x10, SWP_SHOWWINDOW = 0x40, SWP_FRAMECHANGED = 0x20, SWP_NOSENDCHANGING = 0x400;
+    public const int SW_RESTORE = 9;
+    public const int SM_CXSIZE = 30, SM_CYSIZE = 31, SM_CYCAPTION = 4, SM_CYFRAME = 33, SM_CXPADDEDBORDER = 92;
     public const int VK_LBUTTON = 0x01, VK_RBUTTON = 0x02, VK_MBUTTON = 0x04;
     public const uint MF_STRING = 0x0, MF_CHECKED = 0x8, MF_SEPARATOR = 0x800;
     public const uint TPM_RETURNCMD = 0x100, TPM_RIGHTBUTTON = 0x2;
@@ -31,6 +33,8 @@ public static class Win32
     public delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
 
     [DllImport("user32.dll")] public static extern IntPtr GetActiveWindow();
+    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] public static extern IntPtr MonitorFromWindow(IntPtr h, uint flags);
     [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] public static extern IntPtr GetWindowLongPtr(IntPtr h, int i);
     [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] public static extern IntPtr SetWindowLongPtr(IntPtr h, int i, IntPtr v);
     [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
@@ -73,6 +77,15 @@ public static class Win32
         var mi = new MONITORINFO { cbSize = Marshal.SizeOf(typeof(MONITORINFO)) };
         GetMonitorInfoW(mon, ref mi);
         return mi.rcWork;
+    }
+
+    public static RECT MonitorBoundsAt(int x, int y)
+    {
+        var mon = MonitorFromPoint(new POINT { x = x, y = y }, 2 /* NEAREST */);
+        var mi = new MONITORINFO { cbSize = Marshal.SizeOf(typeof(MONITORINFO)) };
+        GetMonitorInfoW(mon, ref mi);
+        if (mi.rcMonitor.W <= 0 || mi.rcMonitor.H <= 0) return VirtualScreen();
+        return mi.rcMonitor;
     }
 
     /// <summary>整個虛擬桌面（含副螢幕；左／上螢幕可能是負座標）。</summary>
