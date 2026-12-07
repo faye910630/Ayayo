@@ -121,7 +121,7 @@ public class RoomScene : MonoBehaviour
     void Say(string s)
     {
         if (string.IsNullOrEmpty(s)) return;
-        line = s; shown = ""; sayT = 0;
+        line = Lines.BubbleText(s); shown = ""; sayT = 0;
     }
 
     /// <summary>正面背槍：與桌寵相同錨點，但再往左偏，斜槍不要從身體正中穿過。</summary>
@@ -145,7 +145,7 @@ public class RoomScene : MonoBehaviour
         if (reloadT > 1f)
         {
             reloadT = 0;
-            if (Care.ChangedOnDisk()) { Care.Load(); Music.Refresh(); if (!string.IsNullOrEmpty(Care.D.say) && Care.D.say != line) Say(Care.D.say); }
+            if (Care.ChangedOnDisk()) { Care.Load(); Music.Refresh(); if (!string.IsNullOrEmpty(Care.D.say) && Lines.BubbleText(Care.D.say) != line) Say(Care.D.say); }
         }
         shown = line.Substring(0, Mathf.Min(line.Length, (int)(sayT * 18)));   // 逐字打出
 
@@ -307,8 +307,8 @@ public class RoomScene : MonoBehaviour
         // 底對話先佔位；名牌高度另留
         float padX = 48f, padTop = 28f, padBot = 16f;
         float innerW = sw - 24 - padX;
-        float textH = DemonUI.TextBlockHeight(string.IsNullOrEmpty(line) ? " " : line, DemonUI.Text, innerW, 28f, 100f);
-        float dlgH = Mathf.Clamp(textH + padTop + padBot, 88f, 130f);
+        float textH = DemonUI.TextBlockHeight(string.IsNullOrEmpty(line) ? " " : line, DemonUI.Text, innerW, 28f, 168f);
+        float dlgH = Mathf.Clamp(textH + padTop + padBot, 88f, 210f);
         float dlgY = sh - dlgH - 12f;
         float nameH = 36f;
         float leftW = 300f;
@@ -430,7 +430,7 @@ public class RoomScene : MonoBehaviour
             bool onBed = Care.D.sleeping && fbed.Loaded && mouse.x >= BedX && mouse.x < BedX + 160 && mouse.y >= BedY && mouse.y < BedY + 84;
             if (onBed || (!Care.D.sleeping && rig.HitTest(lx, ly)))
             {
-                if (Care.D.sleeping) Say("……Zzz。（睡得很熟）");
+                if (Care.D.sleeping) Say("……Zzz。（睡得很熟）。");
                 else
                 {
                     Say(Care.Mutter());

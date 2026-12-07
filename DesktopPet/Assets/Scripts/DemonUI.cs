@@ -96,15 +96,51 @@ public static class DemonUI
         return Mathf.Clamp(h, minH, maxH);
     }
 
-    /// <summary>短句用內容寬；長句在 maxW 內換行。回傳泡泡外框大小。</summary>
+    static GUIStyle bubbleMeasure;
+
+    /// <summary>氣泡寬高跟著文字走：短句收窄，長句加寬；超過上限才折行並加高。</summary>
     public static Vector2 BubbleSize(string s, GUIStyle st, float maxW, float padX, float padY, float minW, float minH)
     {
         if (string.IsNullOrEmpty(s)) s = " ";
         s = UiText.Clean(s);
-        float raw = st.CalcSize(new GUIContent(s.Replace("\n", " "))).x;
-        float w = Mathf.Clamp(raw + padX, minW, maxW);
-        float h = st.CalcHeight(new GUIContent(s), w - padX) + padY;
-        return new Vector2(w, Mathf.Max(minH, h));
+        if (bubbleMeasure == null || bubbleMeasure.font != st.font || bubbleMeasure.fontSize != st.fontSize)
+            bubbleMeasure = new GUIStyle(st) { wordWrap = false, clipping = TextClipping.Overflow };
+
+        float innerMax = Mathf.Max(8f, maxW - padX);
+        float lineH = Mathf.Max(12f, bubbleMeasure.CalcSize(new GUIContent("字")).y);
+        float longest = 0f;
+        int rows = 0;
+        var lines = s.Split('\n');
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string line = lines[i] ?? "";
+            float lw = line.Length == 0 ? 0f : bubbleMeasure.CalcSize(new GUIContent(line)).x;
+            longest = Mathf.Max(longest, lw);
+            rows += RowsForWidth(bubbleMeasure, line, innerMax);
+        }
+        if (rows < 1) rows = 1;
+
+        // 多留 4px，避免點陣字量寬偏短時最後一字被折到下一行
+        float w = Mathf.Clamp(Mathf.Min(longest, innerMax) + padX + 4f, minW, maxW);
+        float h = Mathf.Max(minH, rows * lineH + padY);
+        return new Vector2(Mathf.Ceil(w), Mathf.Ceil(h));
+    }
+
+    static int RowsForWidth(GUIStyle st, string line, float maxW)
+    {
+        if (string.IsNullOrEmpty(line)) return 1;
+        if (st.CalcSize(new GUIContent(line)).x <= maxW) return 1;
+        int rows = 1, start = 0;
+        for (int i = 1; i <= line.Length; i++)
+        {
+            float w = st.CalcSize(new GUIContent(line.Substring(start, i - start))).x;
+            if (w > maxW && i - start > 1)
+            {
+                rows++;
+                start = i - 1;
+            }
+        }
+        return rows;
     }
 
     /// <summary>畫一個框的 9 宮格貼圖：n×n 點陣格，外圈血紅雙線、角落尖刺（spikes = true）。</summary>

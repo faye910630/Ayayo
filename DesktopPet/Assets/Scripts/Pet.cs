@@ -90,7 +90,11 @@ public class Pet : MonoBehaviour
     void Say(string s, float dur = 3.2f)
     {
         if (string.IsNullOrEmpty(s)) return;
-        bubbleText = s; bubbleT = dur + 1f; lastSayT = Time.time;
+        bubbleText = Lines.BubbleText(s);
+        int lines = 1;
+        for (int i = 0; i < bubbleText.Length; i++) if (bubbleText[i] == '\n') lines++;
+        bubbleT = dur + 1f + 0.35f * Mathf.Max(0, lines - 1);
+        lastSayT = Time.time;
         bubbleCachedSize = Vector2.zero;   // 下次 PlaceWindow 重算泡泡範圍
     }
     void SayMaybe(string s, float chance) { if (Random.value < chance && Time.time - lastSayT > 4f) Say(s); }
@@ -1166,7 +1170,7 @@ public class Pet : MonoBehaviour
     {
         DemonUI.Init();
         if (bubbleT <= 0 || string.IsNullOrEmpty(bubbleText)) return;
-        var bs = DemonUI.BubbleSize(bubbleText, DemonUI.MiniText, Mathf.Min(280f, Screen.width - 8f), 16f, 12f, 48f, 24f);
+        var bs = DemonUI.BubbleSize(bubbleText, DemonUI.MiniText, Mathf.Min(320f, Screen.width - 8f), 18f, 16f, 40f, 22f);
         float bw = bs.x, bh = bs.y;
         float cx = Mathf.Round(P.x) - curWx, top = Mathf.Round(P.y) - 120 + 6 - curWy - bh;
         float bx = Mathf.Clamp(cx - bw / 2, 2, Screen.width - bw - 2);
@@ -1175,7 +1179,7 @@ public class Pet : MonoBehaviour
         GUI.Box(br, GUIContent.none, DemonUI.MiniPanel);
         var old = GUI.color;
         if (bubbleT < 0.4f) GUI.color = new Color(1, 1, 1, bubbleT / 0.4f);
-        GUI.Label(new Rect(br.x + 8, br.y + 6, br.width - 16, br.height - 10), UiText.Clean(bubbleText), DemonUI.MiniText);
+        GUI.Label(new Rect(br.x + 8, br.y + 6, br.width - 16, br.height - 10), bubbleText, DemonUI.MiniText);
         GUI.color = old;
     }
 

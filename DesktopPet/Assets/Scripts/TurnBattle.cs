@@ -119,7 +119,7 @@ public static class TurnBattle
             pDef = 2 + (int)Care.D.might / 20,
             defending = false,
             wardReady = Care.D.ward > 0,
-            log = $"挑戰[{foe.name}]! HP {foe.hp}",
+            log = $"挑戰[{foe.name}]！HP {foe.hp}。",
             over = false,
             won = false,
             siteId = site
@@ -158,7 +158,7 @@ public static class TurnBattle
                 d.mood -= costMood;
                 int dmg = Mathf.Max(2, s.pAtk + (int)Care.D.intellect / 10 + Random.Range(0, 4) - s.foe.def / 3);
                 s.ehp -= dmg;
-                line = $"魔彈轟擊! {dmg} 傷 (心情 -{costMood})。";
+                line = $"魔彈轟擊！{dmg} 傷（心情 -{costMood}）。";
                 break;
             }
             case Act.Potion:

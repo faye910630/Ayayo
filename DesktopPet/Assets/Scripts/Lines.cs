@@ -213,12 +213,12 @@ public static class Lines
         "還原完成。接下來是征服。",
         "百分比剛好。凡人的桌面也該讓路。");
     public static string NeedSpearRestore() => "沒有業火鐮，打不開還原鈕。先背負。";
-    public static string FoundExe(string exe) => "受死把" + exe + " 吃我LB3";
+    public static string FoundExe(string exe) => "受死把" + exe + "！吃我終結時刻！";
     public static string FoundClimb(string exe) => FoundExe(exe);
     public static string FoundMaximized(string exe) => FoundExe(exe);
     public static string FoundNone() => "沒有視窗。";
-    public static string MaximizedAgain() => "王道被你毀了。你也想被鐮刀砸嗎";
-    public static string MaximizedOnTop() => "你也想被鐮刀砸嗎";
+    public static string MaximizedAgain() => "王道被你毀了。你也想被鐮刀砸嗎？";
+    public static string MaximizedOnTop() => "你也想被鐮刀砸嗎？";
     public static string JumpDown() => Pick(
         "下去了。", "嘿！落地無塵，魔王優雅。",
         "接住我……開玩笑的。摔死你負責。",
@@ -227,7 +227,7 @@ public static class Lines
         "放、放我下來！這是绑架魔王！國際罪行！",
         "不准拎著魔王！本王不是購物袋！",
         "……好高。深淵突然變遠了。",
-        "哇啊——！記、記下你的座標了！",
+        "哇啊——！你、你給我記住！",
         "拖曳罪！最高刑罰是……給本王點心！");
 
     public static string Trial(bool cleared) => cleared
@@ -356,6 +356,45 @@ public static class Lines
             "……你是在尋求認同嗎？給你一點點。",
             "深淵表示：無意見。本王表示：無聊。",
             "說完了？輪到本王宣告——今日你依然是眷屬。恭喜。");
+    }
+
+    /// <summary>依 。！？!? 斷句換行。標點留在上一行，句尾不另起空行。</summary>
+    public static string WrapSpeech(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return s;
+        var sb = new System.Text.StringBuilder(s.Length + 8);
+        for (int i = 0; i < s.Length; i++)
+        {
+            char c = s[i];
+            sb.Append(c);
+            if (c == '\n') continue;
+            if (c != '。' && c != '！' && c != '？' && c != '!' && c != '?') continue;
+            while (i + 1 < s.Length)
+            {
+                char n = s[i + 1];
+                if (n == '」' || n == '』' || n == '）' || n == ')' || n == '"' || n == '\'' || n == '’')
+                {
+                    sb.Append(n);
+                    i++;
+                }
+                else break;
+            }
+            int j = i + 1;
+            while (j < s.Length && (s[j] == ' ' || s[j] == '　')) j++;
+            if (j >= s.Length || s[j] == '\n') { i = j - 1; continue; }
+            char next = s[j];
+            if (next == '。' || next == '！' || next == '？' || next == '!' || next == '?') continue;
+            sb.Append('\n');
+            i = j - 1;
+        }
+        return sb.ToString();
+    }
+
+    /// <summary>氣泡與房間對話用：先清洗缺字，再依標點換行。</summary>
+    public static string BubbleText(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return s;
+        return WrapSpeech(UiText.Clean(s));
     }
 
     static bool Has(string m, params string[] keys)

@@ -107,13 +107,13 @@ public static class QuestBoard
         d.questsDone++;
         d.activeQuest = "";
         d.questProg = 0;
-        string loot = $"完成[{q.name}]! +{q.gold}幣";
+        string loot = $"完成[{q.name}]！+{q.gold}幣";
         if (q.potion > 0) loot += $" 藥x{q.potion}";
         if (q.ward > 0) loot += $" 符x{q.ward}";
         if (q.ore > 0) loot += $" 礦x{q.ore}";
         if (q.might > 0) loot += $" 戰+{q.might}";
         if (q.intellect > 0) loot += $" 智+{q.intellect}";
-        return loot;
+        return loot + "。";
     }
 
     public static string ProgressLine(CareData d)

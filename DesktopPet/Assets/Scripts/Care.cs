@@ -184,7 +184,7 @@ public static class Care
             d.gold -= cost;
             float before = d.energy;
             d.energy = Mathf.Min(100, d.energy + 35);
-            s = $"注入業火精華。魔力 {(int)before}→{(int)d.energy}  (-{cost}幣)";
+            s = $"注入業火精華。魔力 {(int)before}→{(int)d.energy}  (-{cost}幣)。";
             d.say = s;
         });
         return s;

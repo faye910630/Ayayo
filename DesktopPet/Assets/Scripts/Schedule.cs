@@ -227,7 +227,7 @@ public static class Schedule
             {
                 if (Random.value < 0.22f) msg += "\n" + RandomEvent(d);
                 Care.AdvanceDay();
-                msg += $"\n-- {Care.DateText}  魔幣 {d.gold}  壓力 {(int)d.stress}";
+                msg += $"\n-- {Care.DateText}  魔幣 {d.gold}  壓力 {(int)d.stress}。";
             }
             d.say = msg;
             d.sleeping = false;
