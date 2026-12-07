@@ -15,6 +15,7 @@ public class Pet : MonoBehaviour
     public Vector2 P;
     Vector2 cursor;
     Win32.RECT work;                 // 目前所在螢幕的工作區（不含工作列）
+    Win32.RECT desk;                 // 整個虛擬桌面，走路／拖曳可跨螢幕
     IntPtr platform;                 // 站在哪個視窗頂端（0 = 地面）
     Win32.RECT platRect;
     readonly Stack<IEnumerator> stack = new Stack<IEnumerator>();
@@ -60,6 +61,7 @@ public class Pet : MonoBehaviour
         }
         spearSr = Pix.Make("Spear", null, -1);
         cursor = DesktopWindow.Cursor();
+        desk = DesktopWindow.DesktopBounds();
         work = DesktopWindow.WorkArea(cursor);
         stayStill = !Care.D.allowWander; // 預設停止移動，用拖曳改位置
         // 出生在工作區底部中央，不要從半空摔下來（會看起來亂跳）
@@ -106,10 +108,16 @@ public class Pet : MonoBehaviour
         UpdateChatter(dt);
         t += dt;
         cursor = DesktopWindow.Cursor();
+        desk = DesktopWindow.DesktopBounds();
         work = DesktopWindow.WorkArea(P + new Vector2(0, -10));
         UpdatePlatform();
         HandleMouse(dt);
-        if (!dragging && platform == IntPtr.Zero && P.y > work.b) P.y = work.b;
+        if (!dragging && platform == IntPtr.Zero)
+        {
+            if (P.y > work.b) P.y = work.b;
+            else if (P.y < work.b - 2 && kind != "fall" && kind != "sleep" && kind != "climb")
+                Run(ActFall(0, 0));
+        }
         UpdateCare(dt);
         if (patT > 0) PatPose(dt);
         else if (!dragging && !pressOnPet && !menuOpen) Step();
@@ -143,9 +151,9 @@ public class Pet : MonoBehaviour
         foreach (var w in WindowScanner.List())
         {
             var r = w.rect;
-            if (r.W < 3 * HW || r.t < work.t + U * 1.05f || r.t > work.b - 0.8f * U) continue;
+            if (r.W < 3 * HW || r.t < desk.t + U * 1.05f || r.t > desk.b - 0.8f * U) continue;
             float axL = r.l - 0.15f * HW, axR = r.r + 0.15f * HW;
-            if ((axL > work.l + HW && axL < work.r - HW) || (axR > work.l + HW && axR < work.r - HW))
+            if ((axL > desk.l + HW && axL < desk.r - HW) || (axR > desk.l + HW && axR < desk.r - HW))
                 return true;
         }
         return false;
@@ -208,8 +216,8 @@ public class Pet : MonoBehaviour
     /// <summary>左右走一步；碰到邊界回傳 false。phase 播 0–3 腳步拆分幀。</summary>
     bool WalkStep(int dir, ref float phase)
     {
-        float lo = (platform != IntPtr.Zero ? platRect.l : work.l) + HW;
-        float hi = (platform != IntPtr.Zero ? platRect.r : work.r) - HW;
+        float lo = (platform != IntPtr.Zero ? platRect.l : desk.l) + HW;
+        float hi = (platform != IntPtr.Zero ? platRect.r : desk.r) - HW;
         float step = WalkSpeed * Z * Time.deltaTime;
         float nx = P.x + dir * step;
         // 約 5 幀／秒，每步看得清楚：0 邁左、1 著地、2 邁右、3 著地
@@ -233,8 +241,8 @@ public class Pet : MonoBehaviour
     IEnumerator ActWalk(int dir, float dist)
     {
         kind = "walk";
-        float lo = (platform != IntPtr.Zero ? platRect.l : work.l) + HW;
-        float hi = (platform != IntPtr.Zero ? platRect.r : work.r) - HW;
+        float lo = (platform != IntPtr.Zero ? platRect.l : desk.l) + HW;
+        float hi = (platform != IntPtr.Zero ? platRect.r : desk.r) - HW;
         if (dir == 0) dir = P.x < lo + 40 * Z ? 1 : P.x > hi - 40 * Z ? -1 : (Random.value < 0.5f ? -1 : 1);
         if (dist <= 0) dist = Random.Range(60f, 260f) * Z;
         float gone = 0, phase = 0;
@@ -282,11 +290,11 @@ public class Pet : MonoBehaviour
         foreach (var w in WindowScanner.List())
         {
             var r = w.rect;
-            if (r.W < 3 * HW || r.t < work.t + U * 1.05f || r.t > work.b - 0.8f * U) continue;
+            if (r.W < 3 * HW || r.t < desk.t + U * 1.05f || r.t > desk.b - 0.8f * U) continue;
             foreach (var (side, edge) in new[] { (-1, r.l), (1, r.r) })
             {
                 float ax = edge + side * 0.15f * HW;
-                if (ax > work.l + HW && ax < work.r - HW) cands.Add((Mathf.Abs(ax - P.x), w.hwnd, side));
+                if (ax > desk.l + HW && ax < desk.r - HW) cands.Add((Mathf.Abs(ax - P.x), w.hwnd, side));
             }
         }
         if (cands.Count == 0) { yield return ActIdle(1f); yield break; }
@@ -374,7 +382,7 @@ public class Pet : MonoBehaviour
             if (rescan > 0.3f) { rescan = 0; wins = WindowScanner.List(); }
             vy += Gravity * Z * dt;
             float ny = P.y + vy * dt;
-            P.x = Mathf.Clamp(P.x + vx * dt, work.l + HW, work.r - HW);
+            P.x = Mathf.Clamp(P.x + vx * dt, desk.l + HW, desk.r - HW);
             if (vy > 0)
             {
                 foreach (var w in wins)
@@ -528,7 +536,7 @@ public class Pet : MonoBehaviour
         if (!Care.D.spear || spearSprites.Count == 0 || P.y < Floor - 1 || Care.D.sleeping) yield break;
         if (spear != SpearState.Back) yield break;
         kind = "throw";
-        float lo = (platform != IntPtr.Zero ? platRect.l : work.l) + 30, hi = (platform != IntPtr.Zero ? platRect.r : work.r) - 30;
+        float lo = (platform != IntPtr.Zero ? platRect.l : desk.l) + 30, hi = (platform != IntPtr.Zero ? platRect.r : desk.r) - 30;
         int dir = (hi - P.x) > (P.x - lo) ? 1 : -1;
         float space = dir > 0 ? hi - P.x : P.x - lo;
         float dist = Mathf.Min(Random.Range(220f, 360f), space - 20);
@@ -961,9 +969,9 @@ public class Pet : MonoBehaviour
         if (dragging)
         {
             P = cursor + dragOff;
-            // 夾在工作區內，避免拖出螢幕後找不到
-            P.x = Mathf.Clamp(P.x, work.l + HW, work.r - HW);
-            P.y = Mathf.Clamp(P.y, work.t + 40, work.b + 8);
+            // 夾在虛擬桌面內，可拖到副螢幕，也不會拖出所有螢幕
+            P.x = Mathf.Clamp(P.x, desk.l + HW, desk.r - HW);
+            P.y = Mathf.Clamp(P.y, desk.t + 40, desk.b + 8);
             throwV = Vector2.Lerp(throwV, (cursor - lastCursor) / Mathf.Max(dt, 1e-3f), 0.3f);
             Pose("front", "body_walk" + ((int)(t * 6) % 4 == 0 ? 1 : 3));
             rig.ForceClosed = true;

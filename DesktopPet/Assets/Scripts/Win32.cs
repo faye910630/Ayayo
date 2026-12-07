@@ -50,6 +50,7 @@ public static class Win32
     [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr h, uint flags);
     [DllImport("user32.dll")] public static extern IntPtr MonitorFromPoint(POINT p, uint flags);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern bool GetMonitorInfoW(IntPtr mon, ref MONITORINFO mi);
+    [DllImport("user32.dll")] public static extern int GetSystemMetrics(int nIndex);
     [DllImport("user32.dll")] public static extern IntPtr CreatePopupMenu();
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern bool AppendMenuW(IntPtr m, uint flags, UIntPtr id, string text);
     [DllImport("user32.dll", SetLastError = true)] public static extern int TrackPopupMenuEx(IntPtr m, uint flags, int x, int y, IntPtr h, IntPtr tpm);
@@ -72,5 +73,17 @@ public static class Win32
         var mi = new MONITORINFO { cbSize = Marshal.SizeOf(typeof(MONITORINFO)) };
         GetMonitorInfoW(mon, ref mi);
         return mi.rcWork;
+    }
+
+    /// <summary>整個虛擬桌面（含副螢幕；左／上螢幕可能是負座標）。</summary>
+    public static RECT VirtualScreen()
+    {
+        const int SM_XVIRTUALSCREEN = 76, SM_YVIRTUALSCREEN = 77, SM_CXVIRTUALSCREEN = 78, SM_CYVIRTUALSCREEN = 79;
+        int l = GetSystemMetrics(SM_XVIRTUALSCREEN);
+        int t = GetSystemMetrics(SM_YVIRTUALSCREEN);
+        int w = GetSystemMetrics(SM_CXVIRTUALSCREEN);
+        int h = GetSystemMetrics(SM_CYVIRTUALSCREEN);
+        if (w <= 0 || h <= 0) return new RECT { l = 0, t = 0, r = 1920, b = 1080 };
+        return new RECT { l = l, t = t, r = l + w, b = t + h };
     }
 }

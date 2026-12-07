@@ -184,4 +184,11 @@ public class DesktopWindow : MonoBehaviour
         if (r.W <= 0) r = new Win32.RECT { l = 0, t = 0, r = 1920, b = 1040 };
         return r;
     }
+
+    public static Win32.RECT DesktopBounds()
+    {
+        var r = Win32.VirtualScreen();
+        if (r.W <= 0 || r.H <= 0) r = new Win32.RECT { l = 0, t = 0, r = 1920, b = 1080 };
+        return r;
+    }
 }
