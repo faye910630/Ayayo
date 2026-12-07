@@ -164,7 +164,10 @@ public static class WindowScanner
         visible.Clear();
         lastPid.Clear();
         if (myPid == 0) myPid = (uint)Process.GetCurrentProcess().Id;
-        Win32.EnumWindows(proc, IntPtr.Zero);
+        // 桌寵視窗罩住整個桌面。剛啟動時樣式可能還沒穿透，先強制穿透再掃。
+        DesktopWindow.PrepareHitTest();
+        try { Win32.EnumWindows(proc, IntPtr.Zero); }
+        finally { DesktopWindow.FinishHitTest(); }
     }
 
     [AOT.MonoPInvokeCallback(typeof(Win32.EnumWindowsProc))]
@@ -193,27 +196,20 @@ public static class WindowScanner
     /// <summary>視窗頂端是不是看得到（沒被別的視窗擋住）。</summary>
     public static bool TopVisible(IntPtr h, Win32.RECT r)
     {
-        // 桌寵視窗罩住整個桌面。掃描時先穿透，否則 WindowFromPoint 只會打到自己。
-        bool restore = !DesktopWindow.ClickThrough;
-        if (restore) DesktopWindow.SetClickThrough(true);
-        try
+        int[] ys = { r.t + 4, r.t + 12, r.t + 22 };
+        int[] xs = { (r.l + r.r) / 2, r.l + 24, r.r - 24 };
+        foreach (int y in ys)
+        foreach (int x in xs)
         {
-            int[] ys = { r.t + 4, r.t + 12, r.t + 22 };
-            int[] xs = { (r.l + r.r) / 2, r.l + 24, r.r - 24 };
-            foreach (int y in ys)
-            foreach (int x in xs)
-            {
-                var hit = Win32.WindowFromPoint(new Win32.POINT { x = x, y = y });
-                if (hit == IntPtr.Zero) continue;
-                var root = Win32.GetAncestor(hit, 2 /* GA_ROOT */);
-                if (root == DesktopWindow.Hwnd) continue;
-                if (root == h) return true;
-            }
-            return false;
+            var hit = Win32.WindowFromPoint(new Win32.POINT { x = x, y = y });
+            if (hit == IntPtr.Zero) continue;
+            var root = Win32.GetAncestor(hit, 2 /* GA_ROOT */);
+            if (root == IntPtr.Zero) continue;
+            Win32.GetWindowThreadProcessId(root, out uint pid);
+            // 自己的桌寵窗、啟動時還沒記入 Hwnd 的 Unity 窗，都不算擋住
+            if (pid == myPid || root == DesktopWindow.Hwnd) continue;
+            if (root == h) return true;
         }
-        finally
-        {
-            if (restore) DesktopWindow.SetClickThrough(false);
-        }
+        return false;
     }
 }

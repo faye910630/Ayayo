@@ -24,7 +24,15 @@ public class DesktopWindow : MonoBehaviour
     void LateUpdate()
     {
 #if !UNITY_EDITOR
-        if (Hwnd == IntPtr.Zero) return;
+        if (Hwnd == IntPtr.Zero)
+        {
+            Hwnd = FindMyWindow();
+            if (Hwnd == IntPtr.Zero) return;
+            // 視窗一出現就先穿透。啟動瞬間若還不能點穿，WindowFromPoint 只會打到自己，爬窗會判定不到。
+            Win32.SetWindowTextW(Hwnd, "Ayayo");
+            ApplyStylesOnly();
+            ApplyClickThrough();
+        }
         if (reapply > 0)
         {
             reapply--;
@@ -71,6 +79,7 @@ public class DesktopWindow : MonoBehaviour
             Hwnd = FindMyWindow();
             if (Hwnd == IntPtr.Zero) yield return null;
         }
+        // LateUpdate 可能已經先找到並套過穿透樣式
         if (Hwnd == IntPtr.Zero) { Debug.LogError("[Ayayo] 找不到自己的視窗"); yield break; }
         Debug.Log("[Ayayo] hwnd = " + Hwnd);
         Win32.SetWindowTextW(Hwnd, "Ayayo");
@@ -136,6 +145,25 @@ public class DesktopWindow : MonoBehaviour
         // reapply 期間先記著，結束再套，避免跟 Apply 搶 EXSTYLE 閃爍
         if (reapply > 0) return;
         ApplyClickThrough();
+    }
+
+    /// <summary>掃窗前強制穿透。啟動初期或選單關掉穿透時，否則只會打到桌寵自己。</summary>
+    public static void PrepareHitTest()
+    {
+#if !UNITY_EDITOR
+        if (Hwnd == IntPtr.Zero) Hwnd = FindMyWindow();
+        if (Hwnd == IntPtr.Zero) return;
+        uint ex = Win32.WS_EX_LAYERED | Win32.WS_EX_TRANSPARENT;
+        Win32.SetWindowLongPtr(Hwnd, Win32.GWL_EXSTYLE, new IntPtr(ex));
+#endif
+    }
+
+    /// <summary>掃窗結束，把穿透狀態還原成目前想要的設定。</summary>
+    public static void FinishHitTest()
+    {
+#if !UNITY_EDITOR
+        ApplyClickThrough();
+#endif
     }
 
     static void ApplyClickThrough()
