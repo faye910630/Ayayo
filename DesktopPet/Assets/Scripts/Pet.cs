@@ -87,7 +87,7 @@ public class Pet : MonoBehaviour
     void Say(string s, float dur = 3.2f)
     {
         if (string.IsNullOrEmpty(s)) return;
-        bubbleText = s; bubbleT = dur; lastSayT = Time.time;
+        bubbleText = s; bubbleT = dur + 1f; lastSayT = Time.time;
         bubbleCachedSize = Vector2.zero;   // 下次 PlaceWindow 重算泡泡範圍
     }
     void SayMaybe(string s, float chance) { if (Random.value < chance && Time.time - lastSayT > 4f) Say(s); }
