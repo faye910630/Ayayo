@@ -670,12 +670,14 @@ public class Pet : MonoBehaviour
     void PlaceWindow()
     {
         const int W0 = DesktopWindow.DefaultW, H0 = DesktopWindow.DefaultH;
-        const int PadX = 80, PadY = 64;
+        const int PadX = 80;
+        const int PadY = 140;   // 身高約 120，往上爬時頭與對話泡泡都要留在窗內
         int ww = W0, wh = H0;
         int idealWx = Mathf.RoundToInt(P.x - ww / 2f);
         int idealWy = Mathf.RoundToInt(P.y - (120 - PetRig.FeetPad) - (wh - 140));
         int wx, wy;
-        if (dragging || stickyWx == int.MinValue)
+        bool follow = dragging || kind == "climb" || kind == "fall" || stickyWx == int.MinValue;
+        if (follow)
         {
             wx = idealWx; wy = idealWy;
         }
