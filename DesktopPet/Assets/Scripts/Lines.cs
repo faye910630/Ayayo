@@ -213,6 +213,7 @@ public static class Lines
         "還原完成。接下來是征服。",
         "百分比剛好。凡人的桌面也該讓路。");
     public static string NeedSpearRestore() => "沒有業火鐮，打不開還原鈕。先背負。";
+    public static string RestoreOff() => "砸鐮關著。本王不拆你的窗。";
     public static string FoundExe(string exe) => "受死把" + exe + "！吃我終結時刻！";
     public static string FoundClimb(string exe) => FoundExe(exe);
     public static string FoundMaximized(string exe) => FoundExe(exe);

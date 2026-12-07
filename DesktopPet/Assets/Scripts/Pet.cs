@@ -152,15 +152,52 @@ public class Pet : MonoBehaviour
         stack.Push(NextAction());
     }
 
+
+    bool HomeOnly => Care.D.lockMonitor;
+    int PetXi => Mathf.RoundToInt(P.x);
+    int PetYi => Mathf.RoundToInt(P.y);
+
+    /// <summary>自己移動的左右界。鎖定螢幕時只在目前螢幕內；拖曳仍用整個虛擬桌面。</summary>
+    void MoveXBounds(out float lo, out float hi, bool onPlatform)
+    {
+        if (HomeOnly)
+        {
+            var m = Win32.MonitorBoundsAt(PetXi, PetYi);
+            lo = m.l + HW;
+            hi = m.r - HW;
+            if (onPlatform && platform != IntPtr.Zero)
+            {
+                lo = Mathf.Max(lo, platRect.l + HW);
+                hi = Mathf.Min(hi, platRect.r - HW);
+                if (hi < lo) { float mid = (lo + hi) * 0.5f; lo = hi = mid; }
+            }
+            return;
+        }
+        if (onPlatform && platform != IntPtr.Zero)
+        {
+            lo = platRect.l + HW;
+            hi = platRect.r - HW;
+            return;
+        }
+        lo = desk.l + HW;
+        hi = desk.r - HW;
+    }
+
+    bool WindowAllowed(IntPtr hwnd) => !HomeOnly || WindowScanner.SameMonitor(hwnd, PetXi, PetYi);
+
+    bool AllMaxForRestore() => WindowScanner.AllVisibleMaximized(PetXi, PetYi, HomeOnly);
+
     /// <summary>桌面有沒有可爬的真實視窗（排除桌面／工作列）。</summary>
     bool HasClimbableWindow()
     {
+        MoveXBounds(out float lo, out float hi, false);
         foreach (var w in WindowScanner.List())
         {
+            if (!WindowAllowed(w.hwnd)) continue;
             var r = w.rect;
             if (r.W < 3 * HW || r.t < desk.t + U * 1.05f || r.t > desk.b - 0.8f * U) continue;
             float axL = r.l - 0.15f * HW, axR = r.r + 0.15f * HW;
-            if ((axL > desk.l + HW && axL < desk.r - HW) || (axR > desk.l + HW && axR < desk.r - HW))
+            if ((axL > lo && axL < hi) || (axR > lo && axR < hi))
                 return true;
         }
         return false;
@@ -183,7 +220,7 @@ public class Pet : MonoBehaviour
         if (platform == IntPtr.Zero) choices.Add(("ignite", 0.6f, () => ActIgnite()));
         if (platform != IntPtr.Zero) choices.Add(("jump", 1.2f, () => ActJumpDown()));
         else if (HasClimbableWindow()) choices.Add(("climb", 1.4f, () => ActClimb()));
-        else if (WindowScanner.AllVisibleMaximized() && Care.D.spear && spearSprites.Count > 0)
+        else if (Care.D.wanderRestore && AllMaxForRestore() && Care.D.spear && spearSprites.Count > 0)
             choices.Add(("climb", 1.4f, () => ActRestoreClimb()));
         float sum = 0; foreach (var c in choices) sum += c.Item2;
         float r = Random.Range(0, sum);
@@ -225,8 +262,7 @@ public class Pet : MonoBehaviour
     /// <summary>左右走一步；碰到邊界回傳 false。phase 播 0–3 腳步拆分幀。</summary>
     bool WalkStep(int dir, ref float phase)
     {
-        float lo = (platform != IntPtr.Zero ? platRect.l : desk.l) + HW;
-        float hi = (platform != IntPtr.Zero ? platRect.r : desk.r) - HW;
+        MoveXBounds(out float lo, out float hi, true);
         float step = WalkSpeed * Z * Time.deltaTime;
         float nx = P.x + dir * step;
         // 約 5 幀／秒，每步看得清楚：0 邁左、1 著地、2 邁右、3 著地
@@ -250,8 +286,7 @@ public class Pet : MonoBehaviour
     IEnumerator ActWalk(int dir, float dist, IntPtr watchZoom = default)
     {
         kind = "walk";
-        float lo = (platform != IntPtr.Zero ? platRect.l : desk.l) + HW;
-        float hi = (platform != IntPtr.Zero ? platRect.r : desk.r) - HW;
+        MoveXBounds(out float lo, out float hi, true);
         if (dir == 0) dir = P.x < lo + 40 * Z ? 1 : P.x > hi - 40 * Z ? -1 : (Random.value < 0.5f ? -1 : 1);
         if (dist <= 0) dist = Random.Range(60f, 260f) * Z;
         float gone = 0, phase = 0;
@@ -293,17 +328,19 @@ public class Pet : MonoBehaviour
     }
 
     /// <summary>走到旁邊某個視窗的邊緣，背對我們爬上去，翻到視窗頂端。</summary>
-    IEnumerator ActClimb(IntPtr prefer = default)
+    IEnumerator ActClimb(IntPtr prefer = default, bool announce = true)
     {
         if (platform != IntPtr.Zero) yield break;
         var cands = new List<(float d, IntPtr h, int side)>();
+        MoveXBounds(out float edgeLo, out float edgeHi, false);
         void Consider(IntPtr h, Win32.RECT r)
         {
+            if (!WindowAllowed(h)) return;
             if (r.W < 3 * HW || r.t < desk.t + U * 1.05f || r.t > desk.b - 0.8f * U) return;
             foreach (var (side, edge) in new[] { (-1, r.l), (1, r.r) })
             {
                 float ax = edge + side * 0.15f * HW;
-                if (ax > desk.l + HW && ax < desk.r - HW) cands.Add((Mathf.Abs(ax - P.x), h, side));
+                if (ax > edgeLo && ax < edgeHi) cands.Add((Mathf.Abs(ax - P.x), h, side));
             }
         }
         if (prefer != IntPtr.Zero)
@@ -320,7 +357,7 @@ public class Pet : MonoBehaviour
         var pick = cands[Random.Range(0, Mathf.Min(3, cands.Count))];
         IntPtr hwnd = pick.h;
         int sd = pick.side;
-        Say(Lines.FoundClimb(WindowScanner.ExeName(hwnd)), 2.4f);
+        if (announce) Say(Lines.FoundClimb(WindowScanner.ExeName(hwnd)), 2.4f);
 
         float EdgeX(Win32.RECT r) => sd < 0 ? r.l : r.r;
         var rc = WindowScanner.GetRect(hwnd);
@@ -349,6 +386,11 @@ public class Pet : MonoBehaviour
             below -= ClimbSpeed * Z * Time.deltaTime * (0.6f + 0.4f * Mathf.Abs(Mathf.Sin(phase * 0.5f)));
             if (below <= 0) break;
             P.x = EdgeX(r) + sd * 0.15f * HW;
+            if (HomeOnly)
+            {
+                MoveXBounds(out float climbLo, out float climbHi, false);
+                P.x = Mathf.Clamp(P.x, climbLo, climbHi);
+            }
             P.y = r.t + below;
             Pose("back", "body_walk" + ((int)phase % 4));
             yield return null;
@@ -416,11 +458,13 @@ public class Pet : MonoBehaviour
             if (rescan > 0.3f) { rescan = 0; wins = WindowScanner.List(); }
             vy += Gravity * Z * dt;
             float ny = P.y + vy * dt;
-            P.x = Mathf.Clamp(P.x + vx * dt, desk.l + HW, desk.r - HW);
+            MoveXBounds(out float fallLo, out float fallHi, false);
+            P.x = Mathf.Clamp(P.x + vx * dt, fallLo, fallHi);
             if (vy > 0)
             {
                 foreach (var w in wins)
                 {
+                    if (!WindowAllowed(w.hwnd)) continue;
                     var r = w.rect;
                     if (P.x > r.l + HW * 0.5f && P.x < r.r - HW * 0.5f && P.y <= r.t && ny >= r.t && r.t > work.t + U)
                     {
@@ -570,7 +614,8 @@ public class Pet : MonoBehaviour
         if (!Care.D.spear || spearSprites.Count == 0 || P.y < Floor - 1 || Care.D.sleeping) yield break;
         if (spear != SpearState.Back) yield break;
         kind = "throw";
-        float lo = (platform != IntPtr.Zero ? platRect.l : desk.l) + 30, hi = (platform != IntPtr.Zero ? platRect.r : desk.r) - 30;
+        MoveXBounds(out float lo, out float hi, true);
+        lo += 30 - HW; hi -= 30 - HW;
         int dir = (hi - P.x) > (P.x - lo) ? 1 : -1;
         float space = dir > 0 ? hi - P.x : P.x - lo;
         float dist = Mathf.Min(Random.Range(220f, 360f), space - 20);
@@ -642,7 +687,7 @@ public class Pet : MonoBehaviour
             Say(Lines.NeedSpearRestore(), 2.8f);
             yield break;
         }
-        if (!WindowScanner.TryTopMaximized(Mathf.RoundToInt(P.x), Mathf.RoundToInt(P.y), out var top)) { yield return ActIdle(1f); yield break; }
+        if (!WindowScanner.TryTopMaximized(PetXi, PetYi, out var top, !HomeOnly)) { yield return ActIdle(1f); yield break; }
         IntPtr hwnd = top.hwnd;
         Say(Lines.FoundMaximized(WindowScanner.ExeName(hwnd)), 2.4f);
         yield return Wait(0.7f);
@@ -704,7 +749,7 @@ public class Pet : MonoBehaviour
         }
         Say(Lines.RestoreHit(), 2.6f);
         yield return Wait(0.2f);
-        yield return ActClimb(hwnd);
+        yield return ActClimb(hwnd, false);
     }
 
     void CoverRestoreThrow(Vector2 aim)
@@ -1138,6 +1183,9 @@ public class Pet : MonoBehaviour
         menuItems.Add((3, "漫步"));
         menuItems.Add((5, stayStill ? "恢復遊蕩" : "停止移動"));
         menuItems.Add((4, lookOn ? "停止視線追隨" : "視線追隨"));
+        menuItems.Add((41, Care.D.menuRestore ? "選單砸鐮：開" : "選單砸鐮：關"));
+        menuItems.Add((42, Care.D.wanderRestore ? "遊蕩砸鐮：開" : "遊蕩砸鐮：關"));
+        menuItems.Add((43, Care.D.lockMonitor ? "鎖定螢幕：開" : "鎖定螢幕：關"));
         bool bootOn = Care.D.autostart || AutoStart.IsEnabled;
         menuItems.Add((40, bootOn ? "開機啟動：開" : "開機啟動：關"));
         menuItems.Add((99, "退下"));
@@ -1191,11 +1239,12 @@ public class Pet : MonoBehaviour
             case 2:
                 if (platform != IntPtr.Zero) Run(ActJumpDown());
                 else if (HasClimbableWindow()) Run(ActClimb());
-                else if (WindowScanner.AllVisibleMaximized())
+                else if (AllMaxForRestore())
                 {
-                    if (!Care.D.spear || spearSprites.Count == 0)
+                    if (!Care.D.menuRestore) Say(Lines.RestoreOff(), 2.8f);
+                    else if (!Care.D.spear || spearSprites.Count == 0)
                     {
-                        if (WindowScanner.TryTopMaximized(Mathf.RoundToInt(P.x), Mathf.RoundToInt(P.y), out var topMax))
+                        if (WindowScanner.TryTopMaximized(PetXi, PetYi, out var topMax, !HomeOnly))
                             Say(Lines.FoundMaximized(WindowScanner.ExeName(topMax.hwnd)) + Lines.NeedSpearRestore(), 3.2f);
                         else Say(Lines.NeedSpearRestore(), 2.8f);
                     }
@@ -1229,6 +1278,18 @@ public class Pet : MonoBehaviour
             }
             case 30: Care.Change(d => d.spear = !d.spear); break;
             case 31: if (!Care.D.sleeping) { Run(ActThrow()); Say(Lines.Throw(), 1.8f); } break;
+            case 41:
+                Care.Change(d => d.menuRestore = !d.menuRestore);
+                Say(Care.D.menuRestore ? "選單砸鐮已開啟。" : "選單砸鐮已關閉。", 2.6f);
+                break;
+            case 42:
+                Care.Change(d => d.wanderRestore = !d.wanderRestore);
+                Say(Care.D.wanderRestore ? "遊蕩砸鐮已開啟。" : "遊蕩砸鐮已關閉。", 2.6f);
+                break;
+            case 43:
+                Care.Change(d => d.lockMonitor = !d.lockMonitor);
+                Say(Care.D.lockMonitor ? "鎖定螢幕已開啟。自己不會跑去別的螢幕。" : "鎖定螢幕已關閉。可以自己走到別的螢幕。", 3.0f);
+                break;
             case 40:
             {
                 bool on = !(Care.D.autostart || AutoStart.IsEnabled);

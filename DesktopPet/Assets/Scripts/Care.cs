@@ -20,6 +20,10 @@ public class CareData
     public bool music = true;    // BGM 開關
     public bool autostart;       // Windows 開機自動啟動桌寵
     public bool allowWander;     // 允許自行遊蕩（預設 false＝站著；舊存檔缺欄位也是 false）
+    public bool menuRestore;     // 選單攀爬時，全放大窗才丟鐮。預設關
+    public bool wanderRestore;   // 遊蕩抽到爬窗時，全放大窗才丟鐮。預設關
+    public bool lockMonitor;     // 自己走路不跨螢幕；拖曳仍可換螢幕。預設開
+    public int settingsVer;      // 0＝舊存檔，載入時補上鎖定螢幕預設
 
     // 放大窗丟鐮還原：縮窗比例與座標（care.json 可改）
     public float restoreShrink = 0.70f;  // 縮小後寬高占該螢幕工作區的比例
@@ -84,6 +88,7 @@ public static class Care
         if (D.day < 1) D.day = 1;
         if (D.last == 0) D.last = Now;
         NormalizeRestore();
+        NormalizeSwitches();
         Decay(Mathf.Min(Now - D.last, 12 * 3600));
         D.last = Now;
     }
@@ -97,6 +102,16 @@ public static class Care
             if (D.restoreX == 0 && D.restoreY == 0) { D.restoreX = -1; D.restoreY = -1; }
         }
         D.restoreShrink = Mathf.Clamp(D.restoreShrink, 0.35f, 0.95f);
+    }
+
+    /// <summary>舊存檔缺欄位時布林會是 false。鎖定螢幕預設要開，只在第一次升級時補上。</summary>
+    static void NormalizeSwitches()
+    {
+        if (D.settingsVer >= 1) return;
+        D.lockMonitor = true;
+        D.menuRestore = false;
+        D.wanderRestore = false;
+        D.settingsVer = 1;
     }
 
     public static void Save()

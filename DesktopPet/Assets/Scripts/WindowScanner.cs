@@ -41,17 +41,23 @@ public static class WindowScanner
         return new List<Win>(visible);
     }
 
-    /// <summary>至少有一個可見窗，且全部都是放大。主螢幕與副螢幕都算。</summary>
-    public static bool AllVisibleMaximized()
+    /// <summary>至少有一個可見窗，且全部都是放大。homeOnly 時只看桌寵所在螢幕。</summary>
+    public static bool AllVisibleMaximized(int petX = 0, int petY = 0, bool homeOnly = false)
     {
         var wins = ListVisible();
-        if (wins.Count == 0) return false;
-        foreach (var w in wins) if (!w.zoomed) return false;
-        return true;
+        IntPtr petMon = homeOnly ? Win32.MonitorFromPoint(new Win32.POINT { x = petX, y = petY }, 2) : IntPtr.Zero;
+        int n = 0;
+        foreach (var w in wins)
+        {
+            if (homeOnly && Win32.MonitorFromWindow(w.hwnd, 2) != petMon) continue;
+            n++;
+            if (!w.zoomed) return false;
+        }
+        return n > 0;
     }
 
-    /// <summary>目標放大窗：先找桌寵所在螢幕的最上層放大窗，該螢幕沒有才看其他螢幕。</summary>
-    public static bool TryTopMaximized(int petX, int petY, out Win win)
+    /// <summary>目標放大窗：先找桌寵所在螢幕的最上層放大窗。allowOther 時該螢幕沒有才看其他螢幕。</summary>
+    public static bool TryTopMaximized(int petX, int petY, out Win win, bool allowOther = true)
     {
         win = default;
         var wins = ListVisible();
@@ -63,6 +69,7 @@ public static class WindowScanner
             win = w;
             return true;
         }
+        if (!allowOther) return false;
         foreach (var w in wins)
         {
             if (!w.zoomed) continue;
@@ -70,6 +77,13 @@ public static class WindowScanner
             return true;
         }
         return false;
+    }
+
+    public static bool SameMonitor(IntPtr hwnd, int x, int y)
+    {
+        if (hwnd == IntPtr.Zero) return false;
+        IntPtr petMon = Win32.MonitorFromPoint(new Win32.POINT { x = x, y = y }, 2);
+        return Win32.MonitorFromWindow(hwnd, 2) == petMon;
     }
 
     /// <summary>視窗所屬程式名，不含 .exe，例如 Cursor。</summary>
