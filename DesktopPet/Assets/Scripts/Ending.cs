@@ -26,7 +26,7 @@ public static class Ending
 
         // 極端專精
         if (mi >= iq + 40 && mi >= gr + 40 && mi >= 80)
-            return T("暴虐戰魔", "長槍與業火開路。談判？不存在的。只有貫穿。");
+            return T("暴虐戰魔", "業火鐮與業火開路。談判？不存在的。只有收割。");
         if (iq >= mi + 35 && iq >= ch + 30 && iq >= 80)
             return T("深淵魔導", "禁書堆成王座。毒舌改用學術格式輸出。");
         if (gr >= ch && gr >= mi + 25 && gr >= 75)

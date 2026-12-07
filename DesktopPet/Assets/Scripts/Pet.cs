@@ -99,7 +99,7 @@ public class Pet : MonoBehaviour
         if (chatT > 0) return;
         chatT = Random.Range(45f, 110f);
         if (dragging || menuOpen) return;
-        Say(Care.D.sleeping ? Lines.Pick("Zzz……", "……唔……", "……Zzz……長槍……") : Lines.Pick(Lines.Mutter(Care.D), Lines.Idle(), Lines.Idle()));
+        Say(Care.D.sleeping ? Lines.Pick("Zzz……", "……唔……", "……Zzz……業火鐮……") : Lines.Pick(Lines.Mutter(Care.D), Lines.Idle(), Lines.Idle()));
     }
 
     void Update()
