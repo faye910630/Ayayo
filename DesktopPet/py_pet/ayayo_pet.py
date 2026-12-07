@@ -33,7 +33,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache"
-UNITY_EXE = Path(r"D:\CODE\Ayayo\DesktopPet\Build\AyayoPet.exe")
+UNITY_EXE = ROOT.parent / "Build" / "AyayoPet.exe"
 ROOM_TITLE = "永劫焚獄"
 SCALE = 2
 FPS = 30
@@ -293,6 +293,8 @@ class LayeredPet:
     def open_trial(self):
         if UNITY_EXE.exists():
             subprocess.Popen([str(UNITY_EXE), "-game", "trial"], cwd=str(UNITY_EXE.parent))
+        else:
+            print("找不到", UNITY_EXE)
 
     def show_menu(self, cx, cy):
         items = [

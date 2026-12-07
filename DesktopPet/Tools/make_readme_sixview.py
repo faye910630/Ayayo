@@ -1,9 +1,10 @@
 """把六視圖轉成點陣拼圖，供 README 使用。"""
+import os
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-ASSETS = Path(r"C:\Users\dear9\.cursor\projects\d-CODE-Ayayo\assets")
+ASSETS = ROOT / "turnaround"
 OUT_DIR = ROOT
 PIXEL = 64          # 點陣解析度
 DISPLAY = 4         # 顯示倍率（64→256）
@@ -12,12 +13,12 @@ LABEL_H = 36
 
 # 檔名 → (排序, 標籤, turnaround 目標名)
 VIEWS = [
-    ("01___-879f85bb-1f8b-430b-bfb2-427c796820d8.png", "正面", "01_正面.png"),
-    ("03__45_-75ca7ec8-b82b-4974-9f4c-4ffffda597cd.png", "右45°", "03_右45度.png"),
-    ("02____-ecab7552-0193-4112-8260-758373ac7e29.png", "右側", "02_右側視.png"),
-    ("04__45_-071bb0d9-35e3-48cd-8fc5-3bb072ab8091.png", "左45°", "04_左45度.png"),
-    ("05____-a463f049-f9fc-456c-83f9-0c184bdd9fd6.png", "左側", "05_左側視.png"),
-    ("06___-726d3cea-f8b4-42b7-a5cd-253c10f3a35a.png", "背面", "06_背面.png"),
+    ("01_正面.png", "正面", "01_正面.png"),
+    ("03_右45度.png", "右45°", "03_右45度.png"),
+    ("02_右側視.png", "右側", "02_右側視.png"),
+    ("04_左45度.png", "左45°", "04_左45度.png"),
+    ("05_左側視.png", "左側", "05_左側視.png"),
+    ("06_背面.png", "背面", "06_背面.png"),
 ]
 
 
@@ -88,7 +89,7 @@ def main():
     sheet = Image.new("RGBA", (sheet_w, sheet_h), (18, 8, 12, 255))
     draw = ImageDraw.Draw(sheet)
     try:
-        font = ImageFont.truetype("C:/Windows/Fonts/msjh.ttc", 20)
+        font = ImageFont.truetype(str(Path(os.environ.get("WINDIR", "Windows")) / "Fonts" / "msjh.ttc"), 20)
     except Exception:
         font = ImageFont.load_default()
 

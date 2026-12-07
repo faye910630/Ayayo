@@ -4,9 +4,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter, ImageEnhance
 
-SRC_HI = Path(r"D:\CODE\Ayayo\DesktopPet\Assets\Resources\Ayayo\battle\_stage_hi.png")
-SRC_FALLBACK = Path(r"D:\CODE\Ayayo\DesktopPet\Assets\Resources\Ayayo\battle\stage_x4.png")
-OUT = Path(r"D:\CODE\Ayayo\DesktopPet\Assets\Resources\Ayayo\battle\stage.png")
+BATTLE = Path(__file__).resolve().parents[1] / "Assets" / "Resources" / "Ayayo" / "battle"
+SRC_HI = BATTLE / "_stage_hi.png"
+SRC_FALLBACK = BATTLE / "stage_x4.png"
+OUT = BATTLE / "stage.png"
 W, H, NC = 96, 54, 16
 
 

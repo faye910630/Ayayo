@@ -5,8 +5,9 @@ from collections import deque
 import numpy as np
 from PIL import Image
 
-SRC_DIR = Path(r"C:\Users\dear9\.cursor\projects\d-CODE-Ayayo\assets")
-OUT = Path(r"D:\CODE\Ayayo\DesktopPet\Assets\Resources\Ayayo\battle\foes")
+REPO = Path(__file__).resolve().parents[2]
+SRC_DIR = REPO / "moster"
+OUT = Path(__file__).resolve().parents[1] / "Assets" / "Resources" / "Ayayo" / "battle" / "foes"
 OUT.mkdir(parents=True, exist_ok=True)
 
 FOES = [

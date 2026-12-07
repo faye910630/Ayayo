@@ -3,8 +3,9 @@
 from pathlib import Path
 from PIL import Image
 
-RES = Path(r"D:\CODE\Ayayo\DesktopPet\Assets\Resources\Ayayo")
-OUT = Path(__file__).resolve().parent / "cache"
+HERE = Path(__file__).resolve().parent
+RES = HERE.parent / "Assets" / "Resources" / "Ayayo"
+OUT = HERE / "cache"
 
 
 def layer(view: str, name: str) -> Image.Image | None:

@@ -6,13 +6,14 @@ from pathlib import Path
 
 from PIL import Image
 
-OUT = Path(r"D:\CODE\Ayayo\DesktopPet\Assets\Resources\Ayayo\ui")
-ASSETS = Path(r"C:\Users\dear9\.cursor\projects\d-CODE-Ayayo\assets")
+TOOLS = Path(__file__).resolve().parent
+OUT = TOOLS.parent / "Assets" / "Resources" / "Ayayo" / "ui"
+REFS = TOOLS / "refs"
 SRC = {
-    "battle_ico_atk.png": ASSETS / "image-e02beaa0-8507-4da4-87cf-b5d499d72a7b.png",
-    "battle_ico_grd.png": ASSETS / "image-c66fb02c-636e-4ec5-b167-fef3175beb33.png",
-    "battle_ico_bolt.png": ASSETS / "image-2da19cce-3643-436f-918b-b99994488ab8.png",
-    "battle_ico_pot.png": ASSETS / "image-dafa2de5-baa1-4bc4-97fa-7e2f4e315d13.png",
+    "battle_ico_atk.png": REFS / "battle_ico_atk.png",
+    "battle_ico_grd.png": REFS / "battle_ico_grd.png",
+    "battle_ico_bolt.png": REFS / "battle_ico_bolt.png",
+    "battle_ico_pot.png": REFS / "battle_ico_pot.png",
 }
 
 
@@ -111,6 +112,10 @@ def to_square(im: Image.Image, size: int = 256) -> Image.Image:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for name, src in SRC.items():
+        if not src.exists():
+            src = OUT / name
+        if not src.exists():
+            raise FileNotFoundError(name)
         im = Image.open(src)
         out = flood_kill(im, soft_glow=True)
         out = trim_transparent(out, pad=4)

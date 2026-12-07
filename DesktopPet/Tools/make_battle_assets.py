@@ -4,10 +4,34 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter
 
-ROOT = Path(r"D:\CODE\Ayayo\DesktopPet\Assets\Resources\Ayayo\battle")
+REPO = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1] / "Assets" / "Resources" / "Ayayo" / "battle"
 FOES = ROOT / "foes"
-SHEET = Path(r"C:\Users\dear9\.cursor\projects\d-CODE-Ayayo\assets\image-70e5f886-8cc7-456a-8fa4-593113110607.png")
-HELL = Path(r"C:\Users\dear9\.cursor\projects\d-CODE-Ayayo\assets\____-48ecaa51-dafd-450f-914b-685c3b891783.png")
+SHEET = REPO / "moster" / "_sheet.png"
+HELL = ROOT / "_stage_hi.png"
+FOE_FILES = [
+    ("01_ember_slime", "lava_slime"),
+    ("02_horned_slime", "horn_slime"),
+    ("03_winged_eye", "wing_eye"),
+    ("04_flame_spirit", "flame_wisp"),
+    ("05_halo_ghost", "veil_shade"),
+    ("06_candle_monster", "candle_fiend"),
+    ("07_dark_rabbit", "ash_hare"),
+    ("08_white_rabbit", "bone_hare"),
+    ("09_lava_wolf", "cinder_wolf"),
+    ("10_white_mane_wolf", "pale_wolf"),
+    ("11_chained_worm", "chain_beast"),
+    ("12_crystal_golem", "ore_golem"),
+    ("13_mimic", "mimic_chest"),
+    ("14_cursed_book", "cursed_tome"),
+    ("15_reaper", "scythe_wraith"),
+    ("16_crystal", "blood_shard"),
+    ("17_eye_sigil", "eye_amulet"),
+    ("18_trident_imp", "imp_trident"),
+    ("19_hydra", "twin_serpent"),
+    ("20_winged_chimera", "chain_baphomet"),
+    ("21_demon_queen", "hell_empress"),
+]
 
 ROW_NAMES = [
     ["lava_slime", "horn_slime", "wing_eye", "flame_wisp", "veil_shade", "candle_fiend"],
@@ -128,24 +152,44 @@ def make_arena():
     print("wrote stage", final.shape)
 
 
+def find_moster(prefix: str) -> Path:
+    hits = [p for p in (REPO / "moster").glob("*.png") if p.name.startswith(prefix)]
+    if not hits:
+        raise FileNotFoundError(prefix)
+    return hits[0]
+
+
+def save_foe(name: str, crop: np.ndarray) -> None:
+    pix = hard_pixel(crop, 48, 14)
+    Image.fromarray(pix).save(FOES / f"{name}.png")
+    Image.fromarray(pix).resize((192, 192), Image.NEAREST).save(FOES / f"{name}_x4.png")
+    print(name, pix.shape)
+
+
 def make_foes():
     FOES.mkdir(parents=True, exist_ok=True)
+    if SHEET.exists():
+        im = Image.open(SHEET).convert("RGBA")
+        orig = np.array(im)
+        h, w = orig.shape[:2]
+        sources = []
+        for (y0, y1), names in zip(ROW_BANDS, ROW_NAMES):
+            n = len(names)
+            cell = w / n
+            for i, name in enumerate(names):
+                x0 = int(round(i * cell + 4))
+                x1 = int(round((i + 1) * cell - 4))
+                crop = orig[y0:y1, max(0, x0): min(w, x1)].copy()
+                sources.append((name, crop))
+    else:
+        sources = []
+        for prefix, name in FOE_FILES:
+            crop = np.array(Image.open(find_moster(prefix)).convert("RGBA"))
+            sources.append((name, crop))
     for p in FOES.glob("*.png"):
         p.unlink()
-    im = Image.open(SHEET).convert("RGBA")
-    orig = np.array(im)
-    h, w = orig.shape[:2]
-    for (y0, y1), names in zip(ROW_BANDS, ROW_NAMES):
-        n = len(names)
-        cell = w / n
-        for i, name in enumerate(names):
-            x0 = int(round(i * cell + 4))
-            x1 = int(round((i + 1) * cell - 4))
-            crop = orig[y0:y1, max(0, x0): min(w, x1)].copy()
-            pix = hard_pixel(crop, 48, 14)
-            Image.fromarray(pix).save(FOES / f"{name}.png")
-            Image.fromarray(pix).resize((192, 192), Image.NEAREST).save(FOES / f"{name}_x4.png")
-            print(name, pix.shape)
+    for name, crop in sources:
+        save_foe(name, crop)
     for site, name in SITE.items():
         Image.open(FOES / f"{name}.png").save(ROOT / f"foe_{site}.png")
         print("alias", site, name)

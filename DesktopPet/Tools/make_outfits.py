@@ -6,17 +6,16 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-OUT = Path(r"D:\CODE\Ayayo\DesktopPet\Assets\Resources\Ayayo\outfit")
+TOOLS = Path(__file__).resolve().parent
+REFS = TOOLS / "refs"
+OUT = TOOLS.parent / "Assets" / "Resources" / "Ayayo" / "outfit"
 OUT.mkdir(parents=True, exist_ok=True)
 
 # (src, id, name, 約略正面框左上原點比例與寬高比例) — 頂列第一個通常是正面
 JOBS = [
-    (r"C:\Users\dear9\.cursor\projects\d-CODE-Ayayo\assets\image-d258f8c5-38d2-4b6e-8896-7ae03dc5ce62.jpg",
-     "cape", "奶油披肩", (0.02, 0.02, 0.16, 0.55)),
-    (r"C:\Users\dear9\.cursor\projects\d-CODE-Ayayo\assets\image-fa6e0b5b-2fc2-4ed0-bc26-c18fb45182f5.jpg",
-     "moon", "月牙禮服", (0.02, 0.02, 0.16, 0.72)),
-    (r"C:\Users\dear9\.cursor\projects\d-CODE-Ayayo\assets\image-62061ee2-3985-499a-ad2c-8216cd398179.jpg",
-     "goth", "黑金哥德", (0.02, 0.02, 0.16, 0.55)),
+    (REFS / "outfit_cape.jpg", "cape", "奶油披肩", (0.02, 0.02, 0.16, 0.55)),
+    (REFS / "outfit_moon.jpg", "moon", "月牙禮服", (0.02, 0.02, 0.16, 0.72)),
+    (REFS / "outfit_goth.jpg", "goth", "黑金哥德", (0.02, 0.02, 0.16, 0.55)),
 ]
 
 
@@ -62,6 +61,9 @@ def pixelize_char(rgba: np.ndarray, n: int = 120, nc: int = 22) -> np.ndarray:
 
 
 def main():
+    missing = [str(src) for src, *_ in JOBS if not Path(src).exists()]
+    if missing:
+        raise SystemExit("找不到換裝設計表：\n" + "\n".join(missing))
     catalog = ["default\t預設制服"]
     for src, oid, name, box in JOBS:
         im = Image.open(src).convert("RGBA")

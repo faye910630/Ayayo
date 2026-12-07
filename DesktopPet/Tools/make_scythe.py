@@ -4,8 +4,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageEnhance
 
-SRC = Path(r"C:\Users\dear9\.cursor\projects\d-CODE-Ayayo\assets\image-79e300f7-8502-4a2d-8ab6-3911cbb11218.png")
-OUT = Path(r"D:\CODE\Ayayo\DesktopPet\Assets\Resources\Ayayo\spear")
+TOOLS = Path(__file__).resolve().parent
+OUT = TOOLS.parent / "Assets" / "Resources" / "Ayayo" / "spear"
+SRC = TOOLS / "refs" / "scythe.png"
+if not SRC.exists():
+    SRC = OUT / "scythe_base.png"
 OUT.mkdir(parents=True, exist_ok=True)
 N = 144
 NC = 28

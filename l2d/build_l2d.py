@@ -12,8 +12,9 @@ from skimage.measure import label, regionprops
 from skimage.morphology import binary_dilation, disk
 from skimage.segmentation import watershed
 
-SRC = Path(r"D:\CODE\Ayayo\turnaround")
-OUT = Path(r"D:\CODE\Ayayo\l2d")
+ROOT = Path(__file__).resolve().parent
+SRC = ROOT.parent / "turnaround"
+OUT = ROOT
 VIEWS = [
     ("01_正面.png", "01_正面.psd", "front"),
     ("02_右側視.png", "02_右側視.psd", "right"),

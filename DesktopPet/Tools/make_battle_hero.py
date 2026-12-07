@@ -4,8 +4,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
-CHAR = Path(r"C:\Users\dear9\.cursor\projects\d-CODE-Ayayo\assets\03__45_-17e1b04c-a6aa-44ce-a107-6a2b4d9e0a13.png")
-OUT = Path(r"D:\CODE\Ayayo\DesktopPet\Assets\Resources\Ayayo\battle\hero.png")
+REPO = Path(__file__).resolve().parents[2]
+CHAR = REPO / "turnaround" / "03_右45度.png"
+OUT = Path(__file__).resolve().parents[1] / "Assets" / "Resources" / "Ayayo" / "battle" / "hero.png"
 N, NC = 96, 28
 
 
