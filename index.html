@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晚點名</title>
+<meta name="claude:search" content="《晚點名》是一款校園民俗恐怖的像素風俯視角網頁 RPG。玩家扮演第一天代晚班的安親班老師，在雨夜的櫃台、教室、儲藏室與封起來的舊自習室之間探索，翻點名簿、打電話、看監視器，最後決定要簽哪一頁。無戰鬥的探索解謎，共有三種結局。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hushed and literary, a rainy night shift with nobody else in the building
+   IDEA: a small cram-school counter at 9pm: one fluorescent tube, a rollcall book, a blue pen
+   PICTURE: the game screen itself, set into the counter like a CCTV monitor
+   COLOUR and TYPE: ink night #0b0d12, fluorescent grey-green, raincoat yellow as the only accent; Noto Serif TC
+   LAYOUT: title strip, screen, dialogue inside the screen, touch pad below on phones */
+:root{color-scheme:dark;--bg:#0b0d12;--ink:#e6e2d6;--dim:#8d918c;--tube:#b9cbc0;--rain:#e0b53c;--paper:#ece4cf;--pencil:#5d5d5d;--pen:#22389a;--line:#2a2f38}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Serif TC","Songti TC","PMingLiU",serif;overflow-x:clip}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px max(3vw,10px) 24px}
+header{width:min(100%,980px);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+header h1{font-size:32px;line-height:1.05;margin:0;font-weight:900;letter-spacing:.08em}
+header p{margin:0;color:var(--dim);font-size:14px}
+#shell{position:relative;width:min(100%,980px);aspect-ratio:320/208;background:#000;border:10px solid #1a1d23;border-radius:6px;box-shadow:0 0 0 1px #2c313a,0 20px 60px #000c;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:10px;padding:8px 12px;pointer-events:none;font-size:clamp(12px,1.6vw,15px);text-shadow:0 1px 2px #000}
+#obj{max-width:72%}#obj b{color:var(--rain);font-weight:700;margin-right:6px}
+#clock{font-variant-numeric:tabular-nums;color:var(--tube);white-space:nowrap}
+#inv{position:absolute;left:12px;bottom:8px;display:flex;gap:6px;flex-wrap:wrap;font-size:13px;pointer-events:none}
+#inv span{background:#0b0d12cc;border:1px solid #3a404a;padding:1px 8px;border-radius:3px}
+#dlg{position:absolute;left:3%;right:3%;bottom:4%;background:#0b0d12ee;border:1px solid #4a5058;border-radius:4px;padding:12px 16px 14px;display:none;font-size:clamp(14px,2vw,18px);line-height:1.7}
+#dlg .nm{color:var(--rain);font-weight:700;font-size:.85em;margin-bottom:2px}
+#dlg .tx{white-space:pre-wrap;min-height:1.7em}
+#dlg .more{position:absolute;right:12px;bottom:6px;color:var(--dim);font-size:12px;animation:b 1s steps(2) infinite}
+@keyframes b{50%{opacity:0}}
+#ch{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+#ch li{padding:6px 10px;border:1px solid #333a44;border-radius:3px;cursor:pointer;min-height:40px;display:flex;align-items:center}
+#ch li.on,#ch li:hover{border-color:var(--rain);background:#e0b53c1a}
+#ch li.off{opacity:.45}
+#book{position:absolute;inset:5% 8% 30%;background:var(--paper);color:#2b2a26;border-radius:3px;padding:12px 16px;display:none;overflow:auto;box-shadow:0 10px 30px #000a;background-image:repeating-linear-gradient(transparent 0 27px,#c9bfa6 27px 28px)}
+#book h3{margin:0 0 6px;font-size:clamp(14px,1.9vw,18px);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#book h3 small{font-weight:400;color:#6f6a5c}
+#book table{width:100%;border-collapse:collapse;font-size:clamp(12px,1.6vw,15px)}
+#book th,#book td{border-bottom:1px solid #b9ad92;padding:2px 6px;text-align:center;height:28px}
+#book th:first-child,#book td:first-child{text-align:left}
+#book .p{color:var(--pencil);font-family:"Comic Sans MS",cursive}
+#book .b{color:var(--pen);font-weight:700}
+#book .x{text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2px}
+#book .k{color:#b03030}
+#card{position:absolute;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%;gap:14px;cursor:pointer}
+#card h2{font-size:clamp(22px,4vw,40px);margin:0;font-weight:900;letter-spacing:.06em;line-height:1.15}
+#card p{margin:0;color:#c9c5ba;font-size:clamp(14px,2vw,18px);white-space:pre-wrap;max-width:36em}
+#card .hint{color:#666;font-size:13px}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:6% 7%;background:linear-gradient(transparent 30%,#000d 75%)}
+#title h2{font-size:clamp(34px,7vw,64px);margin:0;font-weight:900;letter-spacing:.12em;line-height:1}
+#title p{margin:0;color:#c9c5ba;max-width:30em;font-size:clamp(13px,1.8vw,16px)}
+#title .row{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:#151920;border:1px solid #4a5058;border-radius:4px;padding:8px 18px;min-height:44px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--rain);outline:none}
+button.pri{background:var(--rain);color:#1a1608;border-color:var(--rain);font-weight:700}
+#pad{display:none;width:min(100%,980px);margin-top:12px;justify-content:space-between;align-items:center;user-select:none;-webkit-user-select:none;touch-action:none}
+#pad .dp{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:4px}
+#pad button{padding:0;font-size:20px;min-height:0}
+#pad .a{width:84px;height:84px;border-radius:50%;font-size:18px;background:#2a2410;border-color:var(--rain);color:var(--rain)}
+@media (pointer:coarse),(max-width:700px){#pad{display:flex}}
+footer{width:min(100%,980px);margin-top:12px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){#dlg .more{animation:none}}
+</style>
+</head>
+<body>
+<header><h1>晚點名</h1><p>校園民俗恐怖 RPG｜方向鍵／WASD 移動，空白鍵／Enter／Z 調查</p></header>
+<div id="shell">
+  <canvas id="cv"></canvas>
+  <div id="hud"><div id="obj"></div><div id="clock"></div></div>
+  <div id="inv"></div>
+  <div id="book"></div>
+  <div id="dlg"><div class="nm"></div><div class="tx"></div><ul id="ch"></ul><div class="more">▼</div></div>
+  <div id="card"></div>
+  <div id="title">
+    <h2>晚點名</h2>
+    <p>晚上九點，安親班只剩一個孩子。你打電話請家長來接，電話那頭的媽媽卻愣了一下。</p>
+    <div class="row"><button class="pri" id="bNew">開始值班</button><button id="bCont" hidden>繼續</button></div>
+  </div>
+</div>
+<div id="pad">
+  <div class="dp"><span></span><button data-k="up" aria-label="上">▲</button><span></span><button data-k="left" aria-label="左">◀</button><span></span><button data-k="right" aria-label="右">▶</button><span></span><button data-k="down" aria-label="下">▼</button><span></span></div>
+  <button class="a" data-k="act">調查</button>
+</div>
+<footer><span>人物素材：Kenney《RPG Urban Pack》、GrafxKid《RPG character sprites》（CC0）</span><span>約 25～40 分鐘・三種結局</span></footer>
+<script>
+{
+// ---------- constants ----------
+const TS=16,VW=20,VH=13,MW=35,MH=21,SAVE='wandianming-save-v1';
+const cv=document.getElementById('cv'),g=cv.getContext('2d');
+cv.width=VW*TS;cv.height=VH*TS;g.imageSmoothingEnabled=false;
+const $=id=>document.getElementById(id);
+const ROWS=['teacher','grandpa','dad','uncle','oldteacher','oldteacher2','azhe','xiaoyu','pinyu','yuting','ghostkid'];
+const atlas=new Image();atlas.src='data:image/png;base64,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';
+let ghostAtlas=null;
+atlas.onload=()=>{const c=document.createElement('canvas');c.width=atlas.width;c.height=atlas.height;const x=c.getContext('2d');x.drawImage(atlas,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(176,206,220,.62)';x.fillRect(0,0,c.width,c.height);ghostAtlas=c};
+const light=document.createElement('canvas');light.width=cv.width;light.height=cv.height;const lg=light.getContext('2d');
+
+// ---------- state ----------
+let S,M,OBJ,NPC,P,busy=false,cam={x:0,y:0},camFocus=null,flick=0,started=false,tm=0;
+function fresh(){return{ch:0,step:'p0',f:{mk:{azhe:'',xiaoyu:'',pinyu:'',he:''},rep:{}},inv:[],time:'20:40'}}
+const has=i=>S.inv.includes(i),give=i=>{if(!has(i))S.inv.push(i);hud()},drop=i=>{S.inv=S.inv.filter(x=>x!==i);hud()};
+
+// ---------- map ----------
+function buildMap(){
+  M=[...Array(MH)].map(()=>Array(MW).fill('#'));OBJ={};
+  const R=(x,y,w,h,t)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)M[j][i]=t};
+  const O=(x,y,t,id)=>{M[y][x]=t;if(id)OBJ[x+','+y]=id};
+  R(1,1,11,8,'q');R(1,10,11,10,'.');R(13,1,21,8,',');R(13,10,21,4,'_');R(30,15,4,5,'s');R(14,15,15,5,'~');
+  O(6,9,'D');O(16,9,'D');O(30,9,'D');O(12,11,'D');O(12,12,'D');O(31,14,'D');
+  O(29,17,S.f.door?'D':'L','sealed');O(6,20,'E','entrance');
+  ['phone','note','book','pens','contact','monitor','counter'].forEach((id,i)=>O(2+i,12,'C',id));
+  O(9,17,'b','bench');O(10,17,'b','bench');O(1,16,'P','lost');
+  for(let x=1;x<=7;x++)O(x,1,'S','shelf');O(9,1,'K','cabinet');O(10,1,'K','cabinet');
+  [[3,5],[4,5],[9,6],[9,4],[2,7]].forEach(([x,y])=>O(x,y,'x','box'));
+  for(let x=15;x<=20;x++)O(x,0,'B','board');for(let x=23;x<=31;x++)O(x,0,'w','window');
+  [2,3,4,8,9,10].forEach(x=>O(x,20,'w','window'));
+  for(const x of[15,18,21,24,27])for(const y of[3,5,7])O(x,y,'d','desk');
+  O(31,3,'d','desk');O(32,3,'g','bag');O(34,2,S.f.peel?'h':'H','hole');
+  O(16,16,'T','machine');O(25,18,'O','oldbox');O(19,17,'d','olddesk');O(22,16,'d','olddesk');O(21,18,'d','olddesk');O(14,15,'S','oldshelf');O(15,15,'S','oldshelf');
+  if(S.ch>=4)OBJ['8,13']='chair';
+}
+const SOLID='#CdbSKxPLEBwHhTOg';
+const solid=(x,y)=>x<0||y<0||x>=MW||y>=MH||SOLID.includes(M[y][x])||(S.ch>=4&&x===8&&y===13);
+function region(x,y){if(x<=11&&y<=8)return'storage';if(x<=11&&y>=10)return'lobby';if(x>=13&&y<=8)return'class';if(y>=10&&y<=13)return'hall';if(x>=30&&y>=14)return'stairs';if(y>=15)return'old';return'hall'}
+
+// ---------- npcs ----------
+function npc(id,name,row,x,y,dir=0){NPC[id]={id,name,row,x,y,px:x*TS,py:y*TS,dir,vis:true,alpha:1,ghost:false,follow:false,moving:false,fr:0,sit:false,face:false};return NPC[id]}
+function setup(){
+  NPC={};buildMap();
+  const gl=npc('girl','小禾','yuting',31,2,0);gl.face=true;
+  if(S.ch===0){npc('azhe','阿哲','azhe',16,2);npc('xiaoyu','小魚','xiaoyu',22,6);npc('pinyu','品妤','pinyu',26,2,2)}
+  if(S.ch>=3)gl.name='女孩';
+  if(S.ch>=4){gl.name='雨庭';gl.x=8;gl.y=13;gl.px=8*TS;gl.py=13*TS;gl.sit=true;gl.dir=2}
+  P={x:5,y:13,px:5*TS,py:13*TS,dir:2,moving:false,fr:0,trail:[]};
+  if(S.ch===2){P.x=4;P.y=13}
+  P.px=P.x*TS;P.py=P.y*TS;
+  hud();
+}
+
+// ---------- input ----------
+const keys={};let actQ=false,menuMove=0;
+const KM={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'act',Enter:'act',KeyZ:'act',NumpadEnter:'act'};
+addEventListener('keydown',e=>{const k=KM[e.code];if(!k)return;e.preventDefault();audioInit();if(k==='act'){if(!e.repeat)press()}else{if(!keys[k]&&chOpen)menuMove=k==='up'?-1:k==='down'?1:0,menuNav();keys[k]=true}});
+addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=false});
+document.querySelectorAll('#pad [data-k]').forEach(b=>{const k=b.dataset.k;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();if(k==='act')press();else{keys[k]=true;if(chOpen){menuMove=k==='up'?-1:k==='down'?1:0;menuNav()}}});
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>{if(k!=='act')keys[k]=false}))});
+$('shell').addEventListener('click',e=>{if(e.target.closest('#title,#ch')||chOpen)return;if(started)press()});
+
+// ---------- ui primitives ----------
+let uiAct=null,typing=null,chOpen=false,chIdx=0,chOpts=[];
+const dlg=$('dlg'),dN=dlg.querySelector('.nm'),dT=dlg.querySelector('.tx'),dM=dlg.querySelector('.more'),chEl=$('ch');
+function press(){if(!started)return;if(typing){typing();return}if(chOpen){pick(chIdx);return}if(uiAct){const f=uiAct;uiAct=null;f();return}if(!busy)interact()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const until=fn=>new Promise(r=>{const t=()=>fn()?r():requestAnimationFrame(t);t()});
+function say(name,text){return new Promise(res=>{
+  dlg.style.display='block';chEl.innerHTML='';dN.textContent=name||'';dN.style.display=name?'block':'none';dM.style.display='none';
+  let i=0;dT.textContent='';
+  const iv=setInterval(()=>{i++;dT.textContent=text.slice(0,i);if(i>=text.length)done()},28);
+  const done=()=>{clearInterval(iv);dT.textContent=text;typing=null;dM.style.display='block';uiAct=()=>{dlg.style.display='none';res()}};
+  typing=done})}
+function choose(opts,name,text){return new Promise(res=>{
+  dlg.style.display='block';dN.textContent=name||'';dN.style.display=name?'block':'none';dT.textContent=text||'';dM.style.display='none';
+  chOpts=opts;chIdx=opts.findIndex(o=>!o.off);if(chIdx<0)chIdx=0;chOpen=true;
+  const draw=()=>{chEl.innerHTML=opts.map((o,i)=>`<li class="${i===chIdx?'on':''} ${o.off?'off':''}" data-i="${i}">${o.t}</li>`).join('')};draw();
+  chEl.onclick=e=>{const li=e.target.closest('li');if(li){chIdx=+li.dataset.i;pick(chIdx)}};
+  chEl.onmousemove=e=>{const li=e.target.closest('li');if(li&&+li.dataset.i!==chIdx){chIdx=+li.dataset.i;draw()}};
+  menuDraw=draw;
+  pickRes=i=>{if(opts[i].off)return;chOpen=false;chEl.innerHTML='';dlg.style.display='none';res(opts[i].v!==undefined?opts[i].v:i)};
+})}
+let menuDraw=()=>{},pickRes=()=>{};
+function menuNav(){if(!menuMove)return;let n=chIdx;for(let k=0;k<chOpts.length;k++){n=(n+menuMove+chOpts.length)%chOpts.length;if(!chOpts[n].off)break}chIdx=n;menuMove=0;menuDraw()}
+function pick(i){pickRes(i)}
+function card(title,text,hint='點一下繼續'){return new Promise(res=>{const c=$('card');c.innerHTML=`<h2>${title}</h2>${text?`<p>${text}</p>`:''}<span class="hint">${hint}</span>`;c.style.display='flex';setTimeout(()=>{uiAct=()=>{c.style.display='none';res()}},500)})}
+async function lines(arr){for(const l of arr){if(typeof l==='string')await say('',l);else await say(l[0],l[1])}}
+function book(title,date,rows,foot=''){const b=$('book');
+  b.innerHTML=`<h3>${title}<small>${date}</small></h3><table><tr><th>姓名</th><th>在班</th><th>已接回</th><th>留班</th><th>備註</th></tr>${rows.map(r=>`<tr><td class="${r.nx||''}">${r.n}</td>${['在班','已接回','留班'].map(c=>`<td class="${r.c===c?(r.how||'p'):''}">${r.c===c?(r.how==='x'?'<span class="x b">✓</span>':'✓'):''}</td>`).join('')}<td class="${r.nc||'p'}">${r.note||''}</td></tr>`).join('')}</table>${foot}`;b.style.display='block'}
+const closeBook=()=>{$('book').style.display='none'};
+function objective(t){S.obj=t;hud()}
+function hud(){const nm=['序章','第一章','第二章','第三章','終章'][S.ch];$('obj').innerHTML=`<b>${nm}</b>${S.obj||''}`;$('clock').textContent=S.time+'　雨';$('inv').innerHTML=S.inv.map(i=>`<span>${i}</span>`).join('')}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
+
+// ---------- audio ----------
+let AC=null,rainG=null;
+function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=b;s.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900;rainG=AC.createGain();rainG.gain.value=.04;s.connect(f).connect(rainG).connect(AC.destination);s.start()}catch(e){AC=null}}
+function tone(fq,t0,dur,vol,type='sine'){if(!AC)return;const o=AC.createOscillator(),gn=AC.createGain(),t=AC.currentTime+t0;o.type=type;o.frequency.value=fq;gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(vol,t+.02);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(gn).connect(AC.destination);o.start(t);o.stop(t+dur+.05)}
+const bell=()=>{tone(659,0,1.1,.16);tone(523,.5,1.6,.16)};
+const ring=()=>{for(let i=0;i<2;i++){tone(440,i*.5,.38,.05,'square');tone(480,i*.5,.38,.05,'square')}};
+const sting=()=>{tone(55,0,3,.22,'sawtooth');tone(58.5,0,3,.14,'sawtooth');flick=1.2};
+const click=()=>tone(1200,0,.05,.05,'square');
+
+// ---------- movement ----------
+const DIRS={down:[0,1,0],left:[-1,0,1],up:[0,-1,2],right:[1,0,3]};
+const npcAt=(x,y)=>Object.values(NPC).find(n=>n.vis&&!n.ghost&&n.x===x&&n.y===y&&!n.follow);
+function update(dt){
+  tm+=dt;flick=Math.max(0,flick-dt/1000);
+  const sp=dt*0.075;
+  if(!busy&&!chOpen&&!uiAct&&!typing&&started&&!P.moving){
+    for(const k of['up','down','left','right'])if(keys[k]){const[dx,dy,d]=DIRS[k];P.dir=d;const nx=P.x+dx,ny=P.y+dy;
+      if(!solid(nx,ny)&&!npcAt(nx,ny)){P.trail.unshift([P.x,P.y]);P.trail.length=4;P.x=nx;P.y=ny;P.moving=true;
+        for(const n of Object.values(NPC))if(n.follow){n.dir=dirTo(n.x,n.y,P.trail[0][0],P.trail[0][1],n.dir);n.x=P.trail[0][0];n.y=P.trail[0][1]}}
+      break}
+  }
+  stepTo(P,sp,()=>{P.moving=false;trigger()});
+  for(const n of Object.values(NPC)){stepTo(n,n.follow?sp:dt*.05);if(n.face&&!n.moving&&!n.sit&&!n.follow)n.dir=dirTo(n.x,n.y,P.x,P.y,n.dir,true)}
+}
+function stepTo(o,sp,cb){const tx=o.x*TS,ty=o.y*TS;if(o.px===tx&&o.py===ty){if(o!==P)o.moving=false;return}
+  o.moving=true;o.px+=Math.sign(tx-o.px)*Math.min(sp,Math.abs(tx-o.px));o.py+=Math.sign(ty-o.py)*Math.min(sp,Math.abs(ty-o.py));o.fr+=sp;
+  if(o.px===tx&&o.py===ty&&cb)cb()}
+function dirTo(x,y,tx,ty,d,look){const dx=tx-x,dy=ty-y;if(!dx&&!dy)return d;if(look&&Math.abs(dx)+Math.abs(dy)>7)return d;return Math.abs(dx)>Math.abs(dy)?(dx>0?3:1):(dy>0?0:2)}
+async function walk(n,pts){for(const[tx,ty]of pts){while(n.x!==tx||n.y!==ty){const dx=Math.sign(tx-n.x),dy=dx?0:Math.sign(ty-n.y);n.dir=dx>0?3:dx<0?1:dy>0?0:2;n.x+=dx;n.y+=dy;await until(()=>n.px===n.x*TS&&n.py===n.y*TS)}}}
+async function fade(n,to,ms=600){const a=n.alpha,t0=performance.now();await until(()=>{const k=Math.min(1,(performance.now()-t0)/ms);n.alpha=a+(to-a)*k;return k>=1});if(to===0)n.vis=false}
+function place(n,x,y){n.x=x;n.y=y;n.px=x*TS;n.py=y*TS}
+function nearFree(n){for(const[dx,dy]of[[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,1]]){const x=P.x+dx,y=P.y+dy;if(!solid(x,y)&&!npcAt(x,y)){place(n,x,y);return}}place(n,P.x,P.y)}
+async function run(fn){if(busy)return;busy=true;try{await fn()}catch(e){console.error(e)}busy=false;hud()}
+
+// ---------- drawing ----------
+function spr(row,dir,fr,x,y,ghost){const r=ROWS.indexOf(row);if(r<0||!atlas.complete)return;const src=ghost&&ghostAtlas?ghostAtlas:atlas;
+  const base=dir===3?1:dir===0?0:dir===1?1:2,sx=(base*3+fr)*16,sy=r*16;
+  if(dir===3){g.save();g.translate(x+16,y);g.scale(-1,1);g.drawImage(src,sx,sy,16,16,0,0,16,16);g.restore()}else g.drawImage(src,sx,sy,16,16,x,y,16,16)}
+const C={wallT:'#17151c',wallF:'#3a3541',floorA:'#7d796c',floorB:'#75715f',wood:'#5e4630',woodL:'#6b5038',hall:'#3a3842',conc:'#46433f',water:'#24363a'};
+function tile(t,x,y,tx,ty){
+  const r=(c,a,b,w,h)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)};
+  const below=ty+1<MH?M[ty+1][tx]:'#';
+  switch(t){
+  case'#':r(C.wallT,0,0,16,16);if(!'#BwHhE'.includes(below)||ty===MH-1){}if(!'#'.includes(below)&&!'BwHh'.includes(below)){r(C.wallF,0,6,16,10);r('#2a2630',0,14,16,2);r('#4a4552',0,6,16,1)}break;
+  case'.':r((tx+ty)%2?C.floorA:C.floorB,0,0,16,16);r('#00000018',0,15,16,1);break;
+  case'q':r(C.conc,0,0,16,16);if((tx*7+ty*3)%5===0)r('#3c3a36',5,9,3,2);break;
+  case',':r(C.wood,0,0,16,16);r(C.woodL,0,(tx%2)*8,16,1);r('#4a3726',(ty%3)*5+3,0,1,16);break;
+  case'_':r(C.hall,0,0,16,16);r('#45434e',0,0,16,1);if(tx%6===0)r('#2e2c35',0,0,1,16);break;
+  case'~':{r(C.water,0,0,16,16);const k=(tm/400+tx*1.7+ty*2.3)%4;r('#3d5b60',(k*4)|0,(tx*5+ty)%12+2,5,1);r('#1b2a2d',0,15,16,1);break}
+  case's':r('#3e3a44',0,0,16,16);for(let i=0;i<4;i++)r(i%2?'#3a3742':'#2a2730',0,i*4,16,4);r('#26232b',0,15-(ty-15)*2,16,1);break;
+  case'D':r('#2c2833',0,0,16,16);r('#433d4a',0,0,2,16);r('#433d4a',14,0,2,16);break;
+  case'L':r(C.wallT,0,0,16,16);r('#3b2a20',2,0,12,16);r('#6b4a32',0,4,16,3);r('#6b4a32',0,10,16,3);r('#2a4a50',3,14,10,2);break;
+  case'E':r('#1c2a33',0,0,16,16);r('#2e3f4a',1,1,14,15);r('#506470',7,1,1,15);rain(x,y);break;
+  case'C':r('#4e321e',0,0,16,16);r('#7a5232',0,0,16,9);r('#8c613c',0,0,16,1);break;
+  case'd':r(below===','||below==='~'?'#3e2e20':'#3e2e20',0,0,16,16);r(t==='d'&&region(tx,ty)==='old'?'#4a4038':'#9b7a4c',1,2,14,8);r('#6e5434',1,10,14,2);r('#4a3a2a',2,12,2,4);r('#4a3a2a',12,12,2,4);if(region(tx,ty)==='old')r(C.water,0,14,16,2);else r(region(tx,ty)==='class'?C.wood:C.floorA,0,12,2,4);break;
+  case'b':r(C.floorA,0,0,16,16);r('#6f4b2e',0,4,16,6);r('#8a613d',0,4,16,1);r('#4a3220',1,10,2,5);r('#4a3220',13,10,2,5);break;
+  case'S':r(region(tx,ty)==='old'?C.water:C.conc,0,0,16,16);r('#3a2c22',0,0,16,15);for(let i=0;i<3;i++){r('#2a1f18',1,3+i*4,14,1);r(['#7a3a3a','#3a5a7a','#8a7a3a','#4a6a4a'][(tx+i)%4],2+(tx*3+i*5)%6,i*4+0,3,3);r('#6a6a5a',8+(i*3)%4,i*4,2,3)}break;
+  case'K':r(C.conc,0,0,16,16);r('#4a3a2e',0,0,16,15);r('#5c4838',1,1,14,13);r('#2a201a',7,3,2,9);r('#c8b070',tx===9?13:1,7,2,2);break;
+  case'x':r(C.conc,0,0,16,16);r('#8c6b43',1,4,14,11);r('#a8845a',1,4,14,2);r('#6e5230',7,4,2,11);break;
+  case'P':r(C.floorA,0,0,16,16);r('#3f5f7f',1,3,14,12);r('#567a9e',1,3,14,2);r('#e8e0c8',4,7,8,3);break;
+  case'B':r(C.wallT,0,0,16,16);r('#2c4636',0,3,16,10);r('#5a4632',0,13,16,2);if(tx===17)r('#c8d0c0',3,6,7,1);break;
+  case'w':r(C.wallT,0,0,16,16);r('#121c28',1,2,14,11);r('#3a4450',1,2,14,1);r('#3a4450',7,2,2,11);rain(x+1,y+2,14,11);if(flick>0.6&&tx===27&&ty===0)r('#e8e0d0',10,5,2,6);break;
+  case'H':case'h':r(C.wallT,0,0,16,16);r(C.wallF,0,6,16,10);r('#2a2630',0,14,16,2);if(t==='H')r('#0a0a0c',3,9,2,2);else{r('#6e5a40',2,6,12,8);for(let i=0;i<4;i++)r('#3a2a1c',3+i*3,7,1,6);r('#c03838',4,7,1,5)}break;
+  case'T':r(C.water,0,0,16,16);r('#5a4a3c',1,4,14,8);r('#2a2a2e',4,2,8,5);r(tm%1400<700?'#d04040':'#601818',10,3,1,1);r('#3a2e24',2,12,2,4);r('#3a2e24',12,12,2,4);break;
+  case'O':r(C.water,0,0,16,16);r('#7a6040',1,5,14,10);r('#8e7450',1,5,14,2);r('#4a3a28',1,12,14,1);break;
+  case'g':r(C.wood,0,0,16,16);r('#c8463c',3,6,10,9);r('#a8362e',3,6,10,2);r('#f0e8d8',6,10,4,2);break;
+  }
+}
+function rain(x,y,w=16,h=16){g.fillStyle='#8fb0c8';for(let i=0;i<3;i++){const k=((tm/90+i*37+x*13)%h)|0;g.fillRect(x+((i*5+x)%w),y+k,1,Math.min(3,h-k))}}
+function counterItem(id,x,y){const r=(c,a,b,w,h)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)};
+  if(id==='phone'){r('#2a2a2e',3,1,10,6);r('#1a1a1e',2,2,3,4);r('#1a1a1e',11,2,3,4)}
+  if(id==='note'){r('#e8e2d0',3,1,10,7);r('#8a8678',5,3,6,1);r('#8a8678',5,5,4,1)}
+  if(id==='book'){r('#d8ccae',2,1,12,7);r('#7a5a3a',8,1,1,7);r('#4a4a4a',4,3,3,1)}
+  if(id==='pens'){r('#3a4a5a',6,1,4,7);r('#2a48b8',7,-3,1,5);if(!has('紅鉛筆')&&(!S.f.pencilGiven||S.ch>=3))r('#c83a2a',9,-1,1,3)}
+  if(id==='contact'){r('#a83a3a',3,1,10,7);r('#e8e0c8',4,3,8,1)}
+  if(id==='monitor'){r('#1e1e22',2,-3,12,10);const on=tm%3000<2850;r(on?'#5a7a6a':'#202a24',3,-2,10,7);if(on)r('#8aaa9a',4,-1+((tm/80)|0)%6,8,1)}
+}
+function draw(){
+  g.fillStyle='#000';g.fillRect(0,0,cv.width,cv.height);if(!S)return;
+  const f=camFocus||P;cam.x=Math.max(0,Math.min(MW*TS-cv.width,f.px+8-cv.width/2));cam.y=Math.max(0,Math.min(MH*TS-cv.height,f.py+8-cv.height/2));
+  const ox=Math.round(cam.x),oy=Math.round(cam.y);
+  for(let ty=0;ty<MH;ty++)for(let tx=0;tx<MW;tx++){const x=tx*TS-ox,y=ty*TS-oy;if(x<-16||y<-16||x>cv.width||y>cv.height)continue;tile(M[ty][tx],x,y,tx,ty)}
+  for(const k in OBJ)if(M[+k.split(',')[1]][+k.split(',')[0]]==='C'){const[a,b]=k.split(',').map(Number);counterItem(OBJ[k],a*TS-ox,b*TS-oy)}
+  if(S.ch>=4){const x=8*TS-ox,y=13*TS-oy;g.fillStyle='#6f4b2e';g.fillRect(x+3,y+9,10,5);g.fillRect(x+3,y+13,2,3);g.fillRect(x+11,y+13,2,3)}
+  if(S.f.keyShown&&!has('小鑰匙')&&!S.f.keyTaken){g.fillStyle='#d8c070';g.fillRect(10*TS-ox+5,17*TS-oy+12,4,2)}
+  const ents=[...Object.values(NPC).filter(n=>n.vis),P].sort((a,b)=>a.py-b.py);
+  for(const e of ents){const fr=e.moving?[1,0,2,0][((e.fr/8)|0)%4]:0;const x=Math.round(e.px-ox),y=Math.round(e.py-oy)-(e.sit?2:0);
+    g.globalAlpha=e===P?1:e.alpha*(e.ghost?.62:1);
+    g.fillStyle='rgba(0,0,0,.3)';g.fillRect(x+4,y+14,8,2);
+    spr(e===P?'teacher':e.row,e.dir,fr,x,y,e.ghost);
+    if(e.row==='yuting'&&!e.ghost&&((tm/260)|0)%5===0){g.fillStyle='#7fa6c9';g.fillRect(x+4+((tm/130)|0)%8,y+15,1,1)}
+    g.globalAlpha=1}
+  // lighting
+  const reg=region(P.x,P.y),creg=camFocus?region(camFocus.x,camFocus.y):reg;let amb={lobby:.5,class:.66,hall:.74,storage:.8,stairs:.88,old:.92}[creg];
+  if(S.ch>=2&&reg!=='lobby')amb+=.04;if(S.ch>=4&&reg==='lobby')amb=.36;if(flick>0)amb=Math.min(.97,amb+Math.random()*.45*flick);
+  lg.globalCompositeOperation='source-over';lg.clearRect(0,0,light.width,light.height);lg.fillStyle=`rgba(4,5,10,${amb})`;lg.fillRect(0,0,light.width,light.height);
+  lg.globalCompositeOperation='destination-out';
+  const hole=(x,y,rad,s=1)=>{const gr=lg.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,`rgba(0,0,0,${s})`);gr.addColorStop(1,'rgba(0,0,0,0)');lg.fillStyle=gr;lg.fillRect(x-rad,y-rad,rad*2,rad*2)};
+  hole(P.px+8-ox,P.py+8-oy,reg==='old'?46:62);
+  if(!(flick>0.5))hole(5*TS-ox,12*TS-oy,92,.85);
+  hole(7*TS+8-ox,12*TS-oy,26,.6);
+  if(S.ch<3)hole(24*TS-ox,4*TS-oy,110,.5*(tm%5200<5000?1:.2));
+  for(const n of Object.values(NPC))if(n.ghost&&n.vis)hole(n.px+8-ox,n.py+8-oy,30,.5*n.alpha);
+  g.drawImage(light,0,0);
+  const vg=g.createRadialGradient(cv.width/2,cv.height/2,cv.height*.35,cv.width/2,cv.height/2,cv.width*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=vg;g.fillRect(0,0,cv.width,cv.height);
+  if(rainG&&AC)rainG.gain.setTargetAtTime(reg==='old'?.09:reg==='lobby'?.05:.03,AC.currentTime,.6);
+}
+let last=performance.now();
+function loop(t){const dt=Math.min(50,t-last);last=t;if(started&&S)update(dt);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+// ---------- cctv ----------
+function cctv(clip){return new Promise(res=>{
+  const c=$('card');c.innerHTML='<canvas id="cc" width="160" height="100" style="width:min(88%,560px);image-rendering:pixelated;border:2px solid #333"></canvas><p id="ccT"></p><span class="hint">點一下關閉</span>';c.style.display='flex';
+  const x=$('cc').getContext('2d'),T0=performance.now();let stop=false,rang=0;
+  const f=()=>{if(stop)return;const t=(performance.now()-T0)/1000;
+    x.fillStyle='#1a201c';x.fillRect(0,0,160,100);x.fillStyle='#2a322c';x.fillRect(0,62,160,38);x.fillStyle='#0d1210';x.fillRect(58,12,44,52);x.fillStyle='#24302a';x.fillRect(61,15,38,47);
+    for(let i=0;i<6;i++){x.fillStyle='#5a6a62';x.fillRect(62+((t*30+i*17)%36),15+((t*90+i*23)%44),1,3)}
+    x.fillStyle='#3a4a40';x.fillRect(10,40,36,22);
+    if(clip.live){x.fillStyle='#10140f';x.fillRect(16,46,8,16);x.fillRect(17,40,6,6);if(t>2.2&&t<3.2){x.fillRect(28,52,5,10);x.fillRect(28,47,5,5)}}
+    else{const k=Math.min(1,t/4),px=130-k*60,py=90-k*30,sc=1-k*.35;
+      x.globalAlpha=k<1?1:Math.max(0,1-(t-4)*1.5);x.fillStyle='#0e110f';
+      x.fillRect(px,py-26*sc,9*sc,26*sc);x.fillRect(px+1,py-33*sc,7*sc,7*sc);
+      x.fillStyle=clip.kidC||'#0e110f';x.fillRect(px-9*sc,py-15*sc,6*sc,15*sc);x.fillStyle='#0e110f';x.fillRect(px-9*sc,py-20*sc,6*sc,5*sc);
+      if(clip.turn&&t>3.3&&t<4.2){x.fillStyle='#d8d0c8';x.fillRect(px-8*sc,py-19*sc,1,1);x.fillRect(px-5*sc,py-19*sc,1,1)}
+      x.globalAlpha=1;
+      if(clip.bell&&t>4&&rang<1){rang=1;bell()}}
+    for(let i=0;i<500;i++){x.fillStyle=`rgba(200,220,210,${Math.random()*.12})`;x.fillRect(Math.random()*160|0,Math.random()*100|0,1,1)}
+    x.fillStyle='#d0e0d0';x.font='7px monospace';x.fillText(clip.cam+'  '+clip.ts,4,8);x.fillText(clip.live?'LIVE':'PLAYBACK',120,8);
+    if(clip.bell!==undefined&&!clip.live){x.fillText('門鈴：'+(t>4&&clip.bell?'●●':'—'),4,96)}
+    requestAnimationFrame(f)};f();
+  $('ccT').textContent=clip.text||'';
+  setTimeout(()=>{uiAct=()=>{stop=true;c.style.display='none';res()}},800)})}
+
+// ---------- interactions ----------
+function interact(){
+  const[dx,dy]=[[0,1],[-1,0],[0,-1],[1,0]][P.dir];const fx=P.x+dx,fy=P.y+dy;
+  const n=Object.values(NPC).find(n=>n.vis&&!n.ghost&&n.x===fx&&n.y===fy);
+  if(n)return run(()=>talk(n));
+  const id=OBJ[fx+','+fy];if(id)return run(()=>use(id))}
+
+async function use(id){
+  const ch=S.ch,st=S.step;
+  switch(id){
+  case'note':
+    await lines([['交接須知','一、只能把孩子交給聯絡簿接送名單上的人。不在名單上，先打電話給家長確認。'],['交接須知','二、孩子跨出大門以後，才用鉛筆在點名簿勾「已接回」。'],['交接須知','三、最後用櫃台的藍色原子筆簽晚班交接簿。簽了就不能改。'],['交接須知','四、樓梯間下去的舊自習室已經封起來了，不要下去。'],'紙的最下面有一行很淡的鉛筆字，像是被擦過：「下雨天，等大家都走了再勾。」']);
+    if(st==='p0'){S.time='20:43';S.step='p1';objective('等待家長，核對身分');await wait(900);await arrive('grandpa','阿哲阿公','grandpa')}
+    break;
+  case'book':return useBook();
+  case'contact':
+    await say('聯絡簿','接送名單：\n阿哲｜阿公 林添財、媽媽\n小魚｜爸爸 吳建宏\n品妤｜媽媽 張雅雯（舅舅未登記）\n小禾｜媽媽 黃淑芬　生日 3/2　住址 民權路 18 巷 5 號');
+    if(ch>=1)await say('','小禾那一頁，貼著一張小小的貼紙：「下雨天要記得帶雨衣」。字是大人寫的，貼紙卻被剪成雨滴的形狀。');
+    S.f.contactRead=true;break;
+  case'pens':
+    if(ch>=4){await say('','筆筒裡只剩兩支筆：一支藍色原子筆，和那支短短的紅鉛筆。紅鉛筆濕濕的，好像剛從雨裡拿回來。');break}
+    if(ch===3){await say('','筆筒裡，那支紅鉛筆又回來了。筆身濕濕的，筆尖還沾著一點牆灰。');break}
+    if(has('紅鉛筆')||S.f.pencilGiven){await say('','筆筒裡只剩一支藍色原子筆。交接簿要用這支簽。');break}
+    if(ch===0){await say('','筆筒裡有一支藍色原子筆，還有一支削得很短很短的紅鉛筆，短到大人的手根本握不住。');break}
+    await say('','你拿起那支短短的紅鉛筆。筆桿上有一圈圈牙印。');give('紅鉛筆');break;
+  case'phone':return usePhone();
+  case'monitor':return useMonitor();
+  case'counter':await say('','櫃台的檯面被磨得很亮。旁邊靠牆的地方，有一塊方形的痕跡，像是以前那裡長年放著一張小椅子。');break;
+  case'bench':await say('','候接區的長椅。椅腳下積了一圈灰。'+(S.f.keyShown&&!S.f.keyTaken?'':''));
+    if(S.f.keyShown&&!S.f.keyTaken){S.f.keyTaken=true;give('小鑰匙');await say('','你趴下去，從長椅底下摸出一把小小的銅鑰匙。鑰匙圈上寫著：「舊檔案櫃」。');objective('用鑰匙打開儲藏室的舊檔案櫃')}
+    break;
+  case'lost':
+    if(st==='p2'&&!has('粉紅外套')&&!S.f.jacketGiven){give('粉紅外套');await say('','失物招領箱。最上面是一件粉紅色的連帽外套，袖口繡著「吳小魚」。');break}
+    await say('','失物招領箱。水壺、單隻襪子、橡皮擦。箱底有一件小小的黃色雨衣，雨衣是乾的，只有帽子裡面是濕的。');break;
+  case'shelf':await say('','鐵架上堆著舊講義和沒人領的作業簿。');break;
+  case'box':await say('','紙箱上寫著「民國100年 回收」。封箱膠帶已經黃了。');break;
+  case'cabinet':
+    if(S.f.cabOpen){await say('','檔案櫃裡剩下幾本空白的點名簿。');break}
+    if(!has('小鑰匙')){await say('','舊檔案櫃，上了鎖。'+(ch>=2?'鑰匙不在櫃台。也許該問問教室裡的她。':''));break}
+    drop('小鑰匙');S.f.cabOpen=true;give('舊點名簿');
+    await lines(['鑰匙轉了半圈就卡住，你用力一扭，櫃門彈開了。','裡面是一疊用橡皮筋綁起來的舊點名簿。你一本一本翻，翻到民國一百年六月。','6 月 14 日那一頁被水泡過，紙張皺成一片。上面的字還看得到。']);
+    objective('在櫃台翻開舊點名簿，用「已接回」重演那天晚上');S.time='21:31';break;
+  case'board':await say('','黑板上寫著明天的作業：「國語習作 P.32、數學練習一張」。角落有人用粉筆畫了一把小椅子。');break;
+  case'window':await say('','窗外的雨下得很大。玻璃上倒映著教室，'+(ch>=1?'最裡面那張桌子旁邊，有兩個人影。':'還有你自己。'));break;
+  case'desk':await say('','孩子們的桌子。抽屜裡塞著考卷和糖果紙。');break;
+  case'bag':
+    if(ch<1){await say('','紅色的書包，名牌上寫著「小禾」。');break}
+    S.f.clueBag=true;await lines(['紅色的書包。名牌上用鉛筆寫著「小禾」。','你把名牌對著燈光斜斜地看。鉛筆字底下，還有一層被擦掉的舊字。','字很淡，只看得出最後一個字的形狀：「庭」。']);break;
+  case'hole':
+    if(S.f.peel){await say('','舊筆槽。「林雨庭」那一格插著那支紅鉛筆。');break}
+    if(!S.f.holeShown){await say('','牆上有一個小洞，被壁紙蓋住大半。洞的邊緣有很多細細的刮痕，像是很多支鉛筆曾經插在這裡。');break}
+    if(await choose([{t:'撕開壁紙'},{t:'先不要'}],'','洞的周圍，壁紙鼓起來一大塊。')===1)break;
+    S.f.peel=true;M[2][34]='h';sting();
+    await lines(['壁紙底下是一排舊的木頭筆槽，每一格下面貼著一張名字貼紙。','王小傑。陳思妤。許安安。','只有一格本來是空的，現在插著你剛剛給她的紅鉛筆。','那格的名字貼紙被水泡得起皺，但還讀得出來——','「林雨庭」']);
+    await chapter(2);break;
+  case'entrance':await say('','玻璃大門外面是雨。騎樓的燈一閃一閃。'+(ch>=1?'門把上掛著一張紙卡：「晚上九點後，家長請按兩下門鈴」。':''));break;
+  case'sealed':
+    if(S.f.door)break;
+    await say('','門被兩塊木板釘死了。門縫底下，有水慢慢滲出來。'+(ch>=2?'你聽見門的另一邊，有人小小聲地數數：「……五十八、五十九、六十。」':''));break;
+  case'machine':return useMachine();
+  case'oldbox':
+    if(S.f.logTaken){await say('','箱子裡剩下泡爛的收據。');break}
+    S.f.logTaken=true;give('訪客簽名簿');
+    await lines(['紙箱上寫著「舊櫃台雜物」。箱底泡了水，最上面是一本藍色封面的訪客簽名簿。','你翻到民國一百年六月十四日。','「6/14（二）雨　19:05　林志明　事由：接女兒 林雨庭」','櫃台確認欄是空白的。','那一行字寫得歪歪斜斜，像是手在發抖，或是手太濕了。']);
+    sting();const gk=npc('ghost','？','yuting',20,16,0);gk.ghost=true;gk.alpha=.8;await wait(500);gk.vis=false;
+    await say('','（身後的水面上，好像有人小小聲地問：「爸爸有來嗎？」）');
+    checkC3();break;
+  case'olddesk':await say('','舊自習室的桌子。桌面上用原子筆刻著一行字：「等一下」。');break;
+  case'oldshelf':await say('','架子上的教具全泡爛了。一個小水桶倒扣著，桶底寫著「雨天備用」。');break;
+  case'chair':break;
+  }
+}
+
+async function useMachine(){
+  if(!S.f.machineHeard){
+    S.f.machineHeard=true;
+    await lines(['一台很舊的電話答錄機。指示燈還在閃，七通留言。','你按下播放鍵。']);
+    const msgs=[['19:12','喂，老師嗎？我是雨庭爸爸。我到門口了，櫃台說她已經被接走了？誰接的？麻煩回電給我。'],['19:25','我打給她媽媽了，不是她。老師，雨庭到底是跟誰走的？'],['19:48','我在附近繞了兩圈……雨太大了。老師，你們再找一下教室好不好。'],['20:30','我報警了。警察說先等一下。等什麼？'],['21:55','……我回到門口了。燈都關了。'],['23:40','庭庭，妳在哪裡。']];
+    for(const[t,m]of msgs){click();await say('答錄機　6/14 '+t,m)}
+    await say('','第七通留言。磁帶轉了一下就卡住了，只發出沙沙的聲音。');
+    await say('','播放鍵旁邊另外有一顆很小的按鈕，位置很低，像是給小孩按的。你按下去，沒有反應。');
+  }
+  if(!has('答錄機')&&!S.f.machineGiven){if(await choose([{t:'把答錄機帶走'},{t:'留在這裡'}],'','也許該讓某個人自己按那顆按鈕。')===0){give('答錄機');checkC3()}}
+  else await say('','桌上只剩一圈沒有積灰的方形痕跡。');
+}
+function checkC3(){if(S.ch===3&&has('訪客簽名簿'))objective(has('答錄機')?'回教室找她':'回教室找她（答錄機也許用得到）')}
+
+async function arrive(row,name,id){bell();await wait(400);const n=npc(id,name,row,6,20,2);await walk(n,[[6,19]]);n.dir=2;await say('','門鈴響了兩聲。有家長來了。')}
+
+async function usePhone(){
+  const st=S.step,ch=S.ch;ring();
+  const opts=[];
+  if(st==='p3'&&!S.f.pinyuOk)opts.push({t:'打給品妤媽媽',v:'py'});
+  if(st==='p4')opts.push({t:'打給小禾媽媽',v:'he'});
+  if(ch===1)opts.push({t:'回撥小禾家',v:'home'});
+  opts.push({t:'掛上',v:'x'});
+  const v=await choose(opts,'電話','話筒裡是很長的嘟嘟聲。');
+  if(v==='py'){S.f.pinyuOk=true;await lines([['品妤媽媽','喂？喔，是舅舅去接啦，我今天加班。不好意思沒先登記，麻煩老師了。'],['','你在聯絡簿上補了一行：「舅舅，電話確認」。']])}
+  if(v==='he')return callHe();
+  if(v==='home')return callHome();
+}
+async function callHe(){
+  const gl=NPC.girl;
+  await lines([['小禾媽媽','喂？'],['你','您好，我是安親班的老師，小禾還在班上，想請問您大概幾點會到？'],['小禾媽媽','……什麼？']]);
+  sting();
+  await say('小禾媽媽','可是妹妹已經在家了呀。我六點半就去接她了。來，妳自己跟老師說。');
+  nearFree(gl);gl.dir=dirTo(gl.x,gl.y,P.x,P.y,2);gl.vis=true;gl.alpha=1;
+  await say('電話裡的小女孩','老師～我在家喔。');
+  await say('','你抬起頭。坐在你面前的女孩不知道什麼時候走出教室的。她穿著黃色雨衣，盯著你手上的話筒。');
+  await say('女孩','那今天，可以算她遲到嗎？');
+  await say('女孩','我已經等很久了。');
+  await wait(300);flick=1.5;await wait(700);place(gl,31,2);gl.dir=0;
+  await say('','燈閃了一下。面前的位子空了。教室最裡面，那件黃色雨衣還坐在原來的地方。');
+  S.time='21:04';S.step='p5';objective('調閱門口監視器');
+}
+async function callHome(){
+  await say('小禾媽媽','老師？又怎麼了嗎……好，我叫她。');
+  let q;while((q=await choose([{t:'「小禾，妳生日是幾月幾號？」',v:0},{t:'「妳喜歡用什麼筆？」',v:1},{t:'「今天怎麼回家的？」',v:2},{t:'謝謝，先這樣',v:3}],'小禾（電話）','老師～'))!==3){
+    if(q===0)await say('小禾（電話）','三月二號！');
+    if(q===1){S.f.cluePhone=true;await say('小禾（電話）','自動鉛筆！紅色的鉛筆會把手弄得紅紅的，我不喜歡。')}
+    if(q===2)await say('小禾（電話）','媽媽六點半來接我呀，我們跑去車上，都沒有淋到雨。我今天沒有穿雨衣喔。')}
+}
+async function useMonitor(){
+  const ch=S.ch,st=S.step;
+  if(ch===0&&st!=='p5'){await say('','門口監視器的螢幕。畫面上只有雨，和空空的騎樓。');return}
+  if(ch===2&&!S.f.live){S.f.live=true;await cctv({live:true,cam:'CAM-03 櫃台',ts:S.time,text:'即時畫面。櫃台前站著你自己。你的身後，有一個比櫃台矮一點的影子。'});sting();await say('','你回頭。身後什麼都沒有。地上有一灘小小的水。');return}
+  const opts=[{t:'20:44　阿哲',v:0},{t:'20:52　小魚',v:1},{t:'21:01　品妤',v:2},{t:'18:32　小禾',v:3},{t:'關掉',v:4}];
+  let v;while((v=await choose(opts,'監視器','要調哪一段？'))!==4){
+    if(v<3)await cctv({cam:'CAM-01 大門',ts:['20:44:10','20:52:31','21:01:05'][v],bell:true,text:['阿公牽著阿哲走出去。','小魚穿著粉紅外套跑出去。','品妤坐在舅舅的肩膀上出去。'][v]+'門鈴響了兩聲。'});
+    else{await cctv({cam:'CAM-01 大門',ts:'18:32:47',bell:false,turn:true,kidC:'#8a7020',text:'小禾被媽媽牽著走出大門。門鈴一聲也沒有響。跨出門的那一刻，她好像回頭看了鏡頭一眼。'});
+      if(ch===0&&st==='p5'){S.f.cctv=true;await say('','所以，小禾六點半就回家了。那現在坐在教室最裡面的，是誰？');await chapter(1);return}}
+  }
+}
+
+// ---------- rollcall book ----------
+const KID={azhe:'阿哲',xiaoyu:'小魚',pinyu:'品妤',he:'小禾'};
+function tonightRows(){return Object.keys(KID).map(k=>{const m=S.f.mk[k];return{n:KID[k],c:m==='p'?'已接回':m==='in'?'在班':m==='stay'?'留班':'',how:m==='stay'?'b':'p',note:k==='pinyu'&&S.f.pinyuOk?'舅舅 電話確認':''}})}
+async function useBook(){
+  const ch=S.ch,st=S.step;
+  if(ch>=4)return finale();
+  if(ch===2&&has('舊點名簿')){const v=await choose([{t:'今晚的點名簿'},{t:'民國 100 年 6 月 14 日（舊點名簿）'},{t:'闔上'}],'點名簿','要翻哪一本？');if(v===1)return oldBook();if(v===2)return}
+  book('點名簿・晚班','今天　'+S.time,tonightRows());
+  const opts=[];
+  if(st==='p1b')opts.push({t:'在「阿哲」勾「已接回」',v:'azhe'});
+  if(st==='p2b')opts.push({t:'在「小魚」勾「已接回」',v:'xiaoyu'});
+  if(st==='p3b')opts.push({t:'在「品妤」勾「已接回」',v:'pinyu'});
+  if(ch===2&&!S.f.withMe&&S.f.mk.he!=='in')opts.push({t:'在「小禾」勾「在班」',v:'in'});
+  opts.push({t:'闔上',v:'x'});
+  const v=await choose(opts,'點名簿','鉛筆、橡皮擦，和一支藍色原子筆。');
+  closeBook();
+  if(v==='x')return;
+  if(v==='in'){S.f.mk.he='in';book('點名簿・晚班','今天　'+S.time,tonightRows());click();await wait(500);closeBook();
+    const gl=NPC.girl;nearFree(gl);gl.follow=true;gl.face=false;S.f.withMe=true;
+    await lines(['你用鉛筆在「小禾」那一格勾了「在班」。','有一隻冰冰濕濕的小手，牽住了你的手。',['女孩','老師，我陪你找。大人看不到的地方，我看得到。']]);
+    objective('牽著她，找出舊檔案櫃的鑰匙');return}
+  S.f.mk[v]='p';click();book('點名簿・晚班','今天　'+S.time,tonightRows());await wait(400);
+  if(v==='azhe')await lines(['你用鉛筆在「阿哲」那一格打了一個勾。','點名用鉛筆，交接簿用藍色原子筆。','鉛筆打的勾可以擦。原子筆簽的名，會留下來。']);
+  closeBook();
+  if(v==='azhe'){S.step='p2';S.time='20:49';objective('等待下一位家長');await wait(1200);await arrive('dad','小魚爸爸','dad');objective('把小魚交給爸爸')}
+  if(v==='xiaoyu'){S.step='p3';S.time='20:57';objective('等待下一位家長');await wait(1200);await arrive('uncle','品妤舅舅','uncle');objective('核對品妤舅舅的身分')}
+  if(v==='pinyu'){S.step='p4';S.time='21:02';await say('','只剩一個孩子了。教室最裡面，黃色雨衣的女孩一動也不動。');objective('打電話給小禾的家長')}
+}
+async function oldBook(){
+  const rows=()=>[['王小傑','18:40'],['陳思妤','18:45'],['林雨庭','18:50'],['許安安','19:20']].map(([n,t],i)=>({n,c:'已接回',how:S.f.rep[i]?'b':'p',note:t+(i===2?'　（鉛筆，字跡很急）':''),nc:i===2?'p':'p'}));
+  book('點名簿・晚班','民國 100 年 6 月 14 日（二）雨',rows(),'<p style="margin:6px 0 0;font-size:13px">每一格的勾都還在。用手指順著勾描一次，就能看見那天的接送。</p>');
+  const v=await choose([0,1,2,3].map(i=>({t:['王小傑','陳思妤','林雨庭','許安安'][i]+'　描一次「已接回」'+(S.f.rep[i]?'（看過了）':''),v:i})).concat([{t:'闔上',v:9}]),'舊點名簿','');
+  closeBook();if(v===9)return;
+  await replay(v);S.f.rep[v]=true;
+  const n=Object.keys(S.f.rep).length;
+  if(S.f.rep[2]&&n>=3&&!S.f.solved){
+    const a=await choose([{t:'王小傑',v:0},{t:'陳思妤',v:1},{t:'林雨庭',v:2},{t:'許安安',v:3}],'','哪一筆「已接回」是錯的？');
+    if(a!==2){await say('','你再看了一次簿子。那個孩子出門時，門鈴響了兩聲。不是這一筆。');return}
+    S.f.solved=true;
+    await lines(['林雨庭沒有跨出大門。門鈴也沒有響。','老師只是帶她下樓換衣服。另一位老師看見她離開教室，就先在簿子上勾了「已接回」。','櫃台看見那個勾，以為她已經被家人接走了。']);
+    await chapter(3)}
+  else if(n<3)await say('','還有其他的勾可以描。也許該把那天晚上的順序拼完整。');
+}
+async function replay(i){
+  const T=npc('gt','老師','oldteacher',16,8,0);T.ghost=true;T.alpha=0;
+  const K=npc('gk',['小傑','思妤','雨庭','安安'][i],['azhe','xiaoyu','yuting','pinyu'][i],17,8,0);K.ghost=true;K.alpha=0;
+  camFocus=T;flick=.8;sting();
+  if(i!==2){place(T,16,8);place(K,17,8);fade(T,1,500);await fade(K,1,500);
+    const path=[[16,11],[11,11],[9,11],[9,15],[6,15],[6,19]];
+    walk(K,path.map(([x,y])=>[x+(x===16?1:0),y]).concat([[6,19]]));await walk(T,path);
+    bell();await say('',['18:40，小傑的媽媽來了。','18:45，思妤跟著阿嬤出門。','','19:20，安安是最後一個被接走的。'][i]+'門鈴響了兩聲。');
+    fade(T,0);await fade(K,0)}
+  else{place(T,30,3);place(K,31,3);fade(T,1,500);await fade(K,1,500);
+    await say('老師（當年）','雨庭，全身都濕了，跟老師下去換衣服，好不好？');
+    const T2=npc('gt2','另一位老師','oldteacher2',16,9,2);T2.ghost=true;T2.alpha=0;fade(T2,.9,400);
+    walk(K,[[31,8],[31,11],[32,11],[32,14],[32,17],[30,17]]);await walk(T,[[30,8],[30,11],[31,11],[31,14],[31,17],[29,17]]);
+    camFocus=T2;await say('另一位老師','雨庭呢？……喔，走了啊。');
+    await say('','她在簿子上，用鉛筆很快地打了一個勾。這一次，門鈴沒有響。');
+    camFocus=T;await walk(T,[[27,17]]);fade(T2,0);fade(T,0);await fade(K,0);
+    if(!S.f.door){S.f.door=true;M[17][29]='D';await say('','樓梯間傳來木頭裂開的聲音。釘住舊自習室的木板掉了下來。')}}
+  camFocus=null;delete NPC.gt;delete NPC.gk;delete NPC.gt2}
+
+// ---------- talk ----------
+async function talk(n){
+  const st=S.step,ch=S.ch;n.dir=dirTo(n.x,n.y,P.x,P.y,n.dir);
+  if(n.id==='azhe'){if(st==='p1'&&S.f.azheOk){n.follow=true;n.face=false;await say('阿哲','阿公來了喔？耶！');return}await say('阿哲',st==='p0'?'老師，我阿公說今天會晚一點。':'老師，教室最後面那個人一直在看我們。');return}
+  if(n.id==='xiaoyu'){if(st!=='p2'){await say('小魚','我爸爸都很晚。');return}
+    if(!S.f.jacketGiven){if(has('粉紅外套')){drop('粉紅外套');S.f.jacketGiven=true;n.follow=true;n.face=false;await say('小魚','我的外套！好，走吧。')}else await say('小魚','我的外套不見了……我不要淋雨回家。上次放在失物招領箱的。');return}
+    n.follow=true;return}
+  if(n.id==='pinyu'){if(st==='p3'&&S.f.pinyuOk){n.follow=true;n.face=false;await say('品妤','舅舅！');return}await say('品妤',st==='p3'?'是舅舅！可是老師說要先打電話。':'老師，最後面那個姊姊，從我來的時候就坐在那裡了。');return}
+  if(n.id==='grandpa'){if(NPC.azhe.follow)return handover(n,NPC.azhe,'p1b','阿哲');
+    if(!S.f.azheOk){const v=await choose([{t:'翻聯絡簿核對'},{t:'請他稍等'}],'阿哲阿公','老師好，我來接阿哲。我是他阿公，林添財。');
+      if(v===0){await say('聯絡簿','阿哲｜接送：阿公 林添財 ✓');S.f.azheOk=true;await say('你','阿公請稍等，我去教室帶他。');objective('去教室帶阿哲過來')}}
+    else await say('阿哲阿公','雨好大喔。阿哲在教室嗎？');return}
+  if(n.id==='dad'){if(NPC.xiaoyu.follow)return handover(n,NPC.xiaoyu,'p2b','小魚');
+    if(!S.f.dadTalk){S.f.dadTalk=true;
+      const v=await choose([{t:'先幫他勾「已接回」'},{t:'等孩子出門再勾'}],'小魚爸爸','老師，我是小魚爸爸。我趕時間，車停在紅線。你先幫我在簿子上勾一勾，我去車上等她就好。');
+      if(v===0)await earlyMark();
+      else await say('你','不好意思，孩子出門以後我才能勾。我去帶她。');
+      objective('帶小魚出來（她好像在找東西）');return}
+    await say('小魚爸爸','老師，小魚好了嗎？');return}
+  if(n.id==='uncle'){if(NPC.pinyu.follow)return handover(n,NPC.pinyu,'p3b','品妤');
+    if(!S.f.pinyuOk){await say('品妤舅舅','我來接品妤，我是她舅舅。她媽媽今天加班。');await say('聯絡簿','品妤｜接送：媽媽 張雅雯。（舅舅不在名單上）');await say('你','不好意思，名單上沒有您。我先打電話跟品妤媽媽確認。');objective('打電話給品妤媽媽確認')}
+    else{await say('品妤舅舅','確認好了嗎？謝謝老師。');objective('帶品妤出來')}return}
+  if(n.id==='girl')return talkGirl(n);
+}
+async function earlyMark(){
+  S.f.mk.xiaoyu='p';book('點名簿・晚班','今天　'+S.time,tonightRows());click();await wait(600);
+  sting();await wait(500);
+  await lines(['你用鉛筆在「小魚」那一格先打了一個勾。','教室那邊傳來椅子拖過地板的聲音。','「她還沒出門喔。」','「那……我可以先等嗎？」']);
+  S.f.mk.xiaoyu='';closeBook();
+  await lines(['你低頭看簿子。小魚那一格旁邊，多了一個更小、歪歪的勾，像是小孩畫的。','你拿橡皮擦，把兩個勾都擦掉了。','鉛筆打的勾可以擦。','……擦掉的時候，橡皮擦是濕的。']);
+  await say('小魚爸爸','……老師？那我等她好了。')}
+async function handover(par,kid,next,name){
+  await say(par.name,'好，回家囉。謝謝老師。');kid.follow=false;
+  await walk(par,[[6,20]]);bell();fade(par,0);await walk(kid,[[kid.x,19],[6,19],[6,20]]);await fade(kid,0);
+  delete NPC[par.id];delete NPC[kid.id];S.step=next;S.f.mk[kid.id]=S.f.mk[kid.id];
+  objective(`在點名簿替${name}勾「已接回」`)}
+
+async function talkGirl(n){
+  const ch=S.ch;
+  if(ch===0){await say('小禾','……');await say('','她低著頭，在桌上用手指畫圈圈。雨衣的下擺一直在滴水。');return}
+  if(ch===1){
+    let q;
+    while((q=await choose([{t:'「妳叫什麼名字？」',v:0},{t:'「媽媽叫什麼名字？」',v:1},{t:'「生日是幾月幾號？」',v:2},{t:'「妳喜歡用什麼筆？」',v:3},{t:'把紅鉛筆給她',v:4,off:!(has('紅鉛筆')&&S.f.clueAsk)},{t:'沒事',v:5}],'女孩','老師？'))!==5){
+      if(q===0)await lines([['女孩','小禾。'],['女孩','……老師點名的時候，都是這樣叫我的。']]);
+      if(q===1)await say('女孩','黃淑芬。');
+      if(q===2)await lines([['女孩','三月二號。'],['','跟電話裡的小禾一樣。連停頓的地方都一樣。']]);
+      if(q===3){S.f.clueAsk=true;if(!S.f.pencilGiven)objective(has('紅鉛筆')?'把紅鉛筆給她':'找一支短短的紅鉛筆給她（櫃台筆筒）');await lines([['女孩','紅鉛筆。短短的那種。'],['女孩','爸爸說，要用到握不住了，才可以換新的。'],['','她的襪子是濕的。品妤說，她從下午就一直坐在這裡；可是雨是八點才開始下的。']])}
+      if(q===4){drop('紅鉛筆');S.f.pencilGiven=true;
+        await say('','你把那支短短的紅鉛筆遞給她。她握住筆，第一次抬頭看你。');
+        n.face=false;await walk(n,[[33,2]]);n.dir=3;await wait(600);
+        await lines(['她順手把筆插進牆上一個小洞裡，好像那裡本來就是放筆的地方。','筆整支滑了進去。','洞的周圍，壁紙鼓起來一大塊。']);
+        S.f.holeShown=true;await walk(n,[[31,2]]);n.dir=0;n.face=true;objective('調查牆上的洞');return}
+    }return}
+  if(ch===2){
+    if(n.follow){await say('女孩','老師要找的東西，在很低很低的地方。');return}
+    await lines([['女孩','老師要找雨庭的東西嗎？'],['女孩','放在櫃子裡。櫃子要鑰匙。可是鑰匙在大人看不到的地方。'],['女孩','如果點名簿上寫我「在班」，我就可以陪你去找。']]);
+    objective('在點名簿替她勾「在班」');return}
+  if(ch===3){
+    if(!has('訪客簽名簿')){await say('女孩','……下面很冷，對不對？');return}
+    drop('訪客簽名簿');S.f.logShown=true;
+    await lines(['你把訪客簽名簿攤開在她桌上。',['女孩','……這個字是爸爸的。'],['女孩','爸爸寫字都歪歪的。老師說看不懂。'],['','她看了那行字很久。'],['女孩','我叫雨庭。林雨庭。'],['雨庭','我不是要搶小禾的媽媽。'],['雨庭','我只是想，如果今天是家長遲到……我就可以繼續等。'],['雨庭','老師，櫃台那邊，可以坐嗎？']]);
+    n.name='雨庭';n.face=false;S.time='22:10';
+    await say('','她從教室後面搬起一張小小的椅子，抱著它往外走。');
+    await walk(n,[[30,2],[30,11],[12,11],[9,11],[9,13],[8,13]]);n.dir=2;n.sit=true;
+    await chapter(4);return}
+}
+
+// ---------- finale ----------
+async function talkGirlFinal(n){
+  const opts=[];
+  if(has('答錄機')&&!S.f.heard7)opts.push({t:'把答錄機放在櫃台上',v:0});
+  if(!S.f.stay)opts.push({t:'「老師陪妳等。」',v:1});
+  opts.push({t:'沒事',v:2});
+  const v=await choose(opts,'雨庭','她坐得很直，像在等人叫她的名字。');
+  if(v===0){drop('答錄機');S.f.machineGiven=true;
+    await lines(['你把答錄機放在櫃台上，插上電話線。','雨庭盯著那顆很低的小按鈕看了很久。','然後她伸出手，按了下去。']);
+    click();await wait(900);S.f.heard7=true;
+    await say('答錄機　第七通','庭庭，爸爸有來。妳如果回來聽到，先坐在櫃台等我。');
+    await lines(['她沒有哭。她把手放在膝蓋上，點了點頭。',['雨庭','……我有坐在櫃台喔。'],['雨庭','可是簿子上寫我已經回家了。所以沒有人來叫我。']]);
+    objective('用藍筆，決定要簽哪一頁');return}
+  if(v===1){if(await choose([{t:'「嗯，老師陪妳。」'},{t:'……還是算了'}],'雨庭','真的嗎？那老師要在「留班」那一格簽名喔。用藍色的筆。')===0){S.f.stay=true;objective('用藍筆在留班欄簽名')}}
+}
+async function finale(){
+  const opts=[{t:'簽今晚的交接簿：「小禾，平安在家」',v:'n'}];
+  if(S.f.stay)opts.push({t:'在「留班」欄寫下「小禾」，簽名',v:'b'});
+  opts.push({t:'翻回民國 100 年 6 月 14 日那一頁',v:'t',off:!(S.f.heard7&&S.f.logShown)});
+  opts.push({t:'再想想',v:'x'});
+  book('晚班交接簿','今天　'+S.time,tonightRows().map(r=>r.n==='小禾'?{...r,c:'',note:'？'}:r));
+  const v=await choose(opts,'藍色原子筆','原子筆簽的名，會留下來。');closeBook();
+  if(v==='x')return;
+  if(v==='t'&&!(S.f.heard7&&S.f.logShown)){await say('','你翻到那一頁，筆停在半空中。你還沒有能寫進備註欄的證據。');return}
+  if(v==='n')return ending('n');if(v==='b')return ending('b');if(v==='t')return ending('t');
+}
+async function ending(k){
+  const gl=NPC.girl;
+  if(k==='n'){
+    book('晚班交接簿','今天　22:14',tonightRows().map(r=>r.n==='小禾'?{...r,c:'已接回',how:'b',note:'18:32 母親接回，平安在家',nc:'b'}:r));await wait(900);closeBook();
+    await say('','你用藍筆簽了名。抬起頭的時候，櫃台旁邊只剩一張小小的椅子。');await fade(gl,0,1200);
+    await card('普通結局〈準時下班〉','你關燈、拉下鐵門，騎車回家。\n\n隔天早上，早班老師傳訊息給你：\n「昨天最後走的時候，怎麼把一張小椅子留在櫃台？」');}
+  if(k==='b'){
+    book('晚班交接簿','今天　22:14',tonightRows().map(r=>r.n==='小禾'?{...r,c:'留班',how:'b',note:'家長未到，老師陪等',nc:'b'}:r));await wait(900);closeBook();
+    await lines([['雨庭','謝謝老師。'],'她把你的椅子，也往櫃台旁邊拉近了一點。','外面的雨，一直沒有停。']);
+    await card('壞結局〈老師明天見〉','早班老師開門時，只看見櫃台有兩張椅子。\n\n從此每逢雨夜，打電話到安親班的人，都會聽見你說：\n「不好意思，我們還有一位家長沒到。」');}
+  if(k==='t'){
+    book('點名簿・晚班','民國 100 年 6 月 14 日（二）雨',[['王小傑','18:40'],['陳思妤','18:45'],['林雨庭','18:50'],['許安安','19:20']].map(([n,t],i)=>i===2?{n,c:'已接回',how:'x',note:'父親已到班尋人　19:05',nc:'b'}:{n,c:'已接回',how:'p',note:t}));
+    await lines(['你翻回十五年前那一頁。','用藍筆，在「林雨庭／已接回」上劃了一條線。','在備註欄寫下：「父親已到班尋人」。','然後簽名。']);closeBook();
+    bell();await wait(1600);
+    await lines(['門鈴響了兩聲。','這一次，雨庭沒有問你能不能走。','她從櫃台的筆筒裡抽走那支短短的紅鉛筆。',['雨庭','爸爸答應過，要用到握不住了，才可以換新的。']]);
+    gl.sit=false;await walk(gl,[[9,13],[9,15],[6,15],[6,19]]);gl.dir=2;
+    const dad=npc('dadghost','','oldteacher2',6,20,2);dad.ghost=true;dad.alpha=0;await fade(dad,.8,900);
+    await walk(gl,[[6,20]]);fade(gl,0,900);await fade(dad,0,900);
+    await card('真結局〈家長已到〉','雨停了。\n\n櫃台旁邊的小椅子，被收回了教室最裡面。\n筆槽裡「林雨庭」那一格，空了。');}
+  try{localStorage.removeItem(SAVE)}catch(e){}
+  const c=$('card');c.innerHTML='<h2>晚點名</h2><p>謝謝你值完這一班。</p><button class="pri" id="bAgain">再值一次班</button>';c.style.display='flex';
+  started=false;
+  $('bAgain').onclick=e=>{e.stopPropagation();c.style.display='none';newGame()};uiAct=null;
+}
+
+// ---------- triggers ----------
+function trigger(){
+  if(busy)return;
+  const gl=NPC.girl;
+  if(S.ch===2&&gl&&gl.follow&&!S.f.keyShown&&P.y>=15&&P.y<=18&&P.x>=8&&P.x<=11)return run(async()=>{S.f.keyShown=true;gl.dir=dirTo(gl.x,gl.y,10,17,0);await lines([['女孩','老師，椅子底下有東西。'],['','她蹲下去，指著長椅最底下。那個高度，大人站著是看不到的。']]);objective('調查長椅底下')});
+  if(gl&&gl.follow&&region(P.x,P.y)==='stairs')return run(async()=>{gl.follow=false;S.f.withMe=false;S.f.mk.he='';
+    await lines(['她在樓梯口鬆開了你的手。',['女孩','我不要下去。'],['女孩','下面很冷。門一直沒有開。']]);
+    await fade(gl,0,500);place(gl,31,2);gl.vis=true;gl.face=true;gl.alpha=1;
+    await say('','回頭時，樓梯口只剩一灘水。點名簿上「在班」的那個勾，被擦掉了。')});
+  if(S.ch===3&&region(P.x,P.y)==='old'&&!S.f.oldIn)return run(async()=>{S.f.oldIn=true;sting();await lines(['水淹過腳踝，冷得像冬天。','舊自習室的牆上有一條很清楚的水痕，高度剛好到一個小孩的肩膀。','空氣裡有鉛筆屑的味道。'])});
+}
+// talking to the seated girl in the finale
+const _talk=talk;talk=async n=>{if(S.ch>=4&&n.id==='girl')return talkGirlFinal(n);return _talk(n)};
+
+// ---------- chapters ----------
+const TITLES=[['序章','最後一個家長'],['第一章','哪一個是小禾'],['第二章','雨天接送處'],['第三章','有人來接我嗎'],['終章','晚班交接']];
+const OBJ0=['讀櫃台上的交接須知','比對兩個小禾，找出差異','尋找「林雨庭」的紀錄','查出當年是誰來接雨庭','決定要簽哪一頁'];
+async function chapter(c){
+  S.ch=c;if(c===3){drop('舊點名簿');const gl=NPC.girl;gl.follow=false;gl.face=true;S.f.withMe=false;S.f.mk.he='';place(gl,31,2);gl.dir=0;gl.vis=true;gl.alpha=1}if(c===1)S.time='21:08';if(c===2)S.time='21:20';if(c===3)S.time='21:46';
+  await card(TITLES[c][0]+'・'+TITLES[c][1],['',`你調出了監視器。\n那段畫面裡，沒有門鈴聲。`,`筆槽上那個名字，你在哪裡看過。\n安親班開業至今的點名簿，都收在儲藏室。`,`釘死的門開了。\n樓梯底下傳來答錄機的嗶聲。`,`她坐在櫃台旁邊。\n藍色原子筆就放在筆筒裡。`][c]);
+  if(c===4){const gl=NPC.girl;gl.sit=true;place(gl,8,13);gl.dir=2;buildMap();OBJ['8,13']='chair'}
+  S.obj=OBJ0[c];if(c===1)S.obj='比對兩個小禾：電話、她本人、她的書包';
+  if(c===4)S.obj=has('答錄機')?'和雨庭說話，或用藍筆簽名':'用藍筆決定要簽哪一頁（答錄機還留在舊自習室）';
+  if(c===3)checkC3();
+  hud();save();
+}
+
+// ---------- start ----------
+function newGame(){S=fresh();setup();objective(OBJ0[0]);startPlay(true)}
+function startPlay(intro){$('title').style.display='none';started=true;
+  if(intro)run(async()=>{await card('序章・最後一個家長','晚上八點四十分。外面在下大雨。\n今天是你第一天代晚班。\n\n把孩子一個一個安全交到家長手上，再簽晚班交接簿。');await say('','櫃台上放著一張紙，標題是「交接須知」。')})}
+let saved=null;try{saved=JSON.parse(localStorage.getItem(SAVE)||'null')}catch(e){}
+if(saved&&saved.ch>0){const b=$('bCont');b.hidden=false;b.textContent='繼續：'+TITLES[saved.ch].join('・')}
+$('bNew').onclick=e=>{e.stopPropagation();audioInit();newGame()};
+$('bCont').onclick=e=>{e.stopPropagation();audioInit();S=saved;S.f.withMe=false;setup();S.obj=S.obj||OBJ0[S.ch];hud();startPlay(false)};
+S=fresh();setup();
+}
+</script>
+</body>
+</html>
